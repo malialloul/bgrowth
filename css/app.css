@@ -1659,3 +1659,23 @@ button.mtag{background:none;border:0;padding:0;font:inherit;font-weight:600;curs
 /* tap targets: names and post times get at least a 24px hit area (hashtags in text are inline links) */
 a.pname{min-height:24px}
 a.ptime{display:inline-block;min-width:24px;text-align:center;padding:4px 3px;margin:-4px -3px}
+/* sidebar category picker */
+.side .nav.seeall{color:var(--accent-primary);font-weight:600}
+.gcsearch{display:flex;align-items:center;gap:8px;height:44px;padding:0 12px;border:1px solid var(--input-border,var(--border));border-radius:12px;background:var(--bg-surface);margin-bottom:10px;color:var(--text-secondary)}
+.gcsearch:focus-within{border-color:var(--accent-primary);box-shadow:var(--shadow-focus)}
+.gcsearch input{border:0;background:none;outline:none;flex:1;height:40px;font:inherit;font-size:15px;color:var(--text-primary)}
+.gclist{display:flex;flex-direction:column;gap:2px;margin-top:2px}
+.gcrow{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:8px 12px;border:0;border-radius:12px;background:none;font:inherit;color:var(--text-primary);text-align:start;cursor:pointer}
+.gcrow:hover{background:var(--bg-elevated)}
+.gcrow.on{background:var(--accent-soft);color:var(--accent-primary);font-weight:600}
+.gcrow .muted{white-space:nowrap}
+/* desktop: the sidebar fills the window height and the page fills the window, footer at the bottom */
+.app{min-height:100vh;min-height:100dvh}
+.side{height:100vh;height:100dvh;align-self:start}
+.main{min-height:100vh;min-height:100dvh}
+.main>#view{flex:1 0 auto}
+/* form buttons: a normal row on desktop; on phones they stick to the bottom while you scroll, but only when nothing comes after the form */
+.actbar,.sgfoot{position:static}
+.sgfoot{box-shadow:none}
+@media (max-width:640px){.actbar:last-child,.sgfoot:last-child{position:sticky}.sgfoot:last-child{box-shadow:0 10px 30px -12px rgb(0 0 0/.25)}}
+.gcsearch input:focus,.gcsearch input:focus-visible{outline:none;box-shadow:none}

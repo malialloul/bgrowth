@@ -182,8 +182,14 @@ const S={v:25,lang:'en',cur:'USD',theme:'system',role:'guest',bizId:'b1',emptyDe
  ui:{modal:null,q:'',su:{step:1,phone:'',name:'',user:''},ob:null,cp:null,of:null,cm:{},inbox:'new',range:7,admin:'businesses',newFriend:''},
  media:{},...seed()};
 mutualize();
-try{const p=JSON.parse(localStorage.getItem('dukkan.prefs')||'{}');['lang','cur','theme'].forEach(k=>{if(p[k])S[k]=p[k]})}catch(e){}
-function savePrefs(){try{localStorage.setItem('dukkan.prefs',JSON.stringify({lang:S.lang,cur:S.cur,theme:S.theme}))}catch(e){}}
+try{const p=JSON.parse(localStorage.getItem('dukkan.prefs')||'{}');['lang','cur','theme','gcat'].forEach(k=>{if(p[k])S[k]=p[k]})}catch(e){}
+function savePrefs(){try{localStorage.setItem('dukkan.prefs',JSON.stringify({lang:S.lang,cur:S.cur,theme:S.theme,gcat:S.gcat||''}))}catch(e){}}
+/* the category picked in the sidebar is global: it is the starting category of every page's filters. Filters picked on a page stay on that page. */
+const GC=()=>S.gcat&&S.cats.some(c=>c.id===S.gcat)?[S.gcat]:[];
+const FDEF={feed:()=>({cats:GC(),status:'',dist:0,sort:'rec',countries:[],cities:[],delivery:false,rate:0,sell:''}),search:()=>({cats:GC(),status:'',dist:0,sort:'rec',countries:[],cities:[],delivery:false,rate:0,sell:''}),offers:()=>({...FBLANK(),cats:GC(),otype:S.ofl?.otype||'',tabbed:S.ofl?.tabbed})};
+function fReset(k){if(k==='feed')S.filters=FDEF.feed();else if(k==='search')S.sf=FDEF.search();else if(k==='offers')S.ofl=FDEF.offers()}
+const fSection=r=>r==='feed'?'feed':r==='search'?'search':/^offers(-|$)/.test(r)?'offers':null;
+S.filters.cats=GC();S.sf.cats=GC();
 
 /* ---------- helpers ---------- */
 const L=(en,ar)=>S.lang==='ar'?ar:en;
@@ -464,7 +470,7 @@ function shell(content,route){
  <aside class="side" aria-label="${L('Main navigation','التنقل الرئيسي')}">
   <a class="logo" href="#${S.role==='business'?(locked()?'pending':'biz'):S.role==='admin'?'admin':'feed'}">${LOGO(36)}<span class="lbl">${L('Martly','مارتلي')}</span></a>
   ${items.map(x=>`<a class="nav ${isOn(x.h)?'on':''}" href="#${x.h}" ${isOn(x.h)?'aria-current="page"':''} title="${esc(x.l)}">${Icon({name:x.i})}<span class="lbl">${x.l}</span>${x.c?CountBubble({count:x.c}):''}</a>`).join('')}
-  ${S.role==='guest'||S.role==='user'?`<div class="sidebrowse"><div class="sideh">${L('Browse','تصفح')}</div>${S.cats.map(c=>`<button class="nav sm ${route==='feed'&&S.filters.cats.length===1&&S.filters.cats[0]===c.id?'on':''}" data-a="browseCat" data-v="${c.id}" title="${esc(E(c))}">${Icon({name:c.ic})}<span class="lbl">${E(c)}</span></button>`).join('')}${S.filters.cats.length&&route==='feed'?`<button class="nav sm" data-a="fClear" data-k="feed">${Icon({name:'x'})}<span class="lbl">${L('All categories','كل الفئات')}</span></button>`:''}</div>`:''}
+  ${S.role==='guest'||S.role==='user'?sideBrowse():''}
   ${meCard}
  </aside>
  <div class="main">
@@ -682,7 +688,7 @@ const SOC_ICONS=(()=>{const w=d=>`<svg viewBox="0 0 24 24" width="20" height="20
  x:w(`<path d="M4 4l16 16M20 4L4 20" ${st}/>`),
  snapchat:w(`<path d="M12 3c3 0 5 2.2 5 5.2v2.3l1.8-.6c.7-.2 1.2.8.5 1.2l-2.3 1.3c.6 1.9 2 3.2 3.8 3.7.5.2.4.9-.1 1-1 .3-1.6.4-1.9 1.4-1.5-.3-2.5-.2-4 .9-1.2.8-2.4.8-3.6 0-1.5-1.1-2.5-1.2-4-.9-.3-1-.9-1.1-1.9-1.4-.5-.1-.6-.8-.1-1 1.8-.5 3.2-1.8 3.8-3.7L5.7 11c-.7-.4-.2-1.4.5-1.2l1.8.6V8.2C8 5.2 10 3 12 3z" fill="currentColor"/>`),
  linkedin:w(`<rect x="3" y="3" width="18" height="18" rx="3" fill="currentColor"/><path d="M7.5 10v6.5M7.5 7.3v.1M11 16.5V10m0 3c0-1.7 1-3 2.5-3s2.5 1 2.5 3v3.5" fill="none" stroke="var(--bg-surface,#fff)" stroke-width="2" stroke-linecap="round"/>`)}})();
-const FS=k=>k==='search'?S.sf:k==='offers'?(S.ofl||(S.ofl=FBLANK())):k==='store'?(S.sofl||(S.sofl={...FBLANK(),store:true})):k==='boffers'?(S.bofl||(S.bofl={...FBLANK(),store:true})):S.filters;
+const FS=k=>k==='search'?S.sf:k==='offers'?(S.ofl||(S.ofl=FDEF.offers())):k==='store'?(S.sofl||(S.sofl={...FBLANK(),store:true})):k==='boffers'?(S.bofl||(S.bofl={...FBLANK(),store:true})):S.filters;
 function bizMatch(b,f){if(f.cats.length&&!f.cats.includes(b.cat))return false;if(!stOK(b,f.status))return false;if(f.dist){const d=distTo(b);if(d==null||d>f.dist)return false}
  if(f.countries.length&&!f.countries.includes(bizCC(b)))return false;if(f.cities.length&&!f.cities.some(c=>c.cc===bizCC(b)&&ckey(c.cc,c.n)===ckey(bizCC(b),bizCity(b))))return false;
  if(f.delivery&&!deliversTo(b,S.me.country||'LB',S.me.city))return false;if(f.rate){const sc=bizScore(b);if(sc.pct==null||sc.pct<f.rate)return false}if(f.sell&&!sellsAs(b,f.sell))return false;return true}
@@ -1426,6 +1432,21 @@ function catalogHead(b,active){const tabs=catTabsFor(b);
  return `<div class="row" style="flex-wrap:wrap;gap:10px"><div class="grow"><h1>${L('Catalog','الكتالوج')}</h1><p class="muted" style="margin:4px 0 0">${(ts=>L(`What customers see on your page: your ${ts.map(t=>OT[t].pl.en.toLowerCase()).join(', ')}.`,`ما يراه الزبائن في صفحتك: ${ts.map(t=>OT[t].pl.ar).join('، ')}.`))(xTypesFor(b))}</p></div>
  <div class="row" style="gap:8px;flex-wrap:wrap">${Button({variant:'primary',href:'#biz-offering-new',action:'offNew',icon:Icon({name:'plus',size:'sm'}),label:L('Add','أضف')})}${Button({action:'ximpOpen',icon:'upload',label:L('Import Excel','استيراد Excel')})}${IconButton({action:'xexp',label:L('Export the catalog to Excel','تصدير الكتالوج إلى Excel'),title:L('Export to Excel','تصدير إلى Excel'),icon:Icon({name:'download',size:'sm'})})}</div></div>
  ${tabs.length>1?Tabs({style:'margin-top:14px','aria-label':L('Catalog sections','أقسام الكتالوج'),items:tabs.map(([k,l,h,c])=>({label:`${l} ${Badge({variant:'neutral',label:c})}`,active:active===k,href:h}))}):''}`}
+/* sidebar: All, the 5 categories with the most businesses near you (and the picked one), then See all */
+const catCount=id=>S.businesses.filter(b=>visibleBiz(b)&&b.cat===id).length;
+function sideBrowse(){const g=GC()[0];let top=S.cats.map(c=>({c,n:catCount(c.id)})).filter(x=>x.n).sort((a,b)=>b.n-a.n).slice(0,5).map(x=>x.c);
+ if(g&&!top.some(c=>c.id===g))top=[...top.slice(0,4),S.cats.find(c=>c.id===g)];
+ const row=(c)=>`<button class="nav sm ${g===c.id?'on':''}" data-a="setGcat" data-v="${c.id}" ${g===c.id?'aria-pressed="true"':'aria-pressed="false"'} title="${E(c)}">${Icon({name:c.ic})}<span class="lbl">${E(c)}</span></button>`;
+ return `<div class="sidebrowse" role="group" aria-label="${L('Browse by category','تصفح حسب الفئة')}"><div class="sideh">${L('Browse','تصفح')}</div>
+  <button class="nav sm ${g?'':'on'}" data-a="setGcat" data-v="" aria-pressed="${!g}">${Icon({name:'grid'})}<span class="lbl">${L('All','الكل')}</span></button>
+  ${top.map(row).join('')}
+  <button class="nav sm seeall" data-a="gcatAll">${Icon({name:'search'})}<span class="lbl">${L('See all categories','كل الفئات')}</span></button></div>`}
+function gcatList(){const q=fold(S.ui.gq||''),g=GC()[0];const list=S.cats.filter(c=>!q||fold(c.en||'').includes(q)||fold(c.ar||'').includes(q)||fold(tx(c)).includes(q));
+ return list.length?list.map(c=>{const n=catCount(c.id);return `<button class="gcrow ${g===c.id?'on':''}" data-a="setGcat" data-v="${c.id}" aria-pressed="${g===c.id}">${Icon({name:c.ic})}<span class="grow">${E(c)}</span><span class="muted sm">${n?n+' '+plural(n,'business','businesses','نشاط','أنشطة'):L('None yet','لا يوجد بعد')}</span>${g===c.id?Icon({name:'check',size:'sm'}):''}</button>`}).join(''):`<p class="muted" style="padding:12px 4px">${L('No category matches that search.','لا توجد فئة تطابق البحث.')}</p>`}
+function gcatSheet(){const g=GC()[0];return Sheet({title:L('All categories','كل الفئات'),children:`<p class="muted sm" style="margin:0 0 10px">${L('The category you pick is applied to the feed, search and offers until you change it.','الفئة التي تختارها تُطبَّق على الرئيسية والبحث والعروض حتى تغيّرها.')}</p>
+ <div class="tsearch gcsearch">${Icon({name:'search',size:'sm'})}<input type="search" id="gcatq" data-i="gcatQ" value="${esc(S.ui.gq||'')}" placeholder="${L('Search categories','ابحث في الفئات')}" aria-label="${L('Search categories','ابحث في الفئات')}" autocomplete="off"></div>
+ <button class="gcrow ${g?'':'on'}" data-a="setGcat" data-v="" aria-pressed="${!g}">${Icon({name:'grid'})}<span class="grow">${L('All categories','كل الفئات')}</span>${g?'':Icon({name:'check',size:'sm'})}</button>
+ <div id="gcatlist" class="gclist">${gcatList()}</div>`,closeLabel:L('Close','إغلاق')})}
 function itemsView(){
  const g=bizGuard();if(g)return g;const b=mine(),f=S.ui.oman||'all',types=OTK.filter(t=>b.items.some(i=>i.type===t)),list=b.items.filter(i=>f==='all'||i.type===f);
  return `<div class="page narrow">${catalogHead(b,'items')}
@@ -2480,6 +2501,7 @@ function modalHTML(){
   <div id="arealist" class="col" style="gap:6px">${areaList(m,'')}</div>`,closeLabel:L('Close','إغلاق')})}
  if(m.t==='gate')return Sheet({title:L('Create a free account','أنشئ حسابًا مجانيًا'),children:`<p>${esc(m.why)}</p><p class="muted sm">${L('It takes a phone number and a 6-digit code.','يتطلب رقم هاتف ورمزًا من 6 أرقام.')}</p>`,closeLabel:L('Close','إغلاق'),footer:`${cancel}${Button({href:'#login',action:'closeModal',label:L('Log in','تسجيل الدخول')})}${Button({variant:'primary',href:'#signup',action:'closeModal',label:L('Sign up','إنشاء حساب')})}`});
  if(m.t==='locked'){const c=lockCopy(),b=mine();return Sheet({title:c.t,children:`<div class="row" style="gap:12px;align-items:flex-start"><span class="akpi-ic amber">${Icon({name:c.icon})}</span><p style="margin:0">${c.p}</p></div>`,closeLabel:L('Close','إغلاق'),footer:`${Button({action:'closeModal',label:L('OK','حسنًا')})}${Button({variant:'primary',href:'#pending',action:'closeModal',label:b.status==='rejected'?L('See reason','عرض السبب'):L('View status','عرض الحالة')})}`})}
+ if(m.t==='gcat')return gcatSheet();
  if(m.t==='bizmanage'){const b=mine(),ts=xTypesFor(b),row=([h,i,l,a])=>OptionCard({as:'a',href:'#'+h,action:a||'closeModal',icon:i,children:`<span class="olab"><span>${l}</span></span>${Icon({name:'right',size:'sm',flip:true})}`}),grp=(t,rows)=>rows.length?`<h3 class="mgrp">${t}</h3><div class="col" style="gap:8px">${rows.map(row).join('')}</div>`:'';
   return Sheet({title:L('Manage your business','إدارة نشاطك'),children:`${grp(L('Catalog','الكتالوج'),[['biz-items','box',catTabsFor(b)[0][1]],...catTabsFor(b).slice(1).map(([k,l,h])=>[h.slice(1),'layout',l]),['biz-items','upload',L('Import from Excel','استيراد من Excel'),'mgImport']])}
   ${grp(L('Sales','البيع'),[...(hasInv(b)?[['biz-invoices',bcOn(b)?'scan':'receipt',L('New invoice','فاتورة جديدة')],['biz-invoices-history','receipt',L('Invoice history','سجل الفواتير')]]:[]),['biz-qr','qr',L('QR codes for tables and windows','رموز QR للطاولات والواجهة')],['biz-offers','flame',L('Offers and group offers','العروض والعروض الجماعية')]])}
@@ -2644,7 +2666,7 @@ function skelView(r){const K=Skeleton,ln=(w,h=12)=>K({width:w,height:h}),
  else if(/^admin/.test(r))body=`${K({shape:'rect',height:120})}<div class="kpis sec">${[1,2,3,4].map(()=>K({shape:'rect',height:84})).join('')}</div><div class="sec">${list(3)}</div>`;
  else body=`${head()}${list(6)}`;
  return `<div class="page sk" aria-busy="true"><span class="vh" role="status">${L('Loading…','جارٍ التحميل…')}</span>${body}</div>`}
-function render(){if(S.drops)dropSeedCodes();if(invStream&&!route().startsWith('biz-invoice'))invCamStop();applyDoc();const r=route(),keep=r===lastRoute?grab('#view'):{},prevY=scrollY,hx=(r===lastRoute||(lastRoute&&pageKey(r)===pageKey(lastRoute)))?hGrab('#app'):null;const goingBack=r!==lastRoute&&navStack.length>1&&pageKey(navStack[navStack.length-2])===pageKey(r),sk=skelOK()&&!goingBack&&SKEL_ROUTES.test(r)&&skelKey(r)!==skelDone;if(sk){skelDone=skelKey(r);setTimeout(()=>{if(route()===r)render()},SKEL_MS)}else if(goingBack)skelDone=skelKey(r);else if(!SKEL_ROUTES.test(r))skelDone=null;document.getElementById('app').innerHTML=shell(sk?skelView(r):view(r),r);put(keep);hPut('#app',hx);queueMicrotask(markBack);queueMicrotask(refocusTab);queueMicrotask(markLocked);queueMicrotask(tbInit);if(MS&&!document.contains(MS.el))msHide();if(S.ui.msq&&document.querySelector('[data-i="msq"]'))queueMicrotask(()=>msFilter(fold(S.ui.msq.trim())));{const tb=document.querySelector('.top');if(tb)document.documentElement.style.setProperty('--toph',tb.offsetHeight+'px')}{const bb=document.querySelector('.tabbar');document.documentElement.style.setProperty('--tabh',(bb&&getComputedStyle(bb).display!=='none'?bb.offsetHeight:0)+'px')}document.querySelectorAll('[data-pw="new"]').forEach(pwMeter);initHS();renderModal();
+function render(){if(S.drops)dropSeedCodes();{const fs=fSection(route());if(fs&&fs!==S._fsec){if(S._fsec!==undefined)fReset(fs);S._fsec=fs}}if(invStream&&!route().startsWith('biz-invoice'))invCamStop();applyDoc();const r=route(),keep=r===lastRoute?grab('#view'):{},prevY=scrollY,hx=(r===lastRoute||(lastRoute&&pageKey(r)===pageKey(lastRoute)))?hGrab('#app'):null;const goingBack=r!==lastRoute&&navStack.length>1&&pageKey(navStack[navStack.length-2])===pageKey(r),sk=skelOK()&&!goingBack&&SKEL_ROUTES.test(r)&&skelKey(r)!==skelDone;if(sk){skelDone=skelKey(r);setTimeout(()=>{if(route()===r)render()},SKEL_MS)}else if(goingBack)skelDone=skelKey(r);else if(!SKEL_ROUTES.test(r))skelDone=null;document.getElementById('app').innerHTML=shell(sk?skelView(r):view(r),r);put(keep);hPut('#app',hx);queueMicrotask(markBack);queueMicrotask(refocusTab);queueMicrotask(markLocked);queueMicrotask(tbInit);if(MS&&!document.contains(MS.el))msHide();if(S.ui.msq&&document.querySelector('[data-i="msq"]'))queueMicrotask(()=>msFilter(fold(S.ui.msq.trim())));{const tb=document.querySelector('.top');if(tb)document.documentElement.style.setProperty('--toph',tb.offsetHeight+'px')}{const bb=document.querySelector('.tabbar');document.documentElement.style.setProperty('--tabh',(bb&&getComputedStyle(bb).display!=='none'?bb.offsetHeight:0)+'px')}document.querySelectorAll('[data-pw="new"]').forEach(pwMeter);initHS();renderModal();
  if(r!==lastRoute){const same=lastRoute&&pageKey(r)===pageKey(lastRoute),back=navStack.length>1&&pageKey(navStack[navStack.length-2])===pageKey(r);
   if(back)navStack.pop();else if(same)navStack[navStack.length-1]=r;else navStack.push(r);if(navStack.length>50)navStack.shift();
   const y=scrollMem[r];lastRoute=r;
@@ -2770,6 +2792,8 @@ const A={
   go('post-'+d.p);if(S.role==='user')setTimeout(()=>jumpTo('composer'),S.skel===false?30:SKEL_MS+60)},
  skelTog(){S.skel=S.skel===false;renderModal()},
  browseCat(d){S.filters={...S.filters,cats:[d.v]};if((location.hash||'').slice(1)==='feed')render();else go('feed');scrollTo(0,0)},
+ setGcat(d){S.gcat=d.v||null;savePrefs();const g=GC();S.filters={...S.filters,cats:g};S.sf={...S.sf,cats:g};if(S.ofl)S.ofl={...S.ofl,cats:g};if(S.ui.modal?.t==='gcat'){S.ui.modal=null}const r=route();if(fSection(r))render();else go('feed');scrollTo(0,0);toast(d.v?L(`Showing ${E(S.cats.find(c=>c.id===d.v))} everywhere`,`عرض ${E(S.cats.find(c=>c.id===d.v))} في كل الصفحات`):L('Showing all categories','عرض كل الفئات'))},
+ gcatAll(){S.ui.gq='';openModal({t:'gcat'})},
  skip(){const v=document.getElementById('view');if(v){v.focus({preventScroll:true});v.scrollIntoView({block:'start'})}},
  guestBannerOff(){S.ui.gbOff=true;try{localStorage.setItem('martly-guest-banner','off')}catch(e){}render();document.querySelector('.top .logo')?.focus()},
  lang(){S.lang=S.lang==='ar'?'en':'ar';savePrefs();render()},setLang(d){S.lang=d.v;savePrefs();render()},
@@ -2794,7 +2818,7 @@ const A={
 
  fRm(d){const f=FS(d.k);({status:()=>f.status='',dist:()=>f.dist=0,delivery:()=>f.delivery=false,rate:()=>f.rate=0,sell:()=>f.sell='',country:()=>f.countries=f.countries.filter(c=>c!==d.v),city:()=>f.cities.splice(+d.v,1),cat:()=>f.cats=f.cats.filter(c=>c!==d.v)})[d.t]?.();render();document.querySelector('.fpill,.fbtn')?.focus()},
  fCat(d){const a=FS(d.k).cats;const i=a.indexOf(d.v);i<0?a.push(d.v):a.splice(i,1);render()},
- fClear(d){if(d?.k==='boffers')S.bofl={...FBLANK(),store:true};else if(d?.k==='store')S.sofl={...FBLANK(),store:true,sid:S.sofl?.sid,otype:S.sofl?.otype,tabbed:true};else if(d?.k==='offers')S.ofl={...FBLANK(),otype:S.ofl.otype,tabbed:S.ofl.tabbed};else if(d?.k==='search')S.sf={cats:[],status:'',dist:0,sort:'rec',countries:[],cities:[],delivery:false,rate:0,sell:''};else S.filters={cats:[],status:'',dist:0,sort:'rec',countries:[],cities:[],delivery:false,rate:0,sell:''};render()},
+ fClear(d){if(d?.k==='boffers')S.bofl={...FBLANK(),store:true};else if(d?.k==='store')S.sofl={...FBLANK(),store:true,sid:S.sofl?.sid,otype:S.sofl?.otype,tabbed:true};else if(d?.k==='offers')S.ofl={...FDEF.offers(),cats:[]};else if(d?.k==='search')S.sf={...FDEF.search(),cats:[]};else S.filters={cats:[],status:'',dist:0,sort:'rec',countries:[],cities:[],delivery:false,rate:0,sell:''};render()},
  like(d){if(!need(L('Sign up to like posts and tell businesses what you enjoy.','أنشئ حسابًا للإعجاب بالمنشورات.')))return;const p=post(d.id),i=S.liked.indexOf(d.id);if(i<0){S.liked.push(d.id);p.likes++}else{S.liked.splice(i,1);p.likes--}render()},
  save(d){if(!need(L('Sign up to save posts and find them later in your profile.','أنشئ حسابًا لحفظ المنشورات.')))return;const i=S.saved.indexOf(d.id);if(i<0){undoable(['saved','savedOffs','collections'],L('Saved','تم الحفظ'),()=>S.saved.push(d.id));render()}else{undoable(['saved','savedOffs','collections'],L('Removed from saved and its collections','أُزيل من المحفوظات ومجموعاتها'),()=>unsaveKey('p:'+d.id));render()}},
  share(d){const p=post(d.id);p.shares++;metric(p.b,'share');openModal({t:'share',id:d.id,focus:false})},
@@ -3274,6 +3298,7 @@ const C={
   (d.kind==='video'?processVideo(f,d.key):processImage(f,d.kind,d.key).catch(()=>setErr('err-'+d.key,L('This file isn’t a supported image.','هذا الملف ليس صورة مدعومة.')))).then(()=>{if(S.media[d.key])afterMedia()})}
 };
 const IN={
+ gcatQ(el){S.ui.gq=el.value;const l=document.getElementById('gcatlist');if(l)l.innerHTML=gcatList()},
  invQ(el){invDraft().q=el.value;const box=document.getElementById('invresbox');if(box)box.innerHTML=invResHTML()},
  bcQ(el){const m=S.ui.modal;if(!m)return;m.q=el.value;const box=document.getElementById('bcresbox');if(box)box.innerHTML=bcResHTML(m)},
 

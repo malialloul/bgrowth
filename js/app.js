@@ -1536,7 +1536,7 @@ function bizCategoryView(){
  ${Card({pad:true,layout:'col',section:true,children:`${catPicker(o,'cf',true)}<div class="err" id="cferr"></div>`})}
  <div class="row sec actbar"><span class="right"></span>${Button({variant:'primary',action:'cfSave',icon:Icon({name:'check',size:'sm'}),label:L('Save category','حفظ الفئة')})}</div></div>`}
 /* ---------- QR codes ---------- */
-const QRC={teal:'#3D5A1E',ink:'#1B2415',offer:'#8E1C4B'};
+const QRC={teal:'#1A5DB4',ink:'#0C050D',offer:'#57565B'};
 const qrUrl=(b,k)=>`https://martly.app/b/${b.id}${k==='menu'?'/menu':''}`;
 function qrStats(b){const q=b.qrScans||{};const h=[...b.id].reduce((a,c)=>a+c.charCodeAt(0),0);return{page:q.page??(h*7)%60+12,menu:q.menu??(h*13)%140+30}}
 // QR as an SVG group: rounded finder patterns, optional Martly pin in the middle
@@ -1546,7 +1546,7 @@ function qrGroup(text,fg,logo,x,y,size){
  const cl=logo?Math.ceil(n*.24)|1:0,c0=(n-cl)/2,inLogo=(r,c)=>logo&&r>=c0-.5&&r<c0+cl&&c>=c0-.5&&c<c0+cl;
  let d='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c)&&!inFinder(r,c)&&!inLogo(r,c))d+=`M${c} ${r}h1v1h-1z`;
  const fin=(r,c)=>`<path fill-rule="evenodd" fill="${fg}" d="M${c+.5} ${r}h6a.5 .5 0 0 1 .5 .5v6a.5 .5 0 0 1-.5 .5h-6a.5 .5 0 0 1-.5-.5v-6a.5 .5 0 0 1 .5-.5zM${c+1} ${r+1}v5h5v-5z"/><rect x="${c+2}" y="${r+2}" width="3" height="3" rx=".3" fill="${fg}"/>`;
- const lg=logo?`<rect x="${c0-.3}" y="${c0-.3}" width="${cl+.6}" height="${cl+.6}" rx="${cl*.22}" fill="#fff"/><g transform="translate(${c0+cl*.12} ${c0+cl*.12}) scale(${cl*.76/200})"><rect width="200" height="200" rx="46" fill="${fg}"/><path d="M100 34c-29 0-52 22-52 51 0 38 52 82 52 82s52-44 52-82c0-29-23-51-52-51z" fill="#fff"/><rect x="68" y="62" width="64" height="11" rx="3" fill="${fg}"/><path d="M68 73h16a8 8 0 0 1-16 0zM100 73h16a8 8 0 0 1-16 0z" fill="#8E1C4B"/><path d="M84 73h16a8 8 0 0 1-16 0zM116 73h16a8 8 0 0 1-16 0z" fill="${fg}"/><rect x="91" y="96" width="18" height="24" rx="4" fill="${fg}"/></g>`:'';
+ const lg=logo?`<rect x="${c0-.3}" y="${c0-.3}" width="${cl+.6}" height="${cl+.6}" rx="${cl*.22}" fill="#fff"/><g transform="translate(${c0+cl*.12} ${c0+cl*.12}) scale(${cl*.76/200})"><rect width="200" height="200" rx="46" fill="${fg}"/><path d="M100 34c-29 0-52 22-52 51 0 38 52 82 52 82s52-44 52-82c0-29-23-51-52-51z" fill="#fff"/><rect x="68" y="62" width="64" height="11" rx="3" fill="${fg}"/><path d="M68 73h16a8 8 0 0 1-16 0zM100 73h16a8 8 0 0 1-16 0z" fill="#0C050D"/><path d="M84 73h16a8 8 0 0 1-16 0zM116 73h16a8 8 0 0 1-16 0z" fill="${fg}"/><rect x="91" y="96" width="18" height="24" rx="4" fill="${fg}"/></g>`:'';
  return `<g transform="translate(${x} ${y}) scale(${u})"><path d="${d}" fill="${fg}" shape-rendering="crispEdges"/>${fin(0,0)}${fin(0,n-7)}${fin(n-7,0)}${lg}</g>`;
 }
 function qrSVG(text,fg,logo,px=240){const pad=px*.11;return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${px} ${px}" width="${px}" height="${px}" role="img" aria-label="QR code"><rect width="${px}" height="${px}" rx="${px*.06}" fill="#fff"/>${qrGroup(text,fg,logo,pad,pad,px-pad*2)}</svg>`}
@@ -1560,13 +1560,13 @@ function qrCard(b,o){const W=420,H=594,fg=QRC[o.color]||QRC.teal,lang=o.lang||'b
  const capL=lang==='both'?[cap[0],cap[1]]:lang==='ar'?[cap[1]]:[cap[0]];
  const qs=212,qy=lang==='both'?256:238;
  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="${F}" role="img" aria-label="${XE(nm)}: ${XE(cap[0])}">
- <rect width="${W}" height="${H}" rx="22" fill="#FFFFFF"/><rect x="1" y="1" width="${W-2}" height="${H-2}" rx="21" fill="none" stroke="#CFD5C3" stroke-width="2"/>
+ <rect width="${W}" height="${H}" rx="22" fill="#FFFFFF"/><rect x="1" y="1" width="${W-2}" height="${H-2}" rx="21" fill="none" stroke="#D6D6DA" stroke-width="2"/>
  <path d="M22 0H${W-22}a22 22 0 0 1 22 22V128H0V22A22 22 0 0 1 22 0z" fill="${fg}"/>${sc}
  <text x="${W/2}" y="${sub?62:74}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="#fff">${XE(nm)}</text>${sub?`<text x="${W/2}" y="98" text-anchor="middle" font-size="20" font-weight="600" fill="#fff" opacity=".9" direction="rtl">${XE(sub)}</text>`:''}
- ${capL.map((c,i)=>`<text x="${W/2}" y="${186+i*32}" text-anchor="middle" font-size="${i?20:22}" font-weight="${i?600:700}" fill="#1B2415" ${/[\u0600-\u06FF]/.test(c)?'direction="rtl"':''}>${XE(c)}</text>`).join('')}
- <rect x="${(W-qs)/2-24}" y="${qy-24}" width="${qs+48}" height="${qs+48}" rx="22" fill="#fff" stroke="#CFD5C3" stroke-width="2"/>${qrGroup(qrUrl(b,o.k),fg,o.logo,(W-qs)/2,qy,qs)}
+ ${capL.map((c,i)=>`<text x="${W/2}" y="${186+i*32}" text-anchor="middle" font-size="${i?20:22}" font-weight="${i?600:700}" fill="#0C050D" ${/[\u0600-\u06FF]/.test(c)?'direction="rtl"':''}>${XE(c)}</text>`).join('')}
+ <rect x="${(W-qs)/2-24}" y="${qy-24}" width="${qs+48}" height="${qs+48}" rx="22" fill="#fff" stroke="#D6D6DA" stroke-width="2"/>${qrGroup(qrUrl(b,o.k),fg,o.logo,(W-qs)/2,qy,qs)}
  <text x="${W/2}" y="${qy+qs+50}" text-anchor="middle" font-size="14" fill="#5C6270" direction="ltr">${XE(qrUrl(b,o.k).replace('https://',''))}</text>
- <g transform="translate(${W/2-52} ${H-46})"><g transform="scale(.13)"><rect width="200" height="200" rx="46" fill="${fg}"/><path d="M100 34c-29 0-52 22-52 51 0 38 52 82 52 82s52-44 52-82c0-29-23-51-52-51z" fill="#fff"/><rect x="91" y="96" width="18" height="24" rx="4" fill="${fg}"/></g><text x="34" y="20" font-size="19" font-weight="700" fill="#1B2415">martly</text><circle cx="99" cy="17" r="3.2" fill="#8E1C4B"/></g>
+ <g transform="translate(${W/2-52} ${H-46})"><g transform="scale(.13)"><rect width="200" height="200" rx="46" fill="${fg}"/><path d="M100 34c-29 0-52 22-52 51 0 38 52 82 52 82s52-44 52-82c0-29-23-51-52-51z" fill="#fff"/><rect x="91" y="96" width="18" height="24" rx="4" fill="${fg}"/></g><text x="34" y="20" font-size="19" font-weight="700" fill="#0C050D">martly</text><circle cx="99" cy="17" r="3.2" fill="#1A5DB4"/></g>
  </svg>`}
 function qrView(){
  const g=bizGuard();if(g)return g;const b=mine(),o=S.ui.qr||(S.ui.qr={k:'menu',color:'teal',logo:true,lang:'both'}),st=qrStats(b),url=qrUrl(b,o.k),mlab=offTabLabel(b);
@@ -1578,7 +1578,7 @@ function qrView(){
   ${Card({pad:true,layout:'col',style:'gap:14px',children:`<div><b>${o.k==='page'?L('Opens your page','يفتح صفحتك'):L(`Opens your ${mlab.toLowerCase()} directly`,`يفتح ${mlab} مباشرة`)}</b><div class="muted sm">${o.k==='page'?L('Posts, offers, hours and location.','المنشورات والعروض والدوام والموقع.'):L('Customers land on the list and can order or ask on WhatsApp.','يصل الزبائن إلى القائمة ويمكنهم الطلب أو السؤال عبر واتساب.')}</div></div>
    <div class="row" style="gap:8px">${Input({cls:'grow',id:'shareurl',readonly:true,value:url,dir:'ltr','aria-label':L('Link in the QR code','الرابط في الرمز')})}${Button({action:'copyLink',icon:Icon({name:'copy',size:'sm'}),label:L('Copy','نسخ')})}</div>
    <div class="qrstat">${Icon({name:'chart',size:'sm'})}<span>${L(`Scanned <b>${st[o.k]}</b> times in the last 7 days`,`مُسح <b>${st[o.k]}</b> مرة خلال آخر 7 أيام`)}</span></div>`})}
-  ${Card({pad:true,layout:'col',style:'gap:14px',children:`${Field({as:'div',label:L('Colour','اللون'),children:`<div class="wrap-row" role="radiogroup">${[['teal',L('Olive','زيتي')],['ink',L('Black','أسود')],['offer',L('Sumac','سمّاقي')]].map(([k,l])=>`<button class="qrsw ${o.color===k?'on':''}" role="radio" aria-checked="${o.color===k}" data-a="qrSet" data-k="color" data-v="${k}"><i style="background:${QRC[k]}"></i>${l}</button>`).join('')}</div>`})}
+  ${Card({pad:true,layout:'col',style:'gap:14px',children:`${Field({as:'div',label:L('Colour','اللون'),children:`<div class="wrap-row" role="radiogroup">${[['teal',L('Blue','أزرق')],['ink',L('Black','أسود')],['offer',L('Grey','رمادي')]].map(([k,l])=>`<button class="qrsw ${o.color===k?'on':''}" role="radio" aria-checked="${o.color===k}" data-a="qrSet" data-k="color" data-v="${k}"><i style="background:${QRC[k]}"></i>${l}</button>`).join('')}</div>`})}
    ${Field({as:'div',label:L('Card language','لغة البطاقة'),children:Segmented({options:[{value:'both',label:L('Both','الاثنتان')},{value:'en',label:'English'},{value:'ar',label:'العربية'}],value:o.lang,action:'qrLang'})})}
    <div class="row"><div class="grow"><b class="sm">${L('Martly logo in the middle','شعار مارتلي في الوسط')}</b><div class="muted sm">${L('Still scans: the code repairs the hidden part.','يبقى قابلًا للمسح: يعوّض الرمز الجزء المخفي.')}</div></div>${Switch({on:o.logo,action:'qrLogo',label:L('Martly logo in the middle','شعار مارتلي في الوسط')})}</div>`})}
   <div class="col" style="gap:8px">${Button({variant:'primary',size:'lg',action:'qrPng',data:{v:'card'},icon:Icon({name:'download',size:'sm'}),label:L('Download table card','تنزيل بطاقة الطاولة')})}
@@ -2705,7 +2705,7 @@ function processVideo(file,key){return new Promise(res=>{
   S.media[key]={type:'video',url,dur:d,size:fmtKB(file.size)};res()};
  v.onerror=()=>{setErr('err-'+key,L('This file can’t be read as a video. Use MP4 (H.264).','تعذّرت قراءة الملف كفيديو. استخدم MP4 ‏(H.264).'));res()};v.src=url})}
 function sampleImage(kind,key){const dims={avatar:[1800,1800],header:[3200,1400],feed:[2400,1800]}[kind];const c=document.createElement('canvas');[c.width,c.height]=dims;const g=c.getContext('2d');
- const pal=['#3D5A1E','#8E1C4B','#E6DDC8','#DCE5CC','#EED7E0'];g.fillStyle=pal[2];g.fillRect(0,0,c.width,c.height);
+ const pal=['#1A5DB4','#0C050D','#E4E9F2','#E8E7EA','#DCE6F5'];g.fillStyle=pal[2];g.fillRect(0,0,c.width,c.height);
  for(let i=0;i<14;i++){g.fillStyle=pal[i%5];g.globalAlpha=.75;g.beginPath();g.arc(Math.random()*c.width,Math.random()*c.height,Math.random()*c.width/5+40,0,7);g.fill()}g.globalAlpha=1;
  const raw=c.width*c.height*3*.35;const max={avatar:512,header:1600,feed:1200}[kind];const sc=Math.min(1,max/Math.max(c.width,c.height));const o=document.createElement('canvas');o.width=Math.round(c.width*sc);o.height=Math.round(c.height*sc);
  if(kind==='avatar'){o.width=o.height=512}o.getContext('2d').drawImage(c,0,0,o.width,o.height);return key?finish(o,raw,key):toWebp(o,raw)}

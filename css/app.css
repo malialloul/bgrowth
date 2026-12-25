@@ -1645,3 +1645,17 @@ button.mtag{background:none;border:0;padding:0;font:inherit;font-weight:600;curs
 .bcfound>svg{flex:none;margin-top:3px;color:var(--accent-primary)}
 .mgrp{font-size:13px;font-weight:600;color:var(--text-secondary);margin:14px 0 6px}
 .mgrp:first-child{margin-top:0}
+/* phones: get to the posts sooner */
+@media (max-width:640px){
+ .feedgrid .phd{margin-bottom:8px}
+ .feedgrid .phd h1{font-size:22px}
+ .feedgrid section.sec:has(.hotstrip){margin-top:12px!important}
+ .hot{flex-basis:220px;padding:12px;gap:4px}
+ .hot .big{font-size:22px}
+ .hot>.sm.muted{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+}
+/* wide screens: keep pages to a readable width */
+@media (min-width:1500px){#view>.page{max-width:1240px;margin-inline:auto}}
+/* tap targets: names and post times get at least a 24px hit area (hashtags in text are inline links) */
+a.pname{min-height:24px}
+a.ptime{display:inline-block;min-width:24px;text-align:center;padding:4px 3px;margin:-4px -3px}

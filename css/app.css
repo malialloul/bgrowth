@@ -1685,10 +1685,11 @@ a.ptime{display:inline-block;min-width:24px;text-align:center;padding:4px 3px;ma
 .inp[aria-invalid="true"],input[data-req][aria-invalid="true"],select[data-req][aria-invalid="true"],textarea[data-req][aria-invalid="true"]{border-color:var(--destructive)!important;box-shadow:0 0 0 1px var(--destructive)}
 [data-req][data-req-ok][aria-invalid="true"],.field[data-req][aria-invalid="true"]{outline:2px solid var(--destructive);outline-offset:6px;border-radius:12px}
 [data-req][aria-invalid="true"]{scroll-margin-top:calc(var(--toph,64px) + 24px);scroll-margin-bottom:120px}
-.reqsum{margin:0 0 16px;padding:14px 16px;border:1px solid color-mix(in srgb,var(--destructive) 45%,transparent);border-radius:14px;background:var(--danger-soft);color:var(--text-primary);scroll-margin-top:calc(var(--toph,64px) + 16px)}
+.reqsum{margin:12px 0 16px;padding:14px 16px;border:1px solid color-mix(in srgb,var(--destructive) 45%,transparent);border-radius:14px;background:var(--danger-soft);color:var(--text-primary);scroll-margin-top:calc(var(--toph,64px) + 16px)}
 .reqsum:focus{outline:none}.reqsum:focus-visible{outline:2px solid var(--destructive);outline-offset:2px}
 .reqsum b{display:block;color:var(--destructive);margin-bottom:6px}
 .reqsum ul{margin:0;padding-inline-start:20px;display:flex;flex-direction:column;gap:2px}
 .reqgo{border:0;background:none;padding:4px 0;min-height:28px;font:inherit;color:var(--destructive);text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:start}
 .reqgo:hover{text-decoration-thickness:2px}
 .field>span:first-child:has(.reqlab)::after{content:none}
+.field:has([data-req])>.olab{display:block}

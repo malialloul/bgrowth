@@ -3374,6 +3374,8 @@ function reqLabel(f){if(f.dataset.reqLabel)return f.dataset.reqLabel;const fl=f.
 function reqEmpty(f){if('reqOk' in f.dataset)return f.dataset.reqOk!=='1';if(f.type==='checkbox')return !f.checked;return !String(f.value||'').trim()}
 const reqShown=f=>!!f.getClientRects().length&&!f.closest('[hidden]');
 function reqRoot(el){return el.closest('#modal .sheet')||document.getElementById('view')}
+function scrollToEl(t,gap=12){if(!t)return;const beh=(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)?'auto':'smooth',sb=t.closest('#modal .sheet .body');
+ try{if(sb){sb.scrollTo({top:sb.scrollTop+t.getBoundingClientRect().top-sb.getBoundingClientRect().top-gap,behavior:beh})}else{const topH=document.querySelector('.top')?.offsetHeight||0;scrollTo({top:Math.max(0,t.getBoundingClientRect().top+scrollY-topH-gap),behavior:beh})}}catch(_){}}
 const reqRootOf=el=>el&&(el.closest('#modal .sheet')||document.getElementById('view'));
 function formTop(root,box){const host=root.matches('.sheet')?(root.querySelector('.body')||root):(root.querySelector('.page')||root);
  if(host!==root||!root.matches('.sheet')){const head=[...host.children].find(c=>c.matches('h1')||c.querySelector('h1'));if(head){let after=head;const nx=after.nextElementSibling;if(nx&&nx.matches('p')&&!nx.querySelector('input,select,textarea'))after=nx;after.after(box);return}}
@@ -3384,7 +3386,7 @@ function formMsg(el,{msg,miss,silent}={}){const root=reqRootOf(el);if(!root)retu
  if(msg)box.innerHTML=`<b>${esc(msg)}</b>`;
  else{box.innerHTML=`<b>${miss.length===1?L('Fill in this required field:','املأ هذا الحقل المطلوب:'):L(`Fill in these ${miss.length} required fields:`,`املأ هذه الحقول المطلوبة (${miss.length}):`)}</b><ul>${miss.map((f,i)=>`<li><button type="button" class="reqgo" data-reqgo="${i}">${esc(reqLabel(f))}</button></li>`).join('')}</ul>`;box._miss=miss}
  formTop(root,box);
- if(!silent){const beh=(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)?'auto':'smooth';if(root.matches('.sheet'))box.scrollIntoView?.({block:'start',behavior:beh});else{let head=box.previousElementSibling;if(head&&head.matches('p')&&head.previousElementSibling)head=head.previousElementSibling;const t=head||box,topH=document.querySelector('.top')?.offsetHeight||0;try{scrollTo({top:Math.max(0,t.getBoundingClientRect().top+scrollY-topH-12),behavior:beh})}catch(_){}}box.focus({preventScroll:true})}}
+ if(!silent){const beh=(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)?'auto':'smooth';if(root.matches('.sheet'))scrollToEl(box);else{let head=box.previousElementSibling;if(head&&head.matches('p')&&head.previousElementSibling)head=head.previousElementSibling;scrollToEl(head||box)}box.focus({preventScroll:true})}}
 function reqGate(el,silent){const root=reqRoot(el);if(!root)return true;reqMark(root);
  const fields=[...root.querySelectorAll('[data-req]')].filter(reqShown);
  root.querySelectorAll('[data-req][aria-invalid]').forEach(f=>f.removeAttribute('aria-invalid'));root.querySelectorAll('.reqsum:not(.errmsg)').forEach(b=>b.remove());
@@ -3396,7 +3398,7 @@ function reqGate(el,silent){const root=reqRoot(el);if(!root)return true;reqMark(
  return false}
 function errAfterRender(){const t=S.ui.errTop;if(!t)return;const inModal=t.key==='modal';if(inModal&&!S.ui.modal||!inModal&&route()!==t.key){S.ui.errTop=null;return}const e=document.getElementById(t.id);if(!e){S.ui.errTop=null;return}e.hidden=true;formMsg(e,{msg:t.m,silent:true})}
 function reqAfterRender(){if(!S.ui.reqOn)return;const inModal=S.ui.reqOn==='modal';if(inModal&&!S.ui.modal||!inModal&&route()!==S.ui.reqOn){S.ui.reqOn=null;return}const el=inModal?document.querySelector('#modal .sheet'):document.getElementById('view');if(el)reqGate(el,true)}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-reqgo]');if(!b)return;const box=b.closest('.reqsum'),f=box?._miss?.[+b.dataset.reqgo];if(!f)return;f.scrollIntoView?.({block:'center',behavior:(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)?'auto':'smooth'});(f.matches('input,select,textarea,button')?f:f.querySelector('input,select,textarea,button,[tabindex]'))?.focus({preventScroll:true})});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-reqgo]');if(!b)return;const box=b.closest('.reqsum'),f=box?._miss?.[+b.dataset.reqgo];if(!f)return;scrollToEl(f.closest('.field')||f,16);(f.matches('input,select,textarea,button')?f:f.querySelector('input,select,textarea,button,[tabindex]'))?.focus({preventScroll:true})});
 ['input','change'].forEach(ev=>document.addEventListener(ev,e=>{const f=e.target.closest?.('[data-req][aria-invalid]');if(!f||reqEmpty(f))return;f.removeAttribute('aria-invalid');const box=document.querySelector('.reqsum:not(.errmsg)');if(!box||!box._miss)return;const i=box._miss.indexOf(f);if(i>-1){box.querySelector(`[data-reqgo="${i}"]`)?.closest('li')?.remove();if(!box.querySelector('li')){box.remove();S.ui.reqOn=null}}}));
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el||el.disabled)return;const d=el.dataset,fn=A[d.a];if(!fn)return;if(!el.closest('#modal'))lastTrigger={dataset:{...d}};
  if(locked()&&!lockAllows(d.a,d)){e.preventDefault();e.stopPropagation();lkShow(el);clearTimeout(lkShow.t);lkShow.t=setTimeout(lkHide,2200);return}

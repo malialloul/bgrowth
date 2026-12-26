@@ -1990,3 +1990,28 @@ button.hot:hover{border-color:color-mix(in srgb,var(--accent-offer) 45%,transpar
 .post .pact{padding-inline:6px 10px}
 @media (max-width:380px){.post .pact-s .pib{min-width:32px!important;padding:0 4px!important}.post .pact-c .btn.wa.wa-hero{padding:0 12px!important}.post .pact-c{gap:5px}.post .pact{padding-inline:4px 8px;gap:4px}}
 @media (max-width:340px){.post .pact-c .btn.wa.wa-hero{font-size:0;width:44px;min-width:44px;padding:0!important;justify-content:center;gap:0}}
+
+/* profile: connections */
+.frreq{margin:0 0 20px;border:1px solid var(--border);border-radius:14px;background:var(--bg-surface);overflow:hidden}
+.frreq>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px 14px}
+.frreq>summary::-webkit-details-marker{display:none}
+.frreq>summary .grow{display:flex;flex-direction:column;min-width:0}
+.frreq>summary .grow .muted{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.frreq>summary>.ic{flex:none;transition:transform .2s;color:var(--text-secondary)}
+.frreq[open]>summary>.ic{transform:rotate(180deg)}
+.frreq>summary:focus-visible{outline:2px solid var(--accent-primary);outline-offset:-2px;border-radius:14px}
+.frreq-av{display:flex;flex:none}
+.frreq-av>*{border:2px solid var(--bg-surface);border-radius:50%}
+.frreq-av>*+*{margin-inline-start:-10px}
+.frreq-n{min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--accent-primary);color:var(--on-accent);font-size:12px;font-weight:700;display:grid;place-items:center;flex:none}
+.frreq-b{border-top:1px solid var(--border)}
+.frreq-b .netrow{padding-inline:14px}
+.frreq-h{padding:10px 14px 2px;border-top:1px solid var(--border);font-weight:600}
+.frhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.frhead h2{margin:0}
+.frfind{margin:0 0 14px;padding:12px;border-radius:14px;background:var(--bg-surface);border:1px solid var(--border)}
+.frfind form{gap:6px}
+.frfind form .input,.frfind form input{flex:1;min-width:0}
+.frfind #fres:not(:empty){margin-top:10px}
+.svkinds{margin:14px 0 0}
+@media (prefers-reduced-motion:reduce){.frreq>summary>.ic{transition:none}}

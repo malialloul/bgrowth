@@ -1722,7 +1722,7 @@ button.hot:hover{border-color:color-mix(in srgb,var(--accent-offer) 45%,transpar
 .hm-slide .hm-cta{margin-top:24px}
 .hm-slide .hm-cta{gap:8px}.hm-slide .hm-cta .btn{padding-inline:14px}
 .car-cta{display:none}
-.car-dots{position:absolute;z-index:4;inset-inline-start:40px;bottom:16px;display:flex;gap:2px;padding:0 10px;border-radius:999px;background:color-mix(in srgb,var(--bg-surface) 86%,transparent);box-shadow:0 1px 3px rgb(12 5 13/.12)}
+.car-dots{position:absolute;z-index:4;left:50%;translate:-50% 0;bottom:14px;display:flex;gap:2px;padding:0 10px;border-radius:999px;background:color-mix(in srgb,var(--bg-surface) 86%,transparent);box-shadow:0 1px 3px rgb(12 5 13/.12)}
 .car-dot{all:unset;cursor:pointer;padding:11px 4px;display:grid;place-items:center}
 .car-dot i{display:block;width:8px;height:8px;border-radius:4px;background:var(--border);background-image:linear-gradient(var(--accent-primary),var(--accent-primary));background-repeat:no-repeat;background-size:0 100%;transition:width .4s cubic-bezier(.2,.8,.2,1),background-color .3s}
 [dir=rtl] .car-dot i{background-position:right}
@@ -1825,31 +1825,22 @@ button.hot:hover{border-color:color-mix(in srgb,var(--accent-offer) 45%,transpar
 [data-scene="4"] .sf-col{animation:hmscroll 7s linear infinite}
 @keyframes hmscroll{from{transform:translateY(0)}to{transform:translateY(-50%)}}
 /* scene 5: the answer, reach by distance */
-[data-scene="5"] .mp-reach{opacity:1;transform:none;animation:hmpulse 2.4s ease-in-out 1s infinite}
 @keyframes hmpulse{50%{transform:scale(1.04)}}
-[data-scene="5"] .mp-houses rect.near{fill:var(--accent-primary)}
-[data-scene="5"] .st-tip{opacity:1;transform:none;transition-delay:1.2s}
-/* answer pins and popup card, as on the search map */
-.hm-you{opacity:0;transition:opacity .4s;width:26px;height:26px}
-.hm-you span{width:14px;height:14px}
-.hp{opacity:0;translate:0 14px;transition:opacity .4s,translate .5s cubic-bezier(.3,1.4,.5,1);pointer-events:none;cursor:pointer}
+/* answer: views climbing on businesses around the map */
+.hp{opacity:0;translate:0 14px;transition:opacity .4s,translate .5s cubic-bezier(.3,1.4,.5,1);pointer-events:none}
 .hp .mpin-dot{width:44px;height:44px}
 .hp .mpin-l{display:block!important;font-size:14px;padding:2px 8px;max-width:180px}
-.hp.on .mpin-dot{width:52px;height:52px}
-[dir=rtl] .st-in .mpin-l,[dir=rtl] .st-in .mcard{direction:rtl}
-.hm-mcard{left:16px;right:auto;bottom:auto;top:300px;width:488px;display:none;align-items:center;padding:12px 14px;gap:12px;flex-wrap:nowrap;font-size:14px}
-.hm-mcard .b{font-size:16px}
-.hm-mc-r{margin-top:6px}
-.hm-mc-l{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:13px;color:var(--text-primary)}
-.hm-mc-l .ic{color:var(--accent-primary);flex:none}
-.hm-mc-off{color:var(--accent-primary)}
-.hm-mc-a{display:flex;flex-direction:column;gap:6px;flex:none}
-.hm-mc-a .btn{pointer-events:none;white-space:nowrap}
-[data-scene="5"] .hm-you{opacity:1}
+[dir=rtl] .st-in .mpin-l,[dir=rtl] .st-in .hv{direction:rtl}
+.hv{display:flex;align-items:baseline;gap:5px;margin-bottom:6px;padding:6px 12px;border-radius:999px;background:var(--bg-surface);border:1px solid var(--border);box-shadow:0 1px 2px rgb(12 5 13/.06),0 10px 22px -12px rgb(12 5 13/.32);white-space:nowrap}
+.hv-n{display:inline-flex;align-items:center;gap:5px;color:var(--accent-primary)}
+.hv-n b{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--text-primary);min-width:2ch}
+.hv-l{font-size:12px;color:var(--text-secondary)}
+.hp.bump .hv{animation:hvbump .35s ease-out}
+@keyframes hvbump{40%{transform:scale(1.12)}}
+.hv-up{position:absolute;top:-6px;left:50%;translate:-50% 0;font-size:14px;font-weight:700;color:var(--status-open);pointer-events:none;animation:hvup .9s ease-out forwards}
+@keyframes hvup{from{opacity:0;transform:translateY(6px)}20%{opacity:1}to{opacity:0;transform:translateY(-26px)}}
 [data-scene="5"] .mp-pin{opacity:0}
-[data-scene="5"] .hp{opacity:1;translate:0 0;pointer-events:auto;transition-delay:calc(var(--k) * .12s + .3s)}
-[data-scene="5"] .hm-mcard.on{display:flex;animation:hmcard .35s cubic-bezier(.2,.8,.2,1)}
-@keyframes hmcard{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+[data-scene="5"] .hp{opacity:1;translate:0 0;transition-delay:calc(var(--k) * .14s + .2s)}
 /* composed screens inside the scenes */
 .mk{background:var(--bg-surface);border:1px solid var(--border);border-radius:14px;box-shadow:0 1px 2px rgb(12 5 13/.06),0 12px 28px -12px rgb(12 5 13/.22);font-size:13px;color:var(--text-primary);text-align:start}
 .mk b{font-weight:600}
@@ -1911,7 +1902,7 @@ button.hot:hover{border-color:color-mix(in srgb,var(--accent-offer) 45%,transpar
 .hm-foot nav a{color:var(--text-primary);padding:6px 0}
 .hm-foot>.muted{margin-inline-start:auto}
 @media (prefers-reduced-motion:reduce){
- .hm-slide,.st-map,.mp-world,.mp-reach,.mp-pin,.st-post,.st-count,.st-budget,.st-feed,.hp,.hm-you,.st-lab,.mp-houses rect{transition:none!important}
+ .hm-slide,.st-map,.mp-world,.mp-reach,.mp-pin,.st-post,.st-count,.st-budget,.st-feed,.hp,.st-lab,.mp-houses rect{transition:none!important}
  .st-in *{animation:none!important}.hm-car.auto .car-dot.on i{animation:none}
  [data-scene="3"] .sb-bar i{width:100%}
 }
@@ -1924,8 +1915,6 @@ button.hot:hover{border-color:color-mix(in srgb,var(--accent-offer) 45%,transpar
  .car-cta{display:flex;position:absolute;z-index:4;inset-inline:14px;bottom:56px;gap:8px;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .4s,transform .5s,visibility 0s .5s}
  .ans .car-cta{opacity:1;visibility:visible;transform:none;transition:opacity .5s .6s,transform .6s cubic-bezier(.2,.8,.2,1) .6s,visibility 0s}
  .car-cta{flex-direction:column;bottom:52px}
- .car-dots{inset-inline-start:50%;translate:-50% 0;bottom:14px}
- [dir=rtl] .car-dots{translate:50% 0}
  .car-cta .btn{width:100%;box-shadow:0 4px 14px -6px rgb(12 5 13/.35)}
  .car-txt::before,[dir=rtl] .car-txt::before{bottom:-24px;background:linear-gradient(to bottom,color-mix(in srgb,var(--bg-canvas) 70%,transparent) 0%,color-mix(in srgb,var(--bg-canvas) 50%,transparent) 70%,transparent 100%)}
  .hm-slide{align-self:start}

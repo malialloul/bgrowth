@@ -2093,7 +2093,7 @@ function hmMock(){const bn=tx(MKD.biz),its=MKD.items,av=(sz)=>Avatar({name:'Corn
  offer:`<div class="mk mk-off"><span class="mk-big">${amt('−20%')}</span><div><b>${L('Morning pastries','معجنات الصباح')}</b><span>${L('Croissant and cinnamon roll','كرواسان ولفافة القرفة')}</span><span class="mk-end">${Icon({name:'clock',size:'sm'})}${L('Ends in 2h 15m','ينتهي خلال 2 س 15 د')}</span></div></div>`,
  }}
 /* the hero canvas: a wide map on desktop, a tall one on phones; the scene sits at OX,OY */
-const hmLay=()=>window.innerWidth<=860?{W:520,H:900,OX:0,OY:400,ph:1,k:'p'}:S.lang==='ar'?{W:1100,H:500,OX:20,OY:22,ph:0,k:'dr'}:{W:1100,H:500,OX:560,OY:22,ph:0,k:'d'};
+const hmLay=()=>window.innerWidth<=860?{W:520,H:910,OX:0,OY:200,ph:1,k:'p'}:S.lang==='ar'?{W:1100,H:500,OX:20,OY:22,ph:0,k:'dr'}:{W:1100,H:500,OX:560,OY:22,ph:0,k:'d'};
 function hmMap(Ly){const{W,H,OX,OY}=Ly,cx=OX+262,cy=OY+214;let h=7;const rnd=()=>{h=(h*9301+49297)%233280;return h/233280};const houses=[],far=[];
  for(let y=0;y*45<H;y++)for(let x=0;x*42<W;x++){if(rnd()<.18)continue;const hx=22+x*42+rnd()*10,hy=24+y*45+rnd()*10;if(hx>W-10||hy>H-10||Math.hypot(hx-cx,hy-cy)<22)continue;houses.push([Math.round(hx),Math.round(hy)])}
  for(let i=0;i<80;i++){const a=rnd()*Math.PI*2,r=170+rnd()*300;far.push([Math.round(cx+Math.cos(a)*r*1.2),Math.round(cy+Math.sin(a)*r*.85)])}
@@ -2144,6 +2144,7 @@ function welcomeView(){
    ${qs.map((q,i)=>slide(i,`<p class="hm-qt">${q}</p>`)).join('')}
    ${slide(n-1,`<p class="hm-qt ans">${L('On Martly, your posts reach the people around you.','عمارتلي، بوستك بيوصل للناس اللي حواليك.')}</p><p class="hm-qs">${L('No need to go viral. People nearby see your offers and menu, ask from ready questions, and order on WhatsApp.','ما بدّك تصير viral. الناس القريبين بيشوفوا عروضك ومنيوك، بيسألوا من أسئلة جاهزة، وبيطلبوا منك عالواتساب.')}</p><div class="hm-cta">${reg}${second}</div>`)}
   </div>
+  <div class="car-cta hm-cta" ${HM.i===n-1?'':'inert'}>${reg}${second}</div>
   <div class="car-dots">${Array.from({length:n},(_,i)=>`<button type="button" class="car-dot${i<HM.i?' done':i===HM.i?' on':''}" data-hm="${i}" aria-label="${L('Go to slide','اذهب إلى الشريحة')} ${i+1}" ${i===HM.i?'aria-current="true"':''}><i></i></button>`).join('')}</div>
  </section>
 
@@ -2158,6 +2159,18 @@ function welcomeView(){
   </div>
   <p class="ty2-gold">${Icon({name:'grid',size:'sm'})}${L('Have more than one type? Put them all in one account and one catalogue.','عندك أكتر من نوع؟ بتقدر تجمعهم كلهم بحساب وكتالوج واحد.')}</p>
  </section>
+
+ <section class="hm-sec hm-faq">
+  <h2 class="hm-h2">${L('Questions before you start','أسئلة قبل ما تبلّش')}</h2>
+  ${[[L('Do I need to leave my current page and start over?','لازم أترك صفحتي الحالية وأبلّش من الصفر؟'),L('Not at all. Martly works alongside what you already have. Add links to your other pages, and customers find your catalogue, prices and menu in one place, then order from you on WhatsApp.','لأ أبداً. مارتلي بتكمّل شغلك الحالي. بتحط روابط صفحاتك هون، والزبون بيلاقي الكتالوج والأسعار والمنيو مرتّبين بمكان واحد، وبيطلب منك عالواتساب.')],
+    [L('Do you take a commission on orders?','بتاخدوا عمولة عالطلبات؟'),L('0% commission. Orders and messages go straight between you and your customer.','0% عمولة. الطلب والتواصل بيصيروا بينك وبين الزبون مباشرة.')],
+    [L('How do people interact without likes and comments?','كيف الناس بتتفاعل إذا ما في لايكات وكومنتات؟'),L('In a practical way. Instead of random comments and “price?”, customers tap ready questions and get an answer, or tag a friend privately without cluttering your page.','التفاعل هون عملي ومرتّب. بدل الكومنتات العشوائية و«السعر؟»، الزبون بيكبس أسئلة جاهزة وبياخد الجواب، أو بيعمل Tag خاص لصديقه بدون ما يعبّي صفحتك.')],
+    [L('Who sees my posts?','مين بيشوف منشوراتي؟'),L('People near your shop and the people who follow you. The feed orders posts and offers by distance and by the places someone follows, so you don’t have to trend.','الناس القريبين من محلك واللي عم يتابعوك. الصفحة الرئيسية بترتّب المنشورات والعروض حسب المسافة والمحلات المتابَعة، بدون ما تضطر تصير ترند.')],
+    [L('I don’t sell products or food. I offer a service or freelance work. Does it fit?','ما عندي منتجات أو أكل، بقدّم خدمة أو شغل حر. بينفعلي؟'),L('Yes. Martly supports products, food and drinks, services and portfolio work, and you can combine them all in one account.','إيه. مارتلي بتدعم منتجات، أكل ومشروبات، خدمات، وأعمال ومشاريع، وبتقدر تجمعهم كلهم بحساب واحد.')]
+   ].map(([q,a])=>`<details class="hm-q"><summary>${q}${Icon({name:'down',size:'sm'})}</summary><p>${a}</p></details>`).join('')}
+ </section>
+
+ <section class="hm-end"><h2 class="hm-h2">${L('Ready to put your business on Martly?','جاهز تحط شغلك على مارتلي؟')}</h2>${reg}</section>
 
  <section class="hm-near">
   <span class="hm-near-ic">${Icon({name:'pin'})}</span>
@@ -2181,11 +2194,11 @@ function hmInit(){const q=document.querySelector('.hm-car');clearTimeout(HM.time
  const reach=()=>{const [px,py]=HM.pin;let c=0;stIn.querySelectorAll('.mp-houses rect').forEach(r=>{const x=+r.getAttribute('x')+7,y=+r.getAttribute('y')+6,dd=Math.hypot(x-px,y-py),near=dd<96;r.classList.toggle('near',near);r.style.setProperty('--d',(dd/96*.5).toFixed(2)+'s');if(near)c++});
   stIn.querySelectorAll('.mp-reach,.mp-wave').forEach(e=>{e.setAttribute('cx',px);e.setAttribute('cy',py)});stIn.querySelector('.mp-pin').setAttribute('transform',`translate(${px} ${py})`);
   const nb=stIn.querySelector('[data-near]');if(nb)nb.textContent=c;
-  const lab=stIn.querySelector('.st-reachl'),lw=lab.offsetWidth||220,minX=Ly.OX+8,maxX=Ly.OX+512-lw;lab.style.left=Math.max(minX,Math.min(maxX,px-Ly.OX<290?px+104:px-104-lw))+'px';lab.style.top=Math.max(Ly.OY+130,Math.min(Ly.OY+420,py-14))+'px'};
+  const lab=stIn.querySelector('.st-reachl'),lw=lab.offsetWidth||220,minX=Ly.OX+14,maxX=Ly.OX+500-lw;lab.style.left=Math.max(minX,Math.min(maxX,px-Ly.OX<290?px+104:px-104-lw))+'px';lab.style.top=Math.max(Ly.OY+130,Math.min(Ly.OY+420,py-14))+'px'};
  const show=(i,user)=>{HM.i=Math.max(0,Math.min(n-1,i));if(user)HM.auto=false;stIn.dataset.scene=HM.i;stIn.classList.remove('moved');
   q.querySelectorAll('.hm-slide').forEach((s,k)=>{const on=k===HM.i;s.style.setProperty('--dir',k<HM.i?-1:k>HM.i?1:0);s.classList.toggle('on',on);if(on){s.removeAttribute('aria-hidden');s.inert=false}else{s.setAttribute('aria-hidden','true');s.inert=true}});
   q.querySelectorAll('.car-dot').forEach((s,k)=>{s.classList.toggle('done',k<HM.i);s.classList.toggle('on',k===HM.i);k===HM.i?s.setAttribute('aria-current','true'):s.removeAttribute('aria-current')});
-  if(HM.i===n-1)HM.auto=false;q.classList.toggle('ans',HM.i===n-1);sync();count();arm()};
+  if(HM.i===n-1)HM.auto=false;q.classList.toggle('ans',HM.i===n-1);q.querySelector('.car-cta').inert=HM.i!==n-1;sync();count();arm()};
  const sync=()=>{q.classList.toggle('auto',HM.auto);txt.setAttribute('aria-live',HM.auto?'off':'polite')};
  const arm=()=>{clearTimeout(HM.timer);const i2=q.querySelector('.car-dot.on i');if(i2){i2.style.animation='none';void i2.offsetWidth;i2.style.animation=''}
   if(HM.auto&&!q.classList.contains('hold')&&!document.hidden)HM.timer=setTimeout(()=>{if(document.contains(q)&&HM.auto)show(HM.i+1)},HM.int)};
@@ -2194,7 +2207,7 @@ function hmInit(){const q=document.querySelector('.hm-car');clearTimeout(HM.time
  q.querySelector('.car-dots').addEventListener('keydown',e=>{const rtl=document.documentElement.dir==='rtl';if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const fwd=(e.key==='ArrowRight')!==rtl;show(HM.i+(fwd?1:-1),true);q.querySelector('.car-dot.on')?.focus()}});
  /* drag by hand: the text follows the finger; a short tap on the answer moves the shop on the map */
  let d0=null;const rtl=document.documentElement.dir==='rtl';
- q.addEventListener('pointerdown',e=>{if(e.button>0||e.target.closest('a,button'))return;d0={x:e.clientX,y:e.clientY,drag:false,id:e.pointerId};clearTimeout(HM.timer)});
+ q.addEventListener('pointerdown',e=>{if(e.button>0||e.target.closest('a,button,.car-cta'))return;d0={x:e.clientX,y:e.clientY,drag:false,id:e.pointerId};clearTimeout(HM.timer)});
  q.addEventListener('pointermove',e=>{if(!still){const r=q.getBoundingClientRect();st.style.setProperty('--px',((e.clientX-r.left)/r.width-.5).toFixed(3));st.style.setProperty('--py',((e.clientY-r.top)/r.height-.5).toFixed(3))}
   if(!d0||e.pointerId!==d0.id)return;const dx=e.clientX-d0.x,dy=e.clientY-d0.y;
   if(!d0.drag&&Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)){d0.drag=true;q.classList.add('dragging');try{q.setPointerCapture(e.pointerId)}catch(_){}}

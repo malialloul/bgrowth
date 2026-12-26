@@ -388,7 +388,7 @@ function lockAllows(a,d){const b=mine(),r=(location.hash||'#').slice(1);
  return VIEW_ACTIONS.has(a)}
 const lockCopy=()=>{const b=mine();return b.status==='rejected'?{t:L('Registration not approved','لم تتم الموافقة على التسجيل'),p:L(`${tx(b.name)} wasn’t approved, so it can’t post, reply, follow or order. Fix the details and resubmit.`,`لم تتم الموافقة على ${tx(b.name)}، لذا لا يمكنه النشر أو الرد أو المتابعة أو الطلب. عدّل البيانات وأعد الإرسال.`),icon:'alert'}
  :b.status==='suspended'?{t:L('Business suspended','النشاط معلّق'),p:L(`${tx(b.name)} is suspended after a moderation review. You can look around, but you can’t act until the Martly team lifts it.`,`${tx(b.name)} معلّق بعد مراجعة إشرافية. يمكنك التصفح، لكن لا يمكنك القيام بأي إجراء حتى يرفع فريق مارتلي التعليق.`),icon:'ban'}
- :{t:L('Waiting for approval','بانتظار الموافقة'),p:L(`You can look around Martly, but ${tx(b.name)} can’t post, edit its storefront, reply, follow, like or order until an admin approves it. This usually takes a day.`,`يمكنك تصفح مارتلي، لكن لا يمكن لـ${tx(b.name)} النشر أو تعديل واجهته أو الرد أو المتابعة أو الإعجاب أو الطلب حتى يوافق عليه مشرف. يستغرق ذلك عادةً يومًا.`),icon:'clock'}};
+ :{t:L('Waiting for approval','بانتظار الموافقة'),p:L(`You can look around Martly, but ${tx(b.name)} can’t post, edit its storefront, reply, follow or order until an admin approves it. This usually takes a day.`,`يمكنك تصفح مارتلي، لكن لا يمكن لـ${tx(b.name)} النشر أو تعديل واجهته أو الرد أو المتابعة أو الطلب حتى يوافق عليه مشرف. يستغرق ذلك عادةً يومًا.`),icon:'clock'}};
 const lockHint=()=>mine()?.status==='suspended'?L('Not available while your business is suspended','غير متاح أثناء تعليق نشاطك'):L('Available after your business is approved','متاح بعد الموافقة على نشاطك');
 /* grey out every action a locked business can't take, and keep a hint on it */
 function markLocked(){if(!locked())return;const h=lockHint();
@@ -461,7 +461,7 @@ function shell(content,route){
  const many=items.length>5,primary=!many?items:(S.role==='business'?(hasInv(mine())?['biz','biz-items','biz-invoices','biz-inbox']:['biz','biz-inbox','biz-post','biz-items']):S.role==='user'?['feed','search','offers','profile']:items.slice(0,4).map(x=>x.h)).map(h=>typeof h==='string'?items.find(x=>x.h===h):h).filter(Boolean),rest=many?items.filter(x=>!primary.includes(x)):[];
  const tabs=primary,moreOn=rest.some(x=>isOn(x.h)),moreCount=rest.reduce((a,x)=>a+(x.c||0),0);
  let banner='';
- if(S.role==='guest'&&!guestBannerOff()&&!/^(login|signup|welcome|onboard|forgot|contact|terms)/.test(route))banner=`<div class="banner slim" role="region" aria-label="${L('Guest notice','تنبيه الزائر')}">${Icon({name:'eye',size:'sm'})}<span class="grow ell">${L('Browsing as a guest. Sign up to like, save, follow and ask.','أنت تتصفح كزائر. أنشئ حسابًا للإعجاب والحفظ والمتابعة والسؤال.')}</span>${IconButton({cls:'ghost bx',action:'guestBannerOff',label:L('Dismiss','إخفاء'),icon:Icon({name:'x',size:'sm'})})}</div>`;
+ if(S.role==='guest'&&!guestBannerOff()&&!/^(login|signup|welcome|onboard|forgot|contact|terms)/.test(route))banner=`<div class="banner slim" role="region" aria-label="${L('Guest notice','تنبيه الزائر')}">${Icon({name:'eye',size:'sm'})}<span class="grow ell">${L('Browsing as a guest. Sign up to save, follow and ask.','أنت تتصفح كزائر. أنشئ حسابًا للحفظ والمتابعة والسؤال.')}</span>${IconButton({cls:'ghost bx',action:'guestBannerOff',label:L('Dismiss','إخفاء'),icon:Icon({name:'x',size:'sm'})})}</div>`;
  if(S.role==='business'&&mine().status==='pending_review')banner=`<div class="banner warn">${Icon({name:'clock',size:'sm'})}<span>${L('Your business is under review. You can look around, but posting, editing, replying, following and ordering open once an admin approves it.','نشاطك قيد المراجعة. يمكنك التصفح، لكن النشر والتعديل والرد والمتابعة والطلب تُتاح بعد موافقة المشرف.')}</span>${Button({size:'sm',cls:'right',href:'#pending',label:L('View status','عرض الحالة')})}</div>`;
  if(S.role==='business'&&mine().status==='rejected')banner=`<div class="banner danger">${Icon({name:'alert',size:'sm'})}<span>${L('Your registration was not approved. Fix the details and resubmit to use Martly.','لم تتم الموافقة على تسجيلك. عدّل البيانات وأعد الإرسال لاستخدام مارتلي.')}</span>${Button({size:'sm',cls:'right',href:'#pending',label:L('See reason','عرض السبب')})}</div>`;
  if(S.role==='business'&&mine()?.catFix&&!/^biz-category/.test(route))banner=catFixBanner();
@@ -603,13 +603,12 @@ function postCard(p,full,ib){
  ${(off||pdr)&&full?`<h2 class="vh">${L('Offer','العرض')}</h2>`:''}${off?`<a href="#store-${off.b}-offers" class="poff"><span class="poff-big">${amt(offerHead(off).big)}${altLine(offerHead(off).usd)}</span><span class="poff-t"><b>${E(off.title)}</b><span class="poff-l">${esc(offerHead(off).line)}</span><span class="poff-h">${Icon({name:'clock',size:'sm'})}${endLabel(off.end-t)}</span></span></a>`:''}${pdr?`<a href="#store-${pdr.b}-offers" class="poff pgrp"><span class="poff-big">${amt(offerHead(pdr).big)}${altLine(offerHead(pdr).usd)}</span><span class="poff-t">${Badge({variant:'group',style:'align-self:flex-start',icon:'users',label:L('Group offer','عرض جماعي')})}<b>${E(pdr.title)}</b><span class="poff-l">${esc(offerHead(pdr).line)}</span><span class="poff-h">${dropState(pdr)==='full'?L('Complete','اكتمل'):dropState(pdr)==='soon'?L('Starts ','يبدأ ')+bd(dt(pdr.start)):L(`${dropLeft(pdr)} more needed`,`مطلوب ${dropLeft(pdr)} بعد`)}</span></span></a>`:''}
  ${qs.length&&!ib?`<div class="pqs"><span class="muted sm pqs-l">${L('Ask this business','اسأل النشاط')}</span><div class="askwrap">${qs.map((q,qi)=>`<a class="askchip" href="#post-${p.id}" data-a="askQ" data-p="${p.id}" data-v="${qi}">${Icon({name:'msg',size:'sm'})}<span>${E(q.label)}</span></a>`).join('')}</div></div>`:''}
  <div class="pact"><div class="pact-s">
-  ${own?'':Button({variant:'ghost',cls:'pib '+(liked?'liked':''),action:'like','aria-pressed':liked,'aria-label':`${p.likes} ${plural(p.likes,'like','likes','إعجاب','إعجابات')}. ${L('Like','إعجاب')}`,data:{id:p.id},icon:'heart',children:`<span aria-hidden="true">${p.likes}</span>`})}
   ${ib?`<button type="button" class="btn ghost pib ibx-tog${ib.open?' on':''}" data-a="ibxTog" data-id="${p.id}" aria-expanded="${ib.open}" aria-controls="ibq-${p.id}" aria-label="${ib.count??cmts} ${plural(ib.count??cmts,'question','questions','سؤال','أسئلة')}${ib.waiting?`, ${ib.waiting} ${L('waiting','بانتظار الرد')}`:''}. ${ib.open?L('Hide questions','إخفاء الأسئلة'):L('Show questions','عرض الأسئلة')}">${Icon({name:'msg'})}<span aria-hidden="true">${ib.count??cmts}</span>${ib.waiting?`<span class="ibx-dot" aria-hidden="true">${ib.waiting}</span>`:''}</button>`:Button({variant:'ghost',cls:'pib',href:own?'#biz-inbox':'#post-'+p.id,'aria-label':own?`${cmts} ${plural(cmts,'question','questions','سؤال','أسئلة')} — ${L('open inbox','فتح صندوق الطلبات')}`:`${cmts} ${plural(cmts,'question','questions','سؤال','أسئلة')}`,icon:'msg',children:`<span aria-hidden="true">${cmts}</span>`})}
   ${ib?'':Button({variant:'ghost',cls:'pib',action:'tagOpen','aria-label':L('Tag friends','الإشارة إلى أصدقاء'),title:L('Tag friends','الإشارة إلى أصدقاء'),data:{id:p.id},icon:'at'})}
   ${own?'':Button({variant:'ghost',cls:'pib '+(saved?'on':''),action:'save','aria-pressed':saved,'aria-label':saved?L('Saved','محفوظ'):L('Save','حفظ'),title:saved?L('Saved','محفوظ'):L('Save','حفظ'),data:{id:p.id},icon:'bookmark'})}
   ${Button({variant:'ghost',cls:'pib',action:'share','aria-label':L('Share','مشاركة'),title:L('Share','مشاركة'),data:{id:p.id},icon:'share'})}
  </div>
-  ${own?`<span class="pact-c muted sm" title="${L('Views, likes and saves','المشاهدات والإعجابات والمحفوظات')}">${Icon({name:'eye',size:'sm'})} ${fmtN(views(p))} ${plural(views(p),'view','views','مشاهدة','مشاهدات')} · ${Icon({name:'heart',size:'sm'})} ${p.likes} · ${Icon({name:'bookmark',size:'sm'})} ${p.saves}</span>`:`<div class="pact-c">
+  ${own?`<span class="pact-c muted sm" title="${L('Views and saves','المشاهدات والمحفوظات')}">${Icon({name:'eye',size:'sm'})} ${fmtN(views(p))} ${plural(views(p),'view','views','مشاهدة','مشاهدات')} · ${Icon({name:'bookmark',size:'sm'})} ${p.saves}</span>`:`<div class="pact-c">
   ${Button({size:'sm',action:'callOpen','aria-label':`${L('Call','اتصال')} ${esc(b.phone)}`,data:{id:b.id},icon:'phone',label:L('Call','اتصال')})}
   ${b.wa?Button({variant:'wa',size:'sm',action:'waPost',data:{id:p.id},icon:'wa',label:'WhatsApp'}):''}</div>`}${ib?`<button type="button" class="btn ghost pib ibx-chev${ib.open?' up':''}" data-a="ibxTog" data-id="${p.id}" aria-expanded="${ib.open}" aria-controls="ibq-${p.id}" aria-label="${ib.open?L('Hide questions','إخفاء الأسئلة'):L('Show questions','عرض الأسئلة')}">${Icon({name:'down'})}</button>`:''}
  </div>${ib?`<div class="ibx-qs" id="ibq-${p.id}"${ib.open?'':' hidden'}>${ib.body}</div>`:''}`});
@@ -2082,90 +2081,67 @@ function lxShop(c){const{W,H}=c,st={k:'open'};
  return `<div class="lx-shop" style="--w:${W}"><svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><g filter="url(#lxrough)">${shapes}</g>
  <text x="${W/2}" y="${H-141}" text-anchor="middle" class="lx-signt">${L(c.sign[0],c.sign[1])}</text>
  <text x="${dx+dw/2}" y="${H-46}" text-anchor="middle" class="lx-opent" style="fill:var(--status-open)">${L('OPEN','مفتوح')}</text></svg></div>`}
-function lxPhone(){return `<div class="lx-phone" aria-hidden="true"><div class="lx-scr">
- <div class="lx-ph-bar"><span class="b">${L('Near you','بالقرب منك')}</span><span class="lx-ph-dots"><i></i><i></i></span></div>
- <div class="lx-ph-hot">${Badge({variant:'offer',icon:'flame',label:L('Hot offer','عرض ساخن')})}<b>${L('20% off all pastries','خصم 20% على كل المعجنات')}</b><span class="lx-ph-cd">${Icon({name:'clock',size:'sm'})}${L('Ends in 2h 15m','ينتهي خلال 2 س 15 د')}</span></div>
- <div class="lx-ph-post"><div class="lx-ph-h"><span class="lx-ph-av">CB</span><div><b>${L('Corner Bakery','مخبز الزاوية')}</b><div class="lx-ph-m">${L('Bakery, 400 m','مخبز، 400 م')}</div></div>${Badge({variant:'open',label:L('Open','مفتوح')})}</div>
-  <div class="lx-ph-img t1">${Icon({name:'cake'})}</div><p>${L('Fresh sourdough is out of the oven.','خبز العجين المخمّر خرج للتو من الفرن.')}</p>
-  <div class="lx-ph-qs"><b>${L('Ask:','اسأل:')}</b><span>${L('Still available?','متوفر؟')}</span><span>${L('Do you deliver?','هل توصلون؟')}</span></div>
-  <div class="lx-ph-act"><span class="lx-ph-wa">${Icon({name:'wa',size:'sm'})}${L('Order on WhatsApp','اطلب عبر واتساب')}</span><span class="lx-ph-ib">${Icon({name:'bookmark',size:'sm'})}</span></div></div>
- <div class="lx-ph-post sm2"><div class="lx-ph-h"><span class="lx-ph-av t3">GS</span><div><b>${L('Glow Studio','استوديو غلو')}</b><div class="lx-ph-m">${L('Salon, 1.2 km','صالون، 1.2 كم')}</div></div></div></div>
- </div></div>`}
-function lxStorePhone(){const it=(n,p,t)=>`<div class="lx-ph-item"><span class="lx-ph-th t${t}">${Icon({name:'coffee',size:'sm'})}</span><span class="grow"><b>${n}</b></span><span class="lx-ph-pr">${p}</span></div>`;
- return `<div class="lx-phone lx-phone2" aria-hidden="true"><div class="lx-scr">
- <div class="lx-ph-cover t2">${Icon({name:'coffee'})}<span class="lx-ph-mono">SC</span></div>
- <div class="lx-ph-h" style="margin-top:-18px"><span class="lx-ph-av t2" style="width:44px;height:44px;border:3px solid var(--bg-surface)">SC</span><div><b>${L('Saha Café','مقهى الساحة')}</b><div class="lx-ph-m">${L('Café · 525 m · Open until 23:00','مقهى · 525 م · مفتوح حتى 23:00')}</div></div></div>
- <div class="lx-ph-act" style="margin:10px 0 6px"><span class="lx-ph-fol">${Icon({name:'plus',size:'sm'})}${L('Follow','متابعة')}</span><span class="lx-ph-wa">${Icon({name:'wa',size:'sm'})}WhatsApp</span></div>
- <div class="lx-ph-tabs"><span class="on">${L('Menu','القائمة')}</span><span>${L('Posts','المنشورات')}</span><span>${L('Offers','العروض')}</span></div>
- ${it(L('Manoushe zaatar','منقوشة زعتر'),'1.50',1)}${it(L('Cheese croissant','كرواسان جبنة'),'2.00',3)}${it(L('Iced latte','لاتيه مثلج'),'3.50',4)}
- </div></div>`}
 function welcomeView(){
  const lg=logged(),home=S.role==='business'?'biz':S.role==='admin'?'admin':'feed',homeLbl=S.role==='business'?L('Back to your dashboard','العودة إلى لوحة التحكم'):S.role==='admin'?L('Back to moderation','العودة إلى الإشراف'):L('Back to your feed','العودة إلى صفحتك الرئيسية');
- const signup=(cls='lg')=>lg?Button({variant:'primary',cls:cls,href:`#${home}`,label:homeLbl}):Button({variant:'primary',cls:cls,href:'#signup',action:'suReset',label:L('Create a free account','أنشئ حسابًا مجانيًا')});
- const reg=(cls='lg',pri)=>S.role==='business'?'':Button({cls:`${pri?'primary ':''}${cls}`,href:'#onboard',icon:Icon({name:'store',size:'sm'}),label:L('Register your business','سجّل نشاطك التجاري')});
- const shops=[{W:180,H:240,wall:'var(--t1)',aw:'var(--accent-offer)',door:'var(--accent-primary)',sign:['Bakery','مخبز'],up:'ac',goods:'bread'},{W:200,H:270,wall:'var(--t2)',aw:'var(--accent-primary)',door:'var(--accent-offer)',sign:['Café','مقهى'],up:'shutters',goods:'cups'},{W:210,H:300,wall:'var(--t4)',aw:'var(--text-primary)',door:'var(--accent-primary)',sign:['Fashion','أزياء'],up:'balcony',goods:'shirts'},{W:190,H:285,wall:'var(--t3)',aw:'var(--accent-primary)',door:'var(--text-primary)',sign:['Repairs','تصليح'],up:'twin',goods:'phones'},{W:170,H:255,wall:'var(--t5)',aw:'var(--status-closed)',door:'var(--accent-offer)',sign:['Studio','استوديو'],up:'box',goods:'camera'},{W:190,H:250,wall:'var(--t2)',aw:'var(--accent-offer)',door:'var(--accent-primary)',sign:['Salon','صالون'],up:'ac',goods:'salon'}];
- const idea=(icn,h,p)=>`<div class="lx-idea"><span class="lx-ic">${Icon({name:icn})}</span><h3>${h}</h3><p>${p}</p></div>`;
- const step=(h,p)=>`<li><b>${h}</b><span>${p}</span></li>`;
- const tool=(icn,h,p)=>`<li><span class="lx-ic sm">${Icon({name:icn,size:'sm'})}</span><div><b>${h}</b><span>${p}</span></div></li>`;
- return `<div class="page lx">
- <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lxrough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter></svg>
- <section class="lx-hero">
-  <div><h1 class="lx-h1">${L('Local businesses, one feed away.','المحلات القريبة منك، في صفحة واحدة.')}</h1>
-  <p class="lx-lead">${L('Martly is where local businesses share their offers, menus, products and services, and where people nearby find them, ask questions and order on WhatsApp.','مارتلي هو المكان الذي تعرض فيه المحلات عروضها وقوائمها ومنتجاتها وخدماتها، ويجدها فيه الناس القريبون منها، فيسألون ويطلبون عبر واتساب.')}</p>
-  <div class="lx-cta">${signup()}${reg()}</div>
-  ${lg?'':`<p class="lx-alt">${L('Already have an account?','لديك حساب؟')} <a class="mention" href="#login">${L('Log in','سجّل الدخول')}</a> ${L('or','أو')} <a class="mention" href="#feed" data-a="asGuest">${L('browse as a guest','تصفّح كزائر')}</a>.</p>`}</div>
-  ${lxPhone()}
+ const t=Date.now(),town=region(S.me.region)||REGIONS[0];
+ const day=new Date().toLocaleDateString(S.lang==='ar'?'ar-LB-u-nu-latn':'en-GB',{weekday:'long',day:'numeric',month:'long'});
+ const offs=activeOffers().filter(o=>o.start<=t).sort((a,c)=>a.end-c.end).slice(0,5);
+ const row=o=>{const b=biz(o.b),h=offerHead(o),d=fmtKm(distTo(b));return `<li><button type="button" class="hm-off" data-a="offView" data-id="${o.id}" data-kind="o">
+  <span class="hm-left${urgent(o.end-t)?' soon':''}">${openEnd(o)?L('Ongoing','مستمر'):`<b>${esc(left(o.end-t))}</b><span>${L('left','متبقٍ')}</span>`}</span>
+  <span class="hm-ot"><b>${E(o.title)}</b><span>${E(b.name)}${d?`${L(', ','، ')}<bdi>${esc(d)}</bdi>`:''}</span></span>
+  <span class="hm-val">${amt(h.big)}</span></button></li>`};
+ const shops=S.businesses.filter(visibleBiz).sort((a,c)=>(distTo(a)??1e9)-(distTo(c)??1e9)).slice(0,6);
+ const shop=b=>{const st=status(b),d=fmtKm(distTo(b));return `<li><a class="hm-shop" href="#store-${b.id}">${bav(b,40)}
+  <span class="hm-sn"><b>${E(b.name)}${ver(b)}</b><span>${E(cat(b.cat))}</span></span>
+  <span class="hm-sw">${E(region(b.region))}${d?`<span class="muted">${L(', ','، ')}<bdi>${esc(d)}</bdi></span>`:''}</span>
+  <span class="hm-st ${st.k==='open'?'on':''}">${st.label}</span></a></li>`};
+ const qa=(q,a)=>`<details class="hm-q"><summary>${q}${Icon({name:'down',size:'sm'})}</summary><p>${a}</p></details>`;
+ const get=(h,p)=>`<li><b>${h}</b><span>${p}</span></li>`;
+ return `<div class="page hm">
+ <section class="hm-hero">
+  <div class="hm-intro">
+   <h1>${L('See what the shops around you have today.','اعرف ما لدى المحلات من حولك اليوم.')}</h1>
+   <p class="hm-lead">${L('Offers, menus and new stock from shops nearby, in one feed. When you want something, you order on WhatsApp, the way you already do.','العروض والقوائم والبضاعة الجديدة من المحلات القريبة، في صفحة واحدة. وعندما تريد شيئًا، تطلبه عبر واتساب كما تفعل دائمًا.')}</p>
+   <div class="hm-cta">${lg?Button({variant:'primary',cls:'lg',href:`#${home}`,label:homeLbl}):Button({variant:'primary',cls:'lg',href:'#feed',action:'asGuest',label:L('Browse shops','تصفّح المحلات')})}${S.role==='business'?'':Button({cls:'lg',href:'#onboard',icon:Icon({name:'store',size:'sm'}),label:L('Add your shop','أضف محلك')})}</div>
+   ${lg?'':`<p class="hm-alt">${L('New here?','جديد هنا؟')} <a class="mention" href="#signup" data-a="suReset">${L('Create an account','أنشئ حسابًا')}</a>. ${L('Already have one?','لديك حساب؟')} <a class="mention" href="#login">${L('Log in','سجّل الدخول')}</a>.</p>`}
+  </div>
+  <section class="hm-board" aria-labelledby="hm-today">
+   <header><h2 id="hm-today">${L(`Today in ${town.en}`,`اليوم في ${town.ar}`)}</h2><span>${esc(day)}</span></header>
+   ${offs.length?`<ul>${offs.map(row).join('')}</ul>`:`<p class="hm-none">${L('No offers are running right now. Shops post new ones most days.','لا توجد عروض حاليًا. تنشر المحلات عروضًا جديدة معظم الأيام.')}</p>`}
+   <a class="hm-more" href="#offers">${L('All offers','كل العروض')}</a>
+  </section>
  </section>
 
- <section class="lx-sec"><h2 class="lx-h2 wide">${L('Everything local, in one place.','كل ما هو محلي، في مكان واحد.')}</h2>
-  <div class="lx-ideas">
-   ${idea('pin',L('Find what’s near you','اكتشف ما حولك'),L('A feed of posts and offers from businesses around you, sorted by distance and the places you follow. Filter by category, open now or who delivers to you.','صفحة بمنشورات وعروض المحلات من حولك، مرتّبة حسب المسافة والمحلات التي تتابعها. صفِّ حسب الفئة أو المفتوح الآن أو من يوصل إليك.'))}
-   ${idea('store',L('Every business, one clear page','لكل نشاط صفحة واضحة'),L('Menu, products, services and past work live together with opening hours, location and delivery areas.','القائمة والمنتجات والخدمات والأعمال السابقة في مكان واحد، مع أوقات الدوام والموقع ومناطق التوصيل.'))}
-   ${idea('wa',L('Ask and order in one tap','اسأل واطلب بنقرة'),L('Customers pick from questions the business set, or order on WhatsApp with the message already written.','يختار الزبائن من أسئلة حددها النشاط، أو يطلبون عبر واتساب برسالة مكتوبة مسبقًا.'))}
-   ${idea('flame',L('Offers with a deadline','عروض بوقت محدد'),L('Offers run on a countdown and show at the top of the feed until they end.','العروض الساخنة تعمل بعدّ تنازلي وتبقى في أعلى الصفحة حتى تنتهي.'))}
-  </div></section>
-
- <section class="lx-sec lx-how"><h2 class="lx-h2 wide">${L('How it works','كيف يعمل')}</h2>
-  <div class="lx-split2">
-   <div class="lx-side"><h3>${L('For customers','للزبائن')}</h3><ol class="lx-steps">${step(L('Set your area','حدّد منطقتك'),L('Pick your country and city to see businesses near you.','اختر بلدك ومدينتك لترى المحلات القريبة.'))}${step(L('Follow what you like','تابع ما يعجبك'),L('Their posts and offers come first in your feed.','تظهر منشوراتها وعروضها أولًا في صفحتك.'))}${step(L('Ask, save or order','اسأل أو احفظ أو اطلب'),L('Send a question, save an offer, or order on WhatsApp.','أرسل سؤالًا أو احفظ عرضًا أو اطلب عبر واتساب.'))}</ol></div>
-   <div class="lx-side"><h3>${L('For businesses','لأصحاب الأعمال')}</h3><ol class="lx-steps">${step(L('Register your business','سجّل نشاطك'),L('Verify your phone and add your details. An admin reviews it before it goes live.','تحقق من رقمك وأضف بياناتك، ويراجعها مشرف قبل النشر.'))}${step(L('Add what you offer','أضف ما تقدّمه'),L('Food items, products, services or portfolio work, with photos and prices.','أصناف طعام أو منتجات أو خدمات أو أعمال سابقة، مع الصور والأسعار.'))}${step(L('Post and promote','انشر وروّج'),L('Share updates and offers. Print a QR code for your counter.','شارك التحديثات والعروض الساخنة، واطبع رمز QR للكاونتر.'))}${step(L('Answer in one inbox','أجب من صندوق واحد'),L('Questions and requests arrive together, and orders come on WhatsApp.','تصلك الأسئلة والطلبات معًا، والطلبات عبر واتساب.'))}</ol></div>
-  </div></section>
-
- <section class="lx-sec lx-biz2"><div class="lx-awn" aria-hidden="true"><i></i><b></b></div>
-  <h2 class="lx-h2 wide">${L('A complete toolkit for your business','أدوات متكاملة لنشاطك')}</h2><p class="lx-p">${L('No website to build. Everything a local business needs to be found and get orders.','لا حاجة لبناء موقع. كل ما يحتاجه النشاط المحلي ليُكتشف ويستقبل الطلبات.')}</p>
-  <ul class="lx-tools">
-   ${tool('layout',L('Storefront page','صفحة الواجهة'),L('Your profile, hours, location and contact.','ملفك وأوقاتك وموقعك وطرق التواصل.'))}
-   ${tool('grid',L('Business offerings','ما يقدّمه نشاطك'),L('Menu, products, services and portfolio in one list.','القائمة والمنتجات والخدمات والأعمال في قائمة واحدة.'))}
-   ${tool('flame',L('Offers','العروض'),L('Discounts and bundles with a countdown.','خصومات وباقات بعدّ تنازلي.'))}
-   ${tool('inbox',L('Inbox','صندوق الطلبات'),L('Customer questions and requests in one place.','أسئلة الزبائن وطلباتهم في مكان واحد.'))}
-   ${tool('chart',L('Analytics','الإحصاءات'),L('Views, WhatsApp taps and followers.','المشاهدات ونقرات واتساب والمتابعون.'))}
-   ${tool('qr',L('QR codes','رموز QR'),L('Printable table cards for your page and menu.','بطاقات طاولة قابلة للطباعة لصفحتك وقائمتك.'))}
-   ${tool('truck',L('Delivery areas','مناطق التوصيل'),L('Whole countries or specific cities.','دول كاملة أو مدن محددة.'))}
-   ${tool('tag',L('Categories and brands','الفئات والماركات'),L('Organise what you sell your way.','نظّم ما تبيعه على طريقتك.'))}
-  </ul></section>
-
- <section class="lx-sec lx-split2">
-  <div><h2 class="lx-h2">${L('Safe by design','آمن من الأساس')}</h2><ul class="lx-list">
-   <li>${Icon({name:'shield',size:'sm'})}${L('Every business is reviewed before it goes live.','يُراجَع كل نشاط قبل أن يظهر للعامة.')}</li>
-   <li>${Icon({name:'verified',size:'sm'})}${L('Verified badges for confirmed businesses.','شارة توثيق للأنشطة المؤكدة.')}</li>
-   <li>${Icon({name:'msg',size:'sm'})}${L('Preset questions keep messages clear and spam-free.','الأسئلة المحددة مسبقًا تبقي الرسائل واضحة وخالية من الإزعاج.')}</li>
-   <li>${Icon({name:'flag',size:'sm'})}${L('Anyone can report, block or mute.','يمكن لأي شخص الإبلاغ أو الحظر أو الكتم.')}</li></ul></div>
-  <div><h2 class="lx-h2">${L('Works wherever you are','يعمل أينما كنت')}</h2><ul class="lx-list">
-   <li>${Icon({name:'globe',size:'sm'})}${L('Any country and any city.','أي بلد وأي مدينة.')}</li>
-   <li>${Icon({name:'text',size:'sm'})}${L('Arabic and English, right to left or left to right.','العربية والإنجليزية، من اليمين إلى اليسار أو العكس.')}</li>
-   <li>${Icon({name:'percent',size:'sm'})}${L('Prices in local currency, always labelled.','الأسعار بالعملة المحلية مع ذكرها دائمًا.')}</li>
-   <li>${Icon({name:'clock',size:'sm'})}${L('Opening hours that run past midnight.','أوقات دوام تمتد بعد منتصف الليل.')}</li></ul></div>
+ <section class="hm-sec">
+  <div class="hm-sh"><h2>${L('Shops on Martly','محلات على مارتلي')}</h2><a href="#search">${L('Find a shop','ابحث عن محل')}</a></div>
+  <ul class="hm-shops">${shops.map(shop).join('')}</ul>
  </section>
 
- <section class="lx-sec lx-end2">
-  <h2 class="lx-h2 wide">${L('Bring your street online.','اجعل شارعك متاحًا على الإنترنت.')}</h2>
-  <p class="lx-p">${L('Join as a customer, or put your business on the map.','انضم كزبون، أو ضع نشاطك على الخريطة.')}</p>
-  <div class="lx-cta">${signup()}${reg()}</div>
-  <div class="lx-endmock">${lxStorePhone()}</div>
+ <section class="hm-sec hm-own">
+  <div>
+   <h2>${L('Have a shop?','عندك محل؟')}</h2>
+   <p>${L('Put your menu, products or services on Martly once. After that, post when you have something new or a deal to run. People nearby see it in their feed and message you on WhatsApp.','ضع قائمتك أو منتجاتك أو خدماتك على مارتلي مرة واحدة. بعدها انشر كلما وصل شيء جديد أو عندك عرض. يراه الناس القريبون في صفحتهم ويراسلونك عبر واتساب.')}</p>
+   ${S.role==='business'?'':Button({variant:'primary',href:'#onboard',icon:Icon({name:'store',size:'sm'}),label:L('Register your business','سجّل نشاطك التجاري')})}
+  </div>
+  <ul class="hm-get">
+   ${get(L('One page for everything','صفحة واحدة لكل شيء'),L('Menu or products, opening hours, location, delivery areas, and a QR code to print for the counter.','القائمة أو المنتجات، أوقات الدوام، الموقع، مناطق التوصيل، ورمز QR تطبعه للكاونتر.'))}
+   ${get(L('Offers that end on time','عروض تنتهي في وقتها'),L('Set a discount or a bundle with an end time. It shows at the top of the feed until it ends.','حدّد خصمًا أو باقة مع وقت انتهاء. يظهر في أعلى الصفحة حتى ينتهي.'))}
+   ${get(L('Orders on WhatsApp','الطلبات عبر واتساب'),L('Customers pick a question you set, or send an order that is already written out. Questions land in one inbox.','يختار الزبون سؤالًا حددته، أو يرسل طلبًا مكتوبًا مسبقًا. وتصل الأسئلة إلى صندوق واحد.'))}
+  </ul>
  </section>
- <footer class="lx-foot2"><div class="lx-fb">${LOGO(36)}<div><b>${L('Martly','مارتلي')}</b><div class="muted sm">${L('Local businesses, one feed away.','المحلات القريبة منك، في صفحة واحدة.')}</div></div></div>
- <nav class="lx-fl" aria-label="${L('Footer','التذييل')}"><a href="#contact">${L('Contact us','تواصل معنا')}</a><a href="#terms">${L('Terms of service','شروط الخدمة')}</a></nav>
- <div class="lx-fc muted sm">© ${new Date().getFullYear()} Martly · <button class="linkbtn" data-a="modal" data-m="role">${L('Prototype: view as','نموذج أولي: العرض كـ')} ${roleName()}</button></div></footer>
+
+ <section class="hm-sec hm-faq">
+  <h2>${L('Questions people ask','أسئلة يطرحها الناس')}</h2>
+  ${qa(L('Do I need to download an app?','هل أحتاج إلى تنزيل تطبيق؟'),L('No. Martly opens in your browser, and you can add it to your home screen if you use it often.','لا. يفتح مارتلي في المتصفح، ويمكنك إضافته إلى شاشتك الرئيسية إذا كنت تستخدمه كثيرًا.'))}
+  ${qa(L('Can I look around without an account?','هل يمكنني التصفح بدون حساب؟'),L('Yes. Shops, menus and offers are open to everyone. You need an account to save, follow, ask a shop something or order.','نعم. المحلات والقوائم والعروض متاحة للجميع. تحتاج إلى حساب للحفظ والمتابعة وسؤال المحل والطلب.'))}
+  ${qa(L('How does ordering work?','كيف يتم الطلب؟'),L('Pick what you want and Martly opens WhatsApp with the order written out. You send it to the shop yourself, and you pay the shop the way you normally would.','اختر ما تريد فيفتح مارتلي واتساب والطلب مكتوب. ترسله أنت إلى المحل، وتدفع للمحل كما تفعل عادةً.'))}
+  ${qa(L('Which areas are covered?','ما المناطق المتاحة؟'),L('Martly started with shops in Saksakiyeh and the towns around it. A business in any city can register.','بدأ مارتلي مع محلات السكسكية والبلدات المحيطة بها. ويمكن لأي نشاط في أي مدينة أن يسجّل.'))}
+  ${qa(L('Are shops checked?','هل تتم مراجعة المحلات؟'),L('Yes. An admin reviews every new business before it shows up, and anyone can report a page.','نعم. يراجع مشرف كل نشاط جديد قبل ظهوره، ويمكن لأي شخص الإبلاغ عن صفحة.'))}
+ </section>
+
+ <footer class="hm-foot"><div class="hm-fb">${LOGO(28)}<b>${L('Martly','مارتلي')}</b></div>
+  <nav aria-label="${L('Footer','التذييل')}"><a href="#contact">${L('Contact us','تواصل معنا')}</a><a href="#terms">${L('Terms of service','شروط الخدمة')}</a></nav>
+  <div class="muted sm">© ${new Date().getFullYear()} ${L('Martly','مارتلي')}. <button class="linkbtn" data-a="modal" data-m="role">${L('Prototype: view as','نموذج أولي: العرض كـ')} ${roleName()}</button></div></footer>
  </div>`;
 }
 
@@ -2281,7 +2257,7 @@ function bizView(){
  ${Card({pad:true,layout:'row',children:`<div class="grow"><b>${L('Pause orders','إيقاف الطلبات')}</b><div class="muted sm">${hasOrders(b)?L('Shows “Not taking orders right now”.','يُظهر «لا يستقبل طلبات حاليًا».'):L('Available when you offer food or services.','متاح عندما تقدّم طعامًا أو خدمات.')}</div></div>${Switch({on:b.paused,action:'pauseTog',label:L('Pause orders','إيقاف الطلبات'),attrs:hasOrders(b)?'':'disabled',variant:'amber'})}`})}</div>
  <div class="kpis sec">${kpiCard(L('Views · 7 days','المشاهدات · 7 أيام'),st.sum,fmtN(st.sum),'views')}${kpiCard(L('Requests · 7 days','الطلبات · 7 أيام'),st.reqs,st.reqs,'reqs')}${kpiCard(L('WhatsApp clicks','نقرات واتساب'),st.wa,st.wa,'wa')}${kpiCard(L('New followers','متابعون جدد'),Math.round(b.followers*.03),(Math.round(b.followers*.03)?'+':'')+fmtN(Math.round(b.followers*.03)),'fol')}</div>
  <section class="sec"><h2>${L('Quick actions','إجراءات سريعة')}</h2><div class="actgrid">${acts.map(([h,i,l])=>Card({as:'a',cls:'act',href:`#${h}`,children:`<span class="ic">${Icon({name:i})}</span><b class="sm">${l}</b>`})).join('')}${Card({as:'button',cls:'act',attrs:'data-a="modal" data-m="bizmanage" aria-haspopup="dialog"',children:`<span class="ic">${Icon({name:'more'})}</span><b class="sm">${L('Manage','إدارة')}</b>`})}</div></section>
- <section class="sec"><h2>${L('Your posts','منشوراتك')}</h2>${Card({variant:'list',children:myPosts.length?myPosts.map(p=>{const ex=p.exp&&p.exp<Date.now();return `<div class="li irow"><span class="nic" style="overflow:hidden;border-radius:10px;width:52px;height:52px;position:relative">${(p.media||[]).find(m=>typeof m==='string'||m?.poster)?`<img src="${esc((x=>typeof x==='string'?x:x.poster)((p.media||[]).find(m=>typeof m==='string'||m?.poster)))}" alt="" style="width:100%;height:100%;object-fit:cover">`:Icon({name:(p.media||[]).some(isVid)?'video':(p.media||[]).length?'image':'text'})}</span><a class="grow" href="#post-${p.id}"><div class="b clamp2">${E(p.text)}</div><div class="muted sm" style="margin-top:2px">${ago(p.created)} · ${fmtN(views(p))} ${L('views','مشاهدة')} · ${p.likes} ${plural(p.likes,'like','likes','إعجاب','إعجابات')} · ${(n=>`${n} ${plural(n,'question','questions','سؤال','أسئلة')}`)(S.requests.filter(r=>r.post===p.id).length)}</div><div style="margin-top:6px">${ex?Badge({variant:'neutral',label:L('Expired','منتهٍ')}):p.exp?Badge({variant:'offer',icon:'clock',label:left(p.exp-Date.now())}):Badge({variant:'accent',label:L('Forever','دائم')})}</div></a><div class="col" style="gap:2px">${Button({variant:'ghost',size:'sm',action:'editPost','aria-label':L('Edit post','تعديل المنشور'),data:{id:p.id},icon:'edit'})}${Button({variant:'ghost',size:'sm',action:'delPost','aria-label':L('Delete post','حذف المنشور'),data:{id:p.id},icon:'trash'})}</div></div>`}).join(''):EmptyState({icon:'msg',title:L('No posts yet','لا منشورات بعد'),text:'',action:Button({variant:'primary',href:'#biz-post',icon:'plus',label:L('Write your first post','اكتب أول منشور')})})})}</section></div>`;
+ <section class="sec"><h2>${L('Your posts','منشوراتك')}</h2>${Card({variant:'list',children:myPosts.length?myPosts.map(p=>{const ex=p.exp&&p.exp<Date.now();return `<div class="li irow"><span class="nic" style="overflow:hidden;border-radius:10px;width:52px;height:52px;position:relative">${(p.media||[]).find(m=>typeof m==='string'||m?.poster)?`<img src="${esc((x=>typeof x==='string'?x:x.poster)((p.media||[]).find(m=>typeof m==='string'||m?.poster)))}" alt="" style="width:100%;height:100%;object-fit:cover">`:Icon({name:(p.media||[]).some(isVid)?'video':(p.media||[]).length?'image':'text'})}</span><a class="grow" href="#post-${p.id}"><div class="b clamp2">${E(p.text)}</div><div class="muted sm" style="margin-top:2px">${ago(p.created)} · ${fmtN(views(p))} ${L('views','مشاهدة')} · ${(n=>`${n} ${plural(n,'question','questions','سؤال','أسئلة')}`)(S.requests.filter(r=>r.post===p.id).length)}</div><div style="margin-top:6px">${ex?Badge({variant:'neutral',label:L('Expired','منتهٍ')}):p.exp?Badge({variant:'offer',icon:'clock',label:left(p.exp-Date.now())}):Badge({variant:'accent',label:L('Forever','دائم')})}</div></a><div class="col" style="gap:2px">${Button({variant:'ghost',size:'sm',action:'editPost','aria-label':L('Edit post','تعديل المنشور'),data:{id:p.id},icon:'edit'})}${Button({variant:'ghost',size:'sm',action:'delPost','aria-label':L('Delete post','حذف المنشور'),data:{id:p.id},icon:'trash'})}</div></div>`}).join(''):EmptyState({icon:'msg',title:L('No posts yet','لا منشورات بعد'),text:'',action:Button({variant:'primary',href:'#biz-post',icon:'plus',label:L('Write your first post','اكتب أول منشور')})})})}</section></div>`;
 }
 function hoursView(){
  const g=bizGuard();if(g)return g;const b=mine();
@@ -2300,7 +2276,7 @@ function composerView(){
  const expired=ed&&ed.exp&&ed.exp<Date.now();
  return `<div class="page narrow">${Button({variant:'ghost',size:'sm',href:'#biz',icon:Icon({name:'left',size:'sm',flip:true}),label:L('Dashboard','لوحة التحكم')})}
  <div class="row" style="margin-top:10px;flex-wrap:wrap"><h1 class="grow">${ed?L('Edit post','تعديل المنشور'):L('New post','منشور جديد')}</h1>${ed?`${Button({size:'sm',action:'cpCancel',label:L('Discard changes','تجاهل التعديلات')})}${Button({variant:'ghost',size:'sm',action:'cpNew',icon:'plus',label:L('Start a new post instead','ابدأ منشورًا جديدًا')})}`:''}</div>
- ${ed?`<p class="muted sm" style="margin-top:4px">${L('Likes, saves and questions already on this post are kept.','تبقى الإعجابات والمحفوظات والأسئلة الموجودة على هذا المنشور.')}</p>`:''}
+ ${ed?`<p class="muted sm" style="margin-top:4px">${L('Saves and questions already on this post are kept.','تبقى المحفوظات والأسئلة الموجودة على هذا المنشور.')}</p>`:''}
  ${Card({pad:true,layout:'col',section:true,children:`${TextAreaField({label:L('What’s new?','ما الجديد؟'),id:'cptext',placeholder:L('e.g. Fresh knefe until noon @everyone #knefe','مثال: كنافة طازجة حتى الظهر @everyone #كنافة'),data:{bind:'ui.cp.text',mention:'post'},'aria-autocomplete':'list',value:esc(c.text)})}${MHINT('post')}
  <p class="muted sm">${L('One post can have text, photos and videos together.','يمكن أن يجمع المنشور الواحد النص والصور والفيديوهات معًا.')}</p>`})}
  ${Card({pad:true,layout:'col',section:true,children:`<div class="row"><h3 class="grow">${Icon({name:'image',size:'sm'})} ${L('Photos','الصور')}</h3>${Badge({variant:'neutral',label:`${cm.imgs.length}/${MAXI}`})}</div>
@@ -2396,13 +2372,13 @@ function analyticsView(){
  const st=bizStats(R),mx=Math.max(...st.views);
  const reg=REGIONS.map((r,i)=>({r,v:Math.round(st.sum*[.46,.24,.12,.1,.08][(i+REGIONS.findIndex(x=>x.id===b.region))%5])})).sort((a,c)=>c.v-a.v);const rmx=reg[0].v;
  const posts0=S.posts.filter(p=>p.b===b.id&&!p.deleted),posts=lfApply('anposts',posts0,p=>tx(p.text));
- const kp=[[L('Views','المشاهدات'),st.sum,'eye'],[L('Likes','الإعجابات'),st.likes,'heart'],[L('Saves','المحفوظات'),st.saves,'bookmark'],[L('Shares','المشاركات'),st.shares,'share'],[L('WhatsApp clicks','نقرات واتساب'),st.wa,'wa'],[L('Call clicks','نقرات الاتصال'),st.call,'phone'],[L('Requests','الطلبات'),st.reqs,'inbox']];
+ const kp=[[L('Views','المشاهدات'),st.sum,'eye'],[L('Saves','المحفوظات'),st.saves,'bookmark'],[L('Shares','المشاركات'),st.shares,'share'],[L('WhatsApp clicks','نقرات واتساب'),st.wa,'wa'],[L('Call clicks','نقرات الاتصال'),st.call,'phone'],[L('Requests','الطلبات'),st.reqs,'inbox']];
  return `<div class="page"><div class="row" style="flex-wrap:wrap"><div class="grow"><h1>${L('Analytics','الإحصاءات')}</h1><p class="muted">${E(b.name)} · ${L('storefront and posts','الواجهة والمنشورات')}</p></div>${listFilter('analytics',{search:false,def:'7',ranges:[{value:'today',label:L('Today','اليوم')},{value:'7',label:L('Last 7 days','آخر 7 أيام')},{value:'30',label:L('Last 30 days','آخر 30 يومًا')},{value:'90',label:L('Last 90 days','آخر 90 يومًا')},{value:'custom',label:L('Custom dates…','تواريخ مخصّصة…')}]})}</div>
  ${Tabs({sticky:true,style:'margin-top:12px',items:[['an-kpis',L('Overview','نظرة عامة')],['an-daily',L('Daily views','المشاهدات اليومية')],['an-areas',L('Where viewers are','أماكن المشاهدين')],['an-posts',L('Per post','حسب المنشور')]].map(([k,l],i)=>({label:l,target:k,active:i===0}))})}
  <div class="kpis sec" id="an-kpis">${kp.map(([l,v,i])=>Card({cls:'kpi',children:`<div class="row muted sm">${Icon({name:i,size:'sm'})}${l}</div><div class="v">${fmtN(v)}</div>`})).join('')}</div>
  <div class="grid2 sec" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))">${Card({pad:true,id:'an-daily',title:L('Daily views','المشاهدات اليومية'),children:`<div class="bars" role="img" aria-label="${L('Daily views chart','مخطط المشاهدات اليومية')}">${st.views.map((v,i)=>`<div style="height:${Math.round(v/mx*100)}%" title="${L('Day','اليوم')} ${i+1}: ${v}"></div>`).join('')}</div><div class="row muted sm" style="margin-top:6px"><span>${R} ${L('days ago','أيام مضت')}</span><span class="right">${L('Today','اليوم')}</span></div>`})}
  ${Card({pad:true,id:'an-areas',children:`<h3 style="margin-bottom:14px">${L('Where viewers are','أماكن المشاهدين')}</h3>${reg.map(x=>`<div class="hbar"><span>${E(x.r)}</span><div class="tr"><div style="width:${Math.round(x.v/rmx*100)}%"></div></div><span class="muted sm" style="text-align:end">${fmtN(x.v)}</span></div>`).join('')}`})}</div>
- ${Card({as:'section',section:true,id:'an-posts',children:`<div class="pad col" style="padding-bottom:0;gap:10px"><h3>${L('Per post','حسب المنشور')}</h3>${listFilter('anposts',{dates:false,ph:L('Search posts','ابحث في المنشورات')})}</div><div class="scroll"><table><thead><tr><th>${L('Post','المنشور')}</th><th>${L('Views','مشاهدات')}</th><th>${L('Likes','إعجابات')}</th><th>${L('Saves','حفظ')}</th><th>${L('Shares','مشاركات')}</th><th>${L('WhatsApp','واتساب')}</th><th>${L('Requests','طلبات')}</th></tr></thead><tbody>${posts.length?'':`<tr><td colspan="7" class="muted">${L('No posts match that search.','لا منشورات تطابق البحث.')}</td></tr>`}${posts.map(p=>`<tr><td style="max-width:260px;overflow:hidden;text-overflow:ellipsis"><a href="#post-${p.id}">${E(p.text).slice(0,60)}</a></td><td>${fmtN(views(p))}</td><td>${p.likes}</td><td>${p.saves}</td><td>${p.shares}</td><td>${Math.round(p.likes*.3)}</td><td>${S.requests.filter(r=>r.post===p.id).length}</td></tr>`).join('')}</tbody></table></div>`})}
+ ${Card({as:'section',section:true,id:'an-posts',children:`<div class="pad col" style="padding-bottom:0;gap:10px"><h3>${L('Per post','حسب المنشور')}</h3>${listFilter('anposts',{dates:false,ph:L('Search posts','ابحث في المنشورات')})}</div><div class="scroll"><table><thead><tr><th>${L('Post','المنشور')}</th><th>${L('Views','مشاهدات')}</th><th>${L('Saves','حفظ')}</th><th>${L('Shares','مشاركات')}</th><th>${L('WhatsApp','واتساب')}</th><th>${L('Requests','طلبات')}</th></tr></thead><tbody>${posts.length?'':`<tr><td colspan="7" class="muted">${L('No posts match that search.','لا منشورات تطابق البحث.')}</td></tr>`}${posts.map(p=>`<tr><td style="max-width:260px;overflow:hidden;text-overflow:ellipsis"><a href="#post-${p.id}">${E(p.text).slice(0,60)}</a></td><td>${fmtN(views(p))}</td><td>${p.saves}</td><td>${p.shares}</td><td>${Math.round(p.likes*.3)}</td><td>${S.requests.filter(r=>r.post===p.id).length}</td></tr>`).join('')}</tbody></table></div>`})}
  <p class="muted sm" style="margin-top:12px">${L('Sample numbers for the prototype; WhatsApp, call and share clicks you make here are added live.','أرقام تجريبية للنموذج؛ تُضاف نقرات واتساب والاتصال والمشاركة التي تقوم بها هنا مباشرة.')}</p></div>`;
 }
 function bizProfileView(){

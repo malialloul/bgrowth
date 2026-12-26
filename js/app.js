@@ -2093,6 +2093,7 @@ function hmMock(){const bn=tx(MKD.biz),its=MKD.items,av=(sz)=>Avatar({name:'Corn
  offer:`<div class="mk mk-off"><span class="mk-big">${amt('−20%')}</span><div><b>${L('Morning pastries','معجنات الصباح')}</b><span>${L('Croissant and cinnamon roll','كرواسان ولفافة القرفة')}</span><span class="mk-end">${Icon({name:'clock',size:'sm'})}${L('Ends in 2h 15m','ينتهي خلال 2 س 15 د')}</span></div></div>`,
  }}
 /* the hero canvas: a wide map on desktop, a tall one on phones; the scene sits at OX,OY */
+const HMS=['intro','0','1','2','3','4','5'],hmScene=i=>HMS[i]??String(i);
 const hmLay=()=>window.innerWidth<=860?{W:520,H:910,OX:0,OY:200,ph:1,k:'p'}:S.lang==='ar'?{W:1100,H:500,OX:20,OY:22,ph:0,k:'dr'}:{W:1100,H:500,OX:560,OY:22,ph:0,k:'d'};
 function hmMap(Ly){const{W,H,OX,OY}=Ly,cx=OX+262,cy=OY+214;let h=7;const rnd=()=>{h=(h*9301+49297)%233280;return h/233280};const houses=[],far=[];
  for(let y=-5;y*45<H+220;y++)for(let x=-10;x*42<W+420;x++){if(rnd()<.18)continue;const hx=22+x*42+rnd()*10,hy=24+y*45+rnd()*10;if(Math.hypot(hx-cx,hy-cy)<22)continue;houses.push([Math.round(hx),Math.round(hy)])}
@@ -2109,10 +2110,11 @@ function hmMap(Ly){const{W,H,OX,OY}=Ly,cx=OX+262,cy=OY+214;let h=7;const rnd=()=
  </g>
  <g class="mp-pin" transform="translate(${cx} ${cy})"><circle class="mp-pd" r="9"/><path d="M0-34c-10 0-18 8-18 18 0 13 18 30 18 30s18-17 18-30c0-10-8-18-18-18z"/><circle class="mp-pc" cy="-16" r="6"/></g>
  </svg>`}
-function hmStage(Ly){const m=hmMock();return `<div class="st-in" data-scene="${HM.i}" style="width:${Ly.W}px;height:${Ly.H}px">
+function hmStage(Ly){const m=hmMock();return `<div class="st-in" data-scene="${hmScene(HM.i)}" style="width:${Ly.W}px;height:${Ly.H}px">
  ${hmMap(Ly)}
  <div class="st-sc" style="left:${Ly.OX}px;top:${Ly.OY}px">
  <span class="st-lab st-nbl">${L('Your neighbour','جارك')}</span>
+ <div class="st-biz">${[['utensils',L('Corner Bakery','مخبز الزاوية'),'s',40,40],['cart',L('City Supermarket','سوبرماركت المدينة'),'l',250,96],['scissors',L('Luna Salon','صالون لونا'),'m',22,214],['wrench',L('Fix Point','فيكس بوينت'),'m',300,262],['camera',L('Studio 9','استوديو 9'),'s',120,356]].map(([ic,nm,sz,x,y],k)=>`<div class="sb sb-${sz}" style="left:${x}px;top:${y}px;--k:${k}"><span class="sb-ic">${sz==='l'?Icon({name:ic}):Icon({name:ic,size:'sm'})}</span><b>${nm}</b></div>`).join('')}</div>
  <div class="mk st-post"><div class="sp-h">${m.av(36)}<div><b>${esc(m.bn)}</b><span>${L('2 hours ago','قبل ساعتين')}</span></div></div>
   <p>${L('Fresh croissants just came out of the oven.','الكرواسان طلع من الفرن هلّق.')}</p><div class="sp-img">${Icon({name:'cake'})}</div>
   <div class="sp-act"><span>${Icon({name:'heart',size:'sm'})}<b>0</b></span><span>${Icon({name:'msg',size:'sm'})}<b>0</b></span><span class="sp-seen">${Icon({name:'eye',size:'sm'})}${L('Seen by 4','شافه 4')}</span></div></div>
@@ -2131,7 +2133,7 @@ function hmSlides(){return[
  L('Paying for ads without knowing who nearby saw them?','عم تدفع عالإعلانات وما بتعرف مين من منطقتك شافها؟'),
  L('Your post gets lost before anyone sees it?','بوستك بيضيع قبل ما حدا يشوفه؟')]}
 function welcomeView(){
- const lg=logged(),qs=hmSlides(),n=qs.length+1,Ly=hmLay();HM.lay=Ly.ph;if(!HM.pin||HM.pinLay!==Ly.k){HM.pin=[Ly.OX+262,Ly.OY+214];HM.pinLay=Ly.k}
+ const lg=logged(),qs=hmSlides(),n=qs.length+2,Ly=hmLay();HM.lay=Ly.ph;if(!HM.pin||HM.pinLay!==Ly.k){HM.pin=[Ly.OX+262,Ly.OY+214];HM.pinLay=Ly.k}
  const reg=S.role==='business'?Button({variant:'primary',cls:'lg',href:'#biz',label:L('Open your dashboard','افتح لوحة التحكم')}):Button({variant:'primary',cls:'lg',href:'#onboard',icon:Icon({name:'store',size:'sm'}),label:L('Register your business','سجّل نشاطك التجاري')});
  const second=lg?(S.role==='business'?'':Button({cls:'lg',href:`#${S.role==='admin'?'admin':'feed'}`,label:S.role==='admin'?L('Back to moderation','العودة إلى الإشراف'):L('Back to your feed','العودة إلى صفحتك الرئيسية')})):Button({cls:'lg',href:'#feed',action:'asGuest',label:L('Browse as a customer','تصفّح كزبون')});
  const slide=(i,inner)=>`<div class="hm-slide${i===HM.i?' on':''}" style="--dir:${i<HM.i?-1:i>HM.i?1:0}" role="group" aria-roledescription="${L('slide','شريحة')}" aria-label="${i+1} ${L('of','من')} ${n}" ${i===HM.i?'':'aria-hidden="true" inert'}>${inner}</div>`;
@@ -2141,7 +2143,8 @@ function welcomeView(){
   <h1 id="hm-h1" class="vh">${L('Martly: everything your business runs on, in one place','مارتلي: كل ما يحتاجه نشاطك التجاري في مكان واحد')}</h1>
   <div class="st" aria-hidden="true">${hmStage(Ly)}</div>
   <div class="car-txt hm-slides" aria-live="${HM.auto?'off':'polite'}">
-   ${qs.map((q,i)=>slide(i,`<p class="hm-qt">${q}</p>`)).join('')}
+   ${slide(0,`<p class="hm-qt">${L('To every business owner, big or small, whatever you do.','لكل صاحب شغل، صغير أو كبير، شو ما كان نوعه.')}</p><p class="hm-qs">${L('A shop, a restaurant, a salon or a workshop. A few honest questions first.','محل، مطعم، صالون أو ورشة. خلّينا نسألك كم سؤال بصراحة.')}</p>`)}
+   ${qs.map((q,i)=>slide(i+1,`<p class="hm-qt">${q}</p>`)).join('')}
    ${slide(n-1,`<p class="hm-qt ans">${L('On Martly, your posts reach the people around you.','عمارتلي، بوستك بيوصل للناس اللي حواليك.')}</p><p class="hm-qs">${L('No need to go viral. People nearby see your offers and menu, ask from ready questions, and order on WhatsApp.','ما بدّك تصير viral. الناس القريبين بيشوفوا عروضك ومنيوك، بيسألوا من أسئلة جاهزة، وبيطلبوا منك عالواتساب.')}</p><div class="hm-cta">${reg}${second}</div>`)}
   </div>
   <div class="car-cta hm-cta" ${HM.i===n-1?'':'inert'}>${reg}${second}</div>
@@ -2200,13 +2203,13 @@ let hmRZ=null;window.addEventListener('resize',()=>{clearTimeout(hmRZ);hmRZ=setT
 function hmInit(){const q=document.querySelector('.hm-car');clearTimeout(HM.timer);if(!q)return;const n=+q.dataset.n,stIn=q.querySelector('.st-in'),st=q.querySelector('.st'),txt=q.querySelector('.car-txt'),Ly=hmLay();
  const still=!!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;if(still)HM.auto=false;
  const fit=()=>{const w=st.clientWidth,h=st.clientHeight;if(!w||!h)return;const sc=Math.min(w/Ly.W,h/Ly.H),ex=w-Ly.W*sc;st.style.setProperty('--s',sc);st.style.setProperty('--tx',(Ly.ph?ex/2:(Ly.k==='dr'?0:ex))+'px');st.style.setProperty('--ty',(h-Ly.H*sc)/2+'px')};fit();if(window.ResizeObserver){new ResizeObserver(fit).observe(st)}
- const count=()=>{stIn.querySelectorAll('[data-cnt]').forEach(el=>{const to=+el.dataset.cnt,bx=el.closest('.st-count,.st-budget');const vis=bx&&((bx.classList.contains('st-count')&&HM.i===2)||(bx.classList.contains('st-budget')&&HM.i===3));if(!vis){el.textContent='0';return}
+ const count=()=>{stIn.querySelectorAll('[data-cnt]').forEach(el=>{const to=+el.dataset.cnt,bx=el.closest('.st-count,.st-budget');const vis=bx&&((bx.classList.contains('st-count')&&hmScene(HM.i)==='2')||(bx.classList.contains('st-budget')&&hmScene(HM.i)==='3'));if(!vis){el.textContent='0';return}
   if(still){el.textContent=fmtN(to);return}const t0=performance.now(),d=1400;const step=now=>{const k=Math.min(1,(now-t0)/d),e=1-Math.pow(1-k,3);el.textContent=fmtN(Math.round(to*e));if(k<1&&document.contains(el))requestAnimationFrame(step)};requestAnimationFrame(step)})};
  const reach=()=>{const [px,py]=HM.pin;let c=0;stIn.querySelectorAll('.mp-houses rect').forEach(r=>{const x=+r.getAttribute('x')+7,y=+r.getAttribute('y')+6,dd=Math.hypot(x-px,y-py),near=dd<96;r.classList.toggle('near',near);r.style.setProperty('--d',(dd/96*.5).toFixed(2)+'s');if(near)c++});
   stIn.querySelectorAll('.mp-reach,.mp-wave').forEach(e=>{e.setAttribute('cx',px);e.setAttribute('cy',py)});stIn.querySelector('.mp-pin').setAttribute('transform',`translate(${px} ${py})`);
   const nb=stIn.querySelector('[data-near]');if(nb)nb.textContent=c;
   const lab=stIn.querySelector('.st-reachl'),lw=lab.offsetWidth||220,minX=Ly.OX+14,maxX=Ly.OX+500-lw;lab.style.left=Math.max(minX,Math.min(maxX,px-Ly.OX<290?px+104:px-104-lw))+'px';lab.style.top=Math.max(Ly.OY+130,Math.min(Ly.OY+420,py-14))+'px'};
- const show=(i,user)=>{HM.i=Math.max(0,Math.min(n-1,i));if(user)HM.auto=false;stIn.dataset.scene=HM.i;stIn.classList.remove('moved');
+ const show=(i,user)=>{HM.i=Math.max(0,Math.min(n-1,i));if(user)HM.auto=false;stIn.dataset.scene=hmScene(HM.i);stIn.classList.remove('moved');
   q.querySelectorAll('.hm-slide').forEach((s,k)=>{const on=k===HM.i;s.style.setProperty('--dir',k<HM.i?-1:k>HM.i?1:0);s.classList.toggle('on',on);if(on){s.removeAttribute('aria-hidden');s.inert=false}else{s.setAttribute('aria-hidden','true');s.inert=true}});
   q.querySelectorAll('.car-dot').forEach((s,k)=>{s.classList.toggle('done',k<HM.i);s.classList.toggle('on',k===HM.i);k===HM.i?s.setAttribute('aria-current','true'):s.removeAttribute('aria-current')});
   if(HM.i===n-1)HM.auto=false;q.classList.toggle('ans',HM.i===n-1);q.querySelector('.car-cta').inert=HM.i!==n-1;sync();count();arm()};

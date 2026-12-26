@@ -2082,15 +2082,12 @@ function lxShop(c){const{W,H}=c,st={k:'open'};
  <text x="${W/2}" y="${H-141}" text-anchor="middle" class="lx-signt">${L(c.sign[0],c.sign[1])}</text>
  <text x="${dx+dw/2}" y="${H-46}" text-anchor="middle" class="lx-opent" style="fill:var(--status-open)">${L('OPEN','مفتوح')}</text></svg></div>`}
 /* ---- landing page: an animated hero stage, then composed screens; generic example business, no real shops ---- */
-const HM={i:0,auto:true,timer:null,int:5500,pin:[262,214]};
+const HM={i:0,auto:true,timer:null,int:5000,pin:[262,214]};
 const MKD={biz:{en:'Corner Bakery',ar:'مخبز الزاوية'},items:[{en:'Croissant',ar:'كرواسان',p:2.5,t:1},{en:'Sourdough loaf',ar:'رغيف العجين المخمّر',p:4,t:4},{en:'Cinnamon roll',ar:'لفافة القرفة',p:3,t:3},{en:'Flat white',ar:'فلات وايت',p:3.5,t:2}],cats:[{en:'Pastries',ar:'معجنات'},{en:'Bread',ar:'خبز'},{en:'Coffee',ar:'قهوة'}]};
 function hmMock(){const bn=tx(MKD.biz),its=MKD.items,av=(sz)=>Avatar({name:'Corner Bakery',tone:2,size:sz});
  const row=(it,i)=>`<div class="mk-row"><span class="mk-th" style="background:var(--tone-${it.t})">${Icon({name:i===3?'coffee':'cake',size:'sm'})}</span><span class="grow">${E(it)}</span><b>${esc(price(it.p))}</b></div>`;
  const inv=[[4,its[0]],[1,its[1]],[2,its[3]]],tot=inv.reduce((a,[q,it])=>a+q*it.p,0);
  return{av,bn,
- cat:`<div class="mk mk-cat"><div class="mk-hd"><b>${L('Catalogue','الكتالوج')}</b><span class="mk-btn">${Icon({name:'upload',size:'sm'})}${L('Import Excel','استيراد إكسل')}</span></div>
-  <div class="mk-chips">${MKD.cats.map((c,i)=>`<span class="${i?'':'on'}">${E(c)}</span>`).join('')}</div>${its.map(row).join('')}
-  <div class="mk-scan">${Icon({name:'scan',size:'sm'})}${L('Scan a barcode to add an item','امسح باركود لإضافة صنف')}</div></div>`,
  inv:`<div class="mk mk-inv"><div class="mk-hd"><b>${Icon({name:'receipt',size:'sm'})}${L('Invoice','فاتورة')} <bdi>#1042</bdi></b><span class="mk-paid">${L('Paid','مدفوعة')}</span></div>
   ${inv.map(([q,it])=>`<div class="mk-il"><span><bdi dir="ltr">${q}×</bdi> ${E(it)}</span><span>${esc(price(q*it.p))}</span></div>`).join('')}
   <div class="mk-tot"><span>${L('Total','المجموع')}</span><b>${esc(price(tot))}</b></div></div>`,
@@ -2126,57 +2123,67 @@ function hmStage(){const m=hmMock();return `<div class="st" aria-hidden="true"><
  <div class="st-feed"><div class="sf-col">${[0,1,2,3,4,5,6,7].map(i=>i===2?`<div class="mk sf-mine">${m.av(24)}<span>${esc(m.bn)}</span><em>${L('Your post','بوستك')}</em></div>`:`<div class="sf-it t${i%4+1}">${Icon({name:i%3?'play':'image',size:'sm'})}<i></i><i></i></div>`).join('')}${[0,1,2,3,4,5,6,7].map(i=>`<div class="sf-it t${i%4+1}">${Icon({name:i%3?'play':'image',size:'sm'})}<i></i><i></i></div>`).join('')}</div></div>
  <div class="st-cards"><div class="sc1">${m.offer}</div><div class="sc2">${m.ask}</div><div class="sc3">${m.wa}</div></div>
  <span class="st-lab st-reachl"><b data-near>0</b> ${L('homes nearby see your posts','بيت قريب بيشوفوا بوستاتك')}</span>
-</div></div>
-<p class="st-tip">${Icon({name:'pin',size:'sm'})}${L('Tap the map to move your shop','اضغط على الخريطة لتنقل محلك')}</p>`}
+<span class="st-lab st-tip">${Icon({name:'pin',size:'sm'})}${L('Tap the map to move your shop','اضغط على الخريطة لتنقل محلك')}</span>
+</div></div>`}
 function hmSlides(){return[
  L('You post every day, and nobody reacts?','بتنشر كل يوم، وما حدا عم يتفاعل؟'),
  L('Do you have to go viral for your neighbour to see your offer?','لازم تصير viral ليعرف جارك بعرضك؟'),
  L('How many of your followers live near your shop?','قدّيش من متابعينك ساكنين قريب من محلك؟'),
  L('Paying for ads without knowing who nearby saw them?','عم تدفع عالإعلانات وما بتعرف مين من منطقتك شافها؟'),
  L('Your post gets lost before anyone sees it?','بوستك بيضيع قبل ما حدا يشوفه؟')]}
+/* one small screen per kind of business: menu, products, services, past work */
+function hmTypes(){const r=(a,b,c)=>`<div class="ty-row"><span class="grow"><b>${a}</b>${b?`<span>${b}</span>`:''}</span>${c}</div>`;
+ const pr=v=>`<b class="ty-p">${esc(price(v))}</b>`;
+ const card=(ic,h,who,body)=>`<div class="ty"><div class="mk ty-mk"><div class="mk-hd"><b>${Icon({name:ic,size:'sm'})}${h}</b></div>${body}</div><p>${who}</p></div>`;
+ return `<div class="ty-grid" aria-hidden="true">
+ ${card('utensils',L('Menu','القائمة'),L('Restaurants, cafés and bakeries','المطاعم والمقاهي والأفران'),r(L('Croissant','كرواسان'),L('Pastries','معجنات'),pr(2.5))+r(L('Chicken wrap','لفافة دجاج'),L('Add fries','أضف بطاطا'),pr(6))+r(L('Flat white','فلات وايت'),L('Oat milk on request','حليب الشوفان عند الطلب'),pr(3.5)))}
+ ${card('box',L('Products','المنتجات'),L('Shops and stores','المحلات والمتاجر'),r(L('Cordless drill 18V','مثقاب لاسلكي 18 فولت'),`<span class="ty-ok">${L('In stock','متوفر')}</span>`,pr(89))+r(L('Linen shirt','قميص كتان'),L('Sizes S to XL','المقاسات S إلى XL'),pr(32))+r(L('Phone charger','شاحن هاتف'),`<span class="ty-low">${L('2 left','بقي 2')}</span>`,pr(15)))}
+ ${card('scissors',L('Services','الخدمات'),L('Salons, repair shops and studios','الصالونات وورش التصليح والاستوديوهات'),r(L('Haircut and blow-dry','قص وتسشوار'),L('45 min','45 د'),`<span class="ty-from">${L('from','من')} ${pr(25)}</span>`)+r(L('Screen repair','تصليح الشاشة'),L('About 1 hour','حوالي ساعة'),`<span class="ty-from">${L('from','من')} ${pr(40)}</span>`)+`<div class="ty-book">${Icon({name:'cal',size:'sm'})}${L('Customers book a time','الزبون يحجز موعدًا')}</div>`)}
+ ${card('camera',L('Portfolio','الأعمال السابقة'),L('Photographers, designers and makers','المصورون والمصممون والحرفيون'),`<div class="ty-tiles"><i class="t1">${Icon({name:'image',size:'sm'})}</i><i class="t3">${Icon({name:'image',size:'sm'})}</i><i class="t4">${Icon({name:'play',size:'sm'})}</i><i class="t2">${Icon({name:'image',size:'sm'})}</i></div>`+r(L('Garden wedding','عرس في حديقة'),L('June 2026','حزيران 2026'),''))}
+ </div>`}
 function welcomeView(){
- const lg=logged(),home=S.role==='business'?'biz':S.role==='admin'?'admin':'feed',homeLbl=S.role==='business'?L('Back to your dashboard','العودة إلى لوحة التحكم'):S.role==='admin'?L('Back to moderation','العودة إلى الإشراف'):L('Back to your feed','العودة إلى صفحتك الرئيسية');
- const m=hmMock(),qs=hmSlides(),n=qs.length+1;
- const reg=(v='primary')=>S.role==='business'?Button({variant:v,cls:'lg',href:'#biz',label:L('Open your dashboard','افتح لوحة التحكم')}):Button({variant:v,cls:'lg',href:'#onboard',icon:Icon({name:'store',size:'sm'}),label:L('Register your business','سجّل نشاطك التجاري')});
+ const lg=logged(),m=hmMock(),qs=hmSlides(),n=qs.length+1;
+ const reg=(v='primary',sz='lg')=>S.role==='business'?Button({variant:v,cls:sz,href:'#biz',label:L('Open your dashboard','افتح لوحة التحكم')}):Button({variant:v,cls:sz,href:'#onboard',icon:Icon({name:'store',size:'sm'}),label:L('Register your business','سجّل نشاطك التجاري')});
+ const second=lg?(S.role==='business'?'':Button({href:`#${S.role==='admin'?'admin':'feed'}`,label:S.role==='admin'?L('Back to moderation','العودة إلى الإشراف'):L('Back to your feed','العودة إلى صفحتك الرئيسية')})):Button({href:'#feed',action:'asGuest',label:L('Browse as a customer','تصفّح كزبون')});
  const feat=(h,p,pts,vis,rev)=>`<div class="hm-feat${rev?' rev':''}"><div class="hm-ft"><h3>${h}</h3><p>${p}</p><ul>${pts.map(x=>`<li>${Icon({name:'check',size:'sm'})}<span>${x}</span></li>`).join('')}</ul></div><div class="hm-fv" aria-hidden="true">${vis}</div></div>`;
  const qa=(q,a)=>`<details class="hm-q"><summary>${q}${Icon({name:'down',size:'sm'})}</summary><p>${a}</p></details>`;
  const slide=(i,inner)=>`<div class="hm-slide${i===HM.i?' on':''}" role="group" aria-roledescription="${L('slide','شريحة')}" aria-label="${i+1} ${L('of','من')} ${n}" ${i===HM.i?'':'aria-hidden="true" inert'}>${inner}</div>`;
+ const post=`<div class="mk mk-post"><div class="sp-h">${m.av(36)}<div><b>${esc(m.bn)}</b><span>${L('Today','اليوم')}</span></div></div><p>${L('Our new spring pastries are out. Come early, the first batch goes fast.','معجنات الربيع الجديدة صارت جاهزة. تعالوا بكير، أول دفعة بتخلص بسرعة.')}</p>
+  <div class="mp-imgs"><i class="t4">${Icon({name:'cake'})}</i><i class="t1">${Icon({name:'coffee'})}</i><i class="t3">${Icon({name:'play'})}</i></div>
+  <div class="mp-asks"><span>${Icon({name:'msg',size:'sm'})}${L('Is this still available?','هل ما زال متوفرًا؟')}</span><span>${Icon({name:'msg',size:'sm'})}${L('Do you deliver?','هل توصلون؟')}</span></div></div>`;
  return `<div class="page hm">
- <section class="hm-hero2" aria-roledescription="${L('carousel','عرض شرائح')}" aria-labelledby="hm-h1" data-n="${n}">
-  <div class="hm-txt">
-   <h1 id="hm-h1" class="vh">${L('Martly: everything your business runs on, in one place','مارتلي: كل ما يحتاجه نشاطك التجاري في مكان واحد')}</h1>
-   <div class="hm-slides" aria-live="${HM.auto?'off':'polite'}">
+ <section class="hm-car" aria-roledescription="${L('carousel','عرض شرائح')}" aria-labelledby="hm-h1" data-n="${n}">
+  <h1 id="hm-h1" class="vh">${L('Martly: everything your business runs on, in one place','مارتلي: كل ما يحتاجه نشاطك التجاري في مكان واحد')}</h1>
+  <div class="car-box">
+   <div class="car-txt hm-slides" aria-live="${HM.auto?'off':'polite'}">
     ${qs.map((q,i)=>slide(i,`<p class="hm-qt">${q}</p>`)).join('')}
     ${slide(n-1,`<p class="hm-qt ans">${L('On Martly, your posts reach the people around you.','عمارتلي، بوستك بيوصل للناس اللي حواليك.')}</p><p class="hm-qs">${L('No need to go viral. People nearby see your offers and menu in their feed, ask from ready questions, and order on WhatsApp.','ما بدّك تصير viral. الناس القريبين بيشوفوا عروضك ومنيوك، بيسألوا من أسئلة جاهزة، وبيطلبوا منك عالواتساب.')}</p>`)}
    </div>
-   <div class="hm-cta">${lg&&S.role!=='business'?Button({variant:'primary',cls:'lg',href:`#${home}`,label:homeLbl}):reg()}${lg?'':Button({cls:'lg',href:'#feed',action:'asGuest',label:L('Browse as a customer','تصفّح كزبون')})}</div>
-   <div class="hm-ctl">
-    <div class="hm-bar">${Array.from({length:n},(_,i)=>`<button type="button" class="hm-seg${i<HM.i?' done':i===HM.i?' on':''}" data-hm="${i}" aria-label="${L('Go to slide','اذهب إلى الشريحة')} ${i+1}" ${i===HM.i?'aria-current="true"':''}><i></i></button>`).join('')}</div>
-    <button type="button" class="hm-cb" data-hmc="prev" aria-label="${L('Previous','السابق')}">${Icon({name:'left',size:'sm',flip:true})}</button>
-    <button type="button" class="hm-cb" data-hmc="play" aria-label="${HM.auto?L('Pause','إيقاف مؤقت'):L('Play','تشغيل')}">${Icon({name:HM.auto?'pause':'play',size:'sm'})}</button>
-    <button type="button" class="hm-cb" data-hmc="next" aria-label="${L('Next','التالي')}">${Icon({name:'right',size:'sm',flip:true})}</button>
-    <button type="button" class="hm-skip" data-hmc="skip">${HM.i===n-1?L('Start again','من الأول'):L('Skip to the answer','روح عالجواب')}</button>
-   </div>
-   ${lg?'':`<p class="hm-alt">${L('Already on Martly?','لديك حساب؟')} <a class="mention" href="#login">${L('Log in','سجّل الدخول')}</a>.</p>`}
+   <div class="car-stage">${hmStage()}</div>
+   <div class="car-cta hm-cta" ${HM.i===n-1?'':'inert'}>${reg('primary','')}${second}</div>
+   <div class="car-dots">${Array.from({length:n},(_,i)=>`<button type="button" class="car-dot${i<HM.i?' done':i===HM.i?' on':''}" data-hm="${i}" aria-label="${L('Go to slide','اذهب إلى الشريحة')} ${i+1}" ${i===HM.i?'aria-current="true"':''}><i></i></button>`).join('')}</div>
   </div>
-  <div class="hm-stage">${hmStage()}</div>
  </section>
 
  <section class="hm-sec">
-  <h2 class="hm-h2">${L('Everything your business runs on, in one place','كل ما يحتاجه نشاطك التجاري، في مكان واحد')}</h2>
-  <p class="hm-sub">${L('Instead of a notebook, a story and a spreadsheet, Martly keeps the everyday work of a shop, a restaurant, a salon or a workshop together.','بدل الدفتر والستوري وملف الإكسل، يجمع مارتلي شغل المحل أو المطعم أو الصالون أو الورشة اليومي في مكان واحد.')}</p>
-  ${feat(L('Your page and your catalogue','صفحتك وكتالوجك'),L('Menu, products, services or past work, with photos and prices. Customers see the same list you manage.','القائمة أو المنتجات أو الخدمات أو الأعمال السابقة، مع الصور والأسعار. يرى الزبون القائمة نفسها التي تديرها.'),[L('Sort by category and brand','رتّب حسب الفئة والماركة'),L('Scan barcodes to add items','امسح الباركود لإضافة الأصناف'),L('Bring your list from Excel in one go','استورد قائمتك من إكسل دفعة واحدة')],`<div class="hm-stack">${m.cat}</div>`)}
-  ${feat(L('Offers people nearby actually see','عروض يراها الناس القريبون فعلًا'),L('Post a discount, a bundle or a group offer with an end time. It sits at the top of the feed for people around you until it ends.','انشر خصمًا أو باقة أو عرضًا جماعيًا مع وقت انتهاء. يبقى في أعلى الصفحة عند الناس من حولك حتى ينتهي.'),[L('Reach is by distance, not likes','الوصول حسب المسافة، لا حسب الإعجابات'),L('A countdown shows how long is left','عدّ تنازلي يُظهر الوقت المتبقي'),L('Customers ask from questions you set','يسأل الزبائن من أسئلة تحددها أنت')],`<div class="hm-stack two">${m.offer}${m.ask}</div>`,true)}
+  <h2 class="hm-h2">${L('Made for every kind of business','لكل أنواع الأعمال')}</h2>
+  <p class="hm-sub">${L('Add what you offer the way it fits your work: a menu, products, services or a portfolio of past jobs. Customers see it on your page and order or book from it.','أضف ما تقدّمه بالطريقة التي تناسب شغلك: قائمة طعام أو منتجات أو خدمات أو أعمال سابقة. يراها الزبون في صفحتك ويطلب أو يحجز منها.')}</p>
+  ${hmTypes()}
+ </section>
+
+ <section class="hm-sec">
+  ${feat(L('Post about your work','انشر عن شغلك'),L('Share new stock, a finished job or today’s special with photos or video. People nearby see it in their feed and can ask you about it in one tap.','شارك البضاعة الجديدة أو شغلًا أنهيته أو طبق اليوم بالصور أو الفيديو. يراه الناس القريبون في صفحتهم ويسألونك عنه بنقرة.'),[L('Photos and videos','صور وفيديو'),L('Ready questions under every post','أسئلة جاهزة تحت كل منشور'),L('A post can end when the deal ends','المنشور ينتهي عندما ينتهي العرض')],`<div class="hm-stack">${post}</div>`)}
+  ${feat(L('Run offers people nearby actually see','عروض يراها الناس القريبون فعلًا'),L('Post a discount, a bundle or a group offer with an end time. It sits at the top of the feed for people around you until it ends.','انشر خصمًا أو باقة أو عرضًا جماعيًا مع وقت انتهاء. يبقى في أعلى الصفحة عند الناس من حولك حتى ينتهي.'),[L('Reach is by distance, not likes','الوصول حسب المسافة، لا حسب الإعجابات'),L('A countdown shows how long is left','عدّ تنازلي يُظهر الوقت المتبقي'),L('Customers ask from questions you set','يسأل الزبائن من أسئلة تحددها أنت')],`<div class="hm-stack two">${m.offer}${m.ask}</div>`,true)}
   ${feat(L('Sell at the counter and on WhatsApp','البيع على الكاونتر وعبر واتساب'),L('Make an invoice by scanning or searching for items. Customers who order online send you a WhatsApp message that’s already written.','أنشئ فاتورة بمسح الأصناف أو البحث عنها. ومن يطلب أونلاين يرسل لك رسالة واتساب مكتوبة مسبقًا.'),[L('Invoices with a running total','فواتير بمجموع يُحسب تلقائيًا'),L('Orders arrive in the chat you already use','الطلبات تصل إلى المحادثة التي تستخدمها أصلًا'),L('Print a QR code for your counter','اطبع رمز QR للكاونتر')],`<div class="hm-stack two">${m.inv}${m.wa}</div>`)}
   ${feat(L('See what’s working','اعرف ما الذي ينجح'),L('Views, WhatsApp taps and new followers for your page and for each post, so you know what to post next.','المشاهدات ونقرات واتساب والمتابعون الجدد لصفحتك ولكل منشور، لتعرف ماذا تنشر بعدها.'),[L('Customer questions in one inbox','أسئلة الزبائن في صندوق واحد'),L('Numbers for each post','أرقام لكل منشور'),L('Reviews you can reply to','تقييمات يمكنك الرد عليها')],`<div class="hm-stack">${m.chart}</div>`,true)}
  </section>
 
  <section class="hm-sec hm-faq">
   <h2 class="hm-h2">${L('Questions business owners ask','أسئلة يطرحها أصحاب الأعمال')}</h2>
-  ${qa(L('Do I need a website?','هل أحتاج إلى موقع إلكتروني؟'),L('No. Your Martly page has your hours, location, delivery areas and catalogue, and a QR code you can print for the counter.','لا. صفحتك على مارتلي فيها أوقات الدوام والموقع ومناطق التوصيل والكتالوج، ورمز QR تطبعه للكاونتر.'))}
+  ${qa(L('Do I need a website?','هل أحتاج إلى موقع إلكتروني؟'),L('No. Your Martly page has your hours, location, delivery areas and what you offer, and a QR code you can print for the counter.','لا. صفحتك على مارتلي فيها أوقات الدوام والموقع ومناطق التوصيل وما تقدّمه، ورمز QR تطبعه للكاونتر.'))}
   ${qa(L('Is it only for shops?','هل هو للمحلات فقط؟'),L('No. Restaurants and cafés list food items, shops list products, salons and repair workshops list services, and photographers and designers show past work.','لا. المطاعم والمقاهي تعرض أصناف الطعام، والمحلات تعرض المنتجات، والصالونات وورش التصليح تعرض الخدمات، والمصورون والمصممون يعرضون أعمالهم السابقة.'))}
   ${qa(L('Does it work in my country?','هل يعمل في بلدي؟'),L('Yes. A business in any country and any city can register, set its delivery areas and show prices in its own currency, in Arabic or English.','نعم. يمكن لأي نشاط في أي بلد وأي مدينة أن يسجّل ويحدد مناطق التوصيل ويعرض أسعاره بعملته، بالعربية أو الإنجليزية.'))}
-  ${qa(L('Can I bring my product list from Excel?','هل يمكنني نقل قائمة منتجاتي من إكسل؟'),L('Yes. Download the template from your catalogue, fill it in, and import it.','نعم. نزّل القالب من الكتالوج، واملأه، ثم استورده.'))}
+  ${qa(L('Can I bring my product list from Excel?','هل يمكنني نقل قائمة منتجاتي من إكسل؟'),L('Yes. Download the template, fill it in, and import it.','نعم. نزّل القالب، واملأه، ثم استورده.'))}
   ${qa(L('Do my customers need to download an app?','هل يحتاج زبائني إلى تنزيل تطبيق؟'),L('No. Martly opens in the browser, and people can add it to their home screen.','لا. يفتح مارتلي في المتصفح، ويمكن إضافته إلى الشاشة الرئيسية.'))}
   ${qa(L('Is my business checked before it goes live?','هل تتم مراجعة نشاطي قبل ظهوره؟'),L('Yes. An admin reviews every new business, and verified businesses get a badge.','نعم. يراجع مشرف كل نشاط جديد، وتحصل الأنشطة الموثّقة على شارة.'))}
  </section>
@@ -2188,38 +2195,37 @@ function welcomeView(){
   <div class="muted sm">© ${new Date().getFullYear()} ${L('Martly','مارتلي')}. <button class="linkbtn" data-a="modal" data-m="role">${L('Prototype: view as','نموذج أولي: العرض كـ')} ${roleName()}</button></div></footer>
  </div>`;
 }
-/* hero: question + animated stage. Auto-advance stops at the answer, on any interaction, or with reduced motion */
-function hmInit(){const q=document.querySelector('.hm-hero2');clearTimeout(HM.timer);if(!q)return;const n=+q.dataset.n,stIn=q.querySelector('.st-in'),st=q.querySelector('.st');
+/* carousel: question and scene in one box, dots at the bottom. Advances every 5 s, stops at the answer,
+   on any tap or key, and with reduced motion; pauses while the pointer or keyboard focus is on it */
+function hmInit(){const q=document.querySelector('.hm-car');clearTimeout(HM.timer);if(!q)return;const n=+q.dataset.n,box=q.querySelector('.car-box'),stIn=q.querySelector('.st-in'),st=q.querySelector('.st');
  const still=!!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;if(still)HM.auto=false;
- const fit=()=>{const w=st.clientWidth;if(w)st.style.setProperty('--s',w/520)};fit();if(window.ResizeObserver){const ro=new ResizeObserver(fit);ro.observe(st)}
- const count=()=>{stIn.querySelectorAll('[data-cnt]').forEach(el=>{const to=+el.dataset.cnt,box=el.closest('.st-count,.st-budget');const vis=box&&((box.classList.contains('st-count')&&HM.i===2)||(box.classList.contains('st-budget')&&HM.i===3));if(!vis){el.textContent='0';return}
+ const fit=()=>{const w=st.clientWidth;if(w)st.style.setProperty('--s',w/520)};fit();if(window.ResizeObserver){new ResizeObserver(fit).observe(st)}
+ const count=()=>{stIn.querySelectorAll('[data-cnt]').forEach(el=>{const to=+el.dataset.cnt,bx=el.closest('.st-count,.st-budget');const vis=bx&&((bx.classList.contains('st-count')&&HM.i===2)||(bx.classList.contains('st-budget')&&HM.i===3));if(!vis){el.textContent='0';return}
   if(still){el.textContent=fmtN(to);return}const t0=performance.now(),d=1400;const step=now=>{const k=Math.min(1,(now-t0)/d),e=1-Math.pow(1-k,3);el.textContent=fmtN(Math.round(to*e));if(k<1&&document.contains(el))requestAnimationFrame(step)};requestAnimationFrame(step)})};
- const reach=()=>{const [px,py]=HM.pin;let c=0;stIn.querySelectorAll('.mp-houses rect').forEach(r=>{const x=+r.getAttribute('x')+7,y=+r.getAttribute('y')+6,near=Math.hypot(x-px,y-py)<96;r.classList.toggle('near',near);r.style.setProperty('--d',(Math.hypot(x-px,y-py)/96*.5).toFixed(2)+'s');if(near)c++});
+ const reach=()=>{const [px,py]=HM.pin;let c=0;stIn.querySelectorAll('.mp-houses rect').forEach(r=>{const x=+r.getAttribute('x')+7,y=+r.getAttribute('y')+6,dd=Math.hypot(x-px,y-py),near=dd<96;r.classList.toggle('near',near);r.style.setProperty('--d',(dd/96*.5).toFixed(2)+'s');if(near)c++});
   stIn.querySelectorAll('.mp-reach,.mp-wave').forEach(e=>{e.setAttribute('cx',px);e.setAttribute('cy',py)});stIn.querySelector('.mp-pin').setAttribute('transform',`translate(${px} ${py})`);
   const nb=stIn.querySelector('[data-near]');if(nb)nb.textContent=c;
-  const lab=stIn.querySelector('.st-reachl');const lw=lab.offsetWidth||220;lab.style.left=Math.max(8,Math.min(512-lw,px<290?px+104:px-104-lw))+'px';lab.style.top=Math.max(130,Math.min(420,py-14))+'px'};
- const show=(i,user)=>{HM.i=Math.max(0,Math.min(n-1,i));if(user)HM.auto=false;stIn.dataset.scene=HM.i;
+  const lab=stIn.querySelector('.st-reachl'),lw=lab.offsetWidth||220;lab.style.left=Math.max(8,Math.min(512-lw,px<290?px+104:px-104-lw))+'px';lab.style.top=Math.max(130,Math.min(420,py-14))+'px'};
+ const show=(i,user)=>{HM.i=Math.max(0,Math.min(n-1,i));if(user)HM.auto=false;stIn.dataset.scene=HM.i;stIn.classList.remove('moved');
   q.querySelectorAll('.hm-slide').forEach((s,k)=>{const on=k===HM.i;s.classList.toggle('on',on);if(on){s.removeAttribute('aria-hidden');s.inert=false}else{s.setAttribute('aria-hidden','true');s.inert=true}});
-  q.querySelectorAll('.hm-seg').forEach((s,k)=>{s.classList.toggle('done',k<HM.i);s.classList.toggle('on',k===HM.i);k===HM.i?s.setAttribute('aria-current','true'):s.removeAttribute('aria-current')});
-  if(HM.i===n-1)HM.auto=false;q.classList.toggle('ans',HM.i===n-1);sync();count();arm()};
- const sync=()=>{q.classList.toggle('auto',HM.auto);q.querySelector('.hm-slides').setAttribute('aria-live',HM.auto?'off':'polite');const p=q.querySelector('[data-hmc=play]');p.innerHTML=Icon({name:HM.auto?'pause':'play',size:'sm'});p.setAttribute('aria-label',HM.auto?L('Pause','إيقاف مؤقت'):L('Play','تشغيل'));
-  q.querySelector('.hm-skip').textContent=HM.i===n-1?L('Start again','من الأول'):L('Skip to the answer','روح عالجواب');q.querySelector('[data-hmc=prev]').disabled=HM.i===0;q.querySelector('[data-hmc=next]').disabled=HM.i===n-1};
- const restartBar=()=>{const i2=q.querySelector('.hm-seg.on i');if(i2){i2.style.animation='none';void i2.offsetWidth;i2.style.animation=''}};
- const arm=()=>{clearTimeout(HM.timer);restartBar();if(HM.auto&&!q.matches('.hold')&&!q.querySelector(':focus-visible')&&!document.hidden)HM.timer=setTimeout(()=>{if(document.contains(q)&&HM.auto)show(HM.i+1)},HM.int)};
+  q.querySelectorAll('.car-dot').forEach((s,k)=>{s.classList.toggle('done',k<HM.i);s.classList.toggle('on',k===HM.i);k===HM.i?s.setAttribute('aria-current','true'):s.removeAttribute('aria-current')});
+  if(HM.i===n-1)HM.auto=false;q.classList.toggle('ans',HM.i===n-1);q.querySelector('.car-cta').inert=HM.i!==n-1;sync();count();arm()};
+ const sync=()=>{q.classList.toggle('auto',HM.auto);q.querySelector('.hm-slides').setAttribute('aria-live',HM.auto?'off':'polite')};
+ const arm=()=>{clearTimeout(HM.timer);const i2=q.querySelector('.car-dot.on i');if(i2){i2.style.animation='none';void i2.offsetWidth;i2.style.animation=''}
+  if(HM.auto&&!q.classList.contains('hold')&&!document.hidden)HM.timer=setTimeout(()=>{if(document.contains(q)&&HM.auto)show(HM.i+1)},HM.int)};
  q.style.setProperty('--hm-int',HM.int+'ms');
- q.addEventListener('click',e=>{const s=e.target.closest('[data-hm]'),c=e.target.closest('[data-hmc]');if(s)show(+s.dataset.hm,true);else if(c){const k=c.dataset.hmc;
-  if(k==='prev')show(HM.i-1,true);else if(k==='next')show(HM.i+1,true);else if(k==='skip')show(HM.i===n-1?0:n-1,true);
-  else if(k==='play'){if(HM.auto){HM.auto=false;sync();arm()}else{HM.auto=true;if(HM.i===n-1)HM.i=0;show(HM.i)}}}});
- /* the map is interactive on the answer: tap to move the shop and see who it reaches */
+ q.querySelector('.car-dots').addEventListener('click',e=>{const s=e.target.closest('[data-hm]');if(s)show(+s.dataset.hm,true)});
+ q.querySelector('.car-dots').addEventListener('keydown',e=>{const rtl=document.documentElement.dir==='rtl';if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const fwd=(e.key==='ArrowRight')!==rtl;show(HM.i+(fwd?1:-1),true);q.querySelector('.car-dot.on')?.focus()}});
+ /* on the answer the map is interactive: tap to move the shop and see who it reaches */
  st.addEventListener('click',e=>{if(HM.i!==n-1)return;const svg=stIn.querySelector('.st-map'),r=svg.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*520,y=(e.clientY-r.top)/r.height*460;HM.pin=[Math.round(Math.max(30,Math.min(490,x))),Math.round(Math.max(40,Math.min(430,y)))];
   stIn.classList.remove('moved');void stIn.offsetWidth;stIn.classList.add('moved');reach()});
  st.addEventListener('pointermove',e=>{if(still)return;const r=st.getBoundingClientRect();st.style.setProperty('--px',((e.clientX-r.left)/r.width-.5).toFixed(3));st.style.setProperty('--py',((e.clientY-r.top)/r.height-.5).toFixed(3))});
  st.addEventListener('pointerleave',()=>{st.style.setProperty('--px',0);st.style.setProperty('--py',0)});
- let x0=null;q.querySelector('.hm-txt').addEventListener('pointerdown',e=>{if(e.target.closest('button,a'))return;x0=e.clientX});
- q.querySelector('.hm-txt').addEventListener('pointerup',e=>{if(x0==null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>40){const fwd=document.documentElement.dir==='rtl'?dx>0:dx<0;show(HM.i+(fwd?1:-1),true)}});
- const tx0=q.querySelector('.hm-txt');tx0.addEventListener('mouseenter',()=>{q.classList.add('hold');clearTimeout(HM.timer)});tx0.addEventListener('mouseleave',()=>{q.classList.remove('hold');arm()});
- q.addEventListener('focusin',e=>{if(!e.target.matches(':focus-visible'))return;clearTimeout(HM.timer);q.classList.add('hold')});q.addEventListener('focusout',()=>setTimeout(()=>{if(!q.querySelector(':focus-visible')&&!q.matches(':hover')){q.classList.remove('hold');arm()}},0));
- q.addEventListener('keydown',e=>{if(!e.target.closest('.hm-ctl'))return;const rtl=document.documentElement.dir==='rtl';if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const fwd=(e.key==='ArrowRight')!==rtl;show(HM.i+(fwd?1:-1),true)}});
+ let x0=null;box.addEventListener('pointerdown',e=>{x0=e.clientX});
+ box.addEventListener('pointerup',e=>{if(x0==null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>50&&!e.target.closest('.st')){const fwd=document.documentElement.dir==='rtl'?dx>0:dx<0;show(HM.i+(fwd?1:-1),true)}});
+ const hold=v=>{q.classList.toggle('hold',v);if(v)clearTimeout(HM.timer);else arm()};
+ box.addEventListener('mouseenter',()=>hold(true));box.addEventListener('mouseleave',()=>hold(false));
+ box.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))hold(true)});box.addEventListener('focusout',()=>setTimeout(()=>{if(!box.querySelector(':focus-visible')&&!box.matches(':hover'))hold(false)},0));
  reach();q.classList.toggle('ans',HM.i===n-1);sync();count();arm()}
 
 function loginView(){const lg=S.ui.lg||(S.ui.lg={role:'user'}),r=lg.role;

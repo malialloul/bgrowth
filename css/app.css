@@ -1960,3 +1960,5 @@ button.hot:hover{border-color:color-mix(in srgb,var(--accent-offer) 45%,transpar
 @media (max-width:420px){.addr-g{grid-template-columns:1fr 1fr}.addr-g>:first-child{grid-column:1/-1}}
 .addr-need{display:flex;align-items:flex-start;gap:8px;margin:0 0 12px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--status-closed) 12%,transparent);color:var(--text-primary);font-size:14px;line-height:1.5}
 .addr-need .ic{color:var(--status-closed);flex:none;margin-top:2px}
+.odet-addr{display:flex;align-items:flex-start;gap:6px;margin-top:4px}
+.odet-addr .ic{flex:none;margin-top:2px}

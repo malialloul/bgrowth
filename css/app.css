@@ -1962,3 +1962,31 @@ button.hot:hover{border-color:color-mix(in srgb,var(--accent-offer) 45%,transpar
 .addr-need .ic{color:var(--status-closed);flex:none;margin-top:2px}
 .odet-addr{display:flex;align-items:flex-start;gap:6px;margin-top:4px}
 .odet-addr .ic{flex:none;margin-top:2px}
+
+/* feed post cards: shorter, WhatsApp first, distance and open status up front */
+.post .pmeta{display:flex;align-items:center;gap:4px 10px;flex-wrap:nowrap;white-space:nowrap;overflow:hidden;margin-top:2px}
+.pst{display:inline-flex;align-items:center;gap:5px;font-weight:600;color:var(--text-secondary);flex:none}
+.pst::before{content:'';width:7px;height:7px;border-radius:50%;background:color-mix(in srgb,var(--text-secondary) 55%,transparent)}
+.pst.on{color:var(--status-open)}.pst.on::before{background:var(--status-open)}
+.pkm{display:inline-flex;align-items:center;gap:3px;font-weight:600;color:var(--text-primary);flex:none}
+.pkm .ic{color:var(--accent-primary)}
+.pm-r{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.post .pqs{display:block;padding:10px 0 0}
+.askrow{display:flex!important;flex-wrap:nowrap!important;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 16px 4px;scroll-padding-inline:16px;-webkit-mask:linear-gradient(to right,transparent 0,#000 12px,#000 calc(100% - 28px),transparent);mask:linear-gradient(to right,transparent 0,#000 12px,#000 calc(100% - 28px),transparent)}
+[dir=rtl] .askrow{-webkit-mask:linear-gradient(to left,transparent 0,#000 12px,#000 calc(100% - 28px),transparent);mask:linear-gradient(to left,transparent 0,#000 12px,#000 calc(100% - 28px),transparent)}
+.askrow::-webkit-scrollbar{display:none}
+.askrow .askchip{flex:none;white-space:nowrap}
+.post .pact{flex-wrap:nowrap!important;justify-content:space-between;gap:6px;padding:6px 8px 8px;margin-top:10px}
+.post .pact-s{flex:none}
+.post .pact-c{width:auto!important;margin:0!important;margin-inline-start:auto!important;padding:0!important;display:flex;gap:6px;align-items:center;flex:none}
+.post .pact-c .btn{height:38px}
+.btn.pcall{width:38px;padding:0!important;justify-content:center;border-radius:50%}
+.btn.wa.wa-hero{background:var(--status-open);color:var(--bg-surface);border-color:transparent;padding:0 16px!important;font-weight:600}
+.btn.wa.wa-hero:hover{background:color-mix(in srgb,var(--status-open) 88%,var(--text-primary))}
+.btn.wa.wa-hero .ic{color:inherit}
+.post .pact-s{gap:0}
+.post .pact-s .pib{width:auto!important;min-width:36px!important;height:38px;padding:0 6px!important;justify-content:center}
+.post .pact-c .btn.pcall{width:38px!important;min-width:38px!important;max-width:38px}
+.post .pact{padding-inline:6px 10px}
+@media (max-width:380px){.post .pact-s .pib{min-width:32px!important;padding:0 4px!important}.post .pact-c .btn.wa.wa-hero{padding:0 12px!important}.post .pact-c{gap:5px}.post .pact{padding-inline:4px 8px;gap:4px}}
+@media (max-width:340px){.post .pact-c .btn.wa.wa-hero{font-size:0;width:44px;min-width:44px;padding:0!important;justify-content:center;gap:0}}

@@ -2087,3 +2087,9 @@ button.hot:hover{border-color:color-mix(in srgb,var(--accent-offer) 45%,transpar
 .sr-s .sr-sell{padding:2px 7px;line-height:1.35;font-size:11.5px}
 .fklist{min-height:52vh;align-content:flex-start}
 .fkn{min-width:22px;text-align:center}
+/* dashboard quick actions: icon, name, one line of what it opens */
+.act{gap:6px;text-decoration:none}
+.act .ic{margin-bottom:4px}
+.act b{line-height:1.3}
+.act .xs{font-size:12px;line-height:1.35}
+@media (max-width:520px){.actgrid{grid-template-columns:1fr 1fr;gap:10px}.act{padding:14px;min-height:0}}

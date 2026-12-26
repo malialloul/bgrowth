@@ -2121,11 +2121,22 @@ function hmStage(Ly){const m=hmMock();return `<div class="st-in" data-scene="${h
  <div class="mk st-count"><div><span>${L('Followers','المتابعون')}</span><b data-cnt="2340">0</b></div><div><span>${L('Live near your shop','ساكنين قريب من محلك')}</span><b class="near" data-cnt="12">0</b></div><i class="sc-bar"><i></i></i></div>
  <div class="mk st-budget"><div class="sb-r"><span>${L('Ad budget','ميزانية الإعلان')}</span><b>$<span data-cnt="50">0</span></b></div><i class="sb-bar"><i></i></i><div class="sb-r"><span>${L('Seen by people nearby','شافه ناس من منطقتك')}</span><b class="sb-q">?</b></div></div>
  <div class="st-feed"><div class="sf-col">${[0,1,2,3,4,5,6,7].map(i=>i===2?`<div class="mk sf-mine">${m.av(24)}<span>${esc(m.bn)}</span><em>${L('Your post','بوستك')}</em></div>`:`<div class="sf-it t${i%4+1}">${Icon({name:i%3?'play':'image',size:'sm'})}<i></i><i></i></div>`).join('')}${[0,1,2,3,4,5,6,7].map(i=>`<div class="sf-it t${i%4+1}">${Icon({name:i%3?'play':'image',size:'sm'})}<i></i><i></i></div>`).join('')}</div></div>
- <div class="st-cards"><div class="sc1">${m.offer}</div><div class="sc2">${m.ask}</div><div class="sc3">${m.wa}</div></div>
- <span class="st-lab st-tip">${Icon({name:'pin',size:'sm'})}${L('Tap the map to move your shop','اضغط على الخريطة لتنقل محلك')}</span>
+ ${hmPins()}
+ <span class="st-lab st-tip">${Icon({name:'pin',size:'sm'})}${L('Tap a business on the map','اكبس على أي محل عالخريطة')}</span>
  </div>
- <span class="st-lab st-reachl"><b data-near>0</b> ${L('homes nearby see your posts','بيت قريب بيشوفوا بوستاتك')}</span>
 </div>`}
+/* the answer: businesses near you, tap one to open its card, as on the search map */
+const HMB=()=>[
+ {ic:'utensils',cat:'dining',tone:2,n:L('Corner Bakery','مخبز الزاوية'),t:L('Bakery','مخبز'),d:L('400 m','400 م'),open:1,st:L('Open · until 20:00','مفتوح · حتى 20:00'),x:168,y:150,line:`<b class="hm-mc-off">−20%</b> ${L('Morning pastries, ends in 2h 15m','معجنات الصباح، ينتهي خلال 2 س 15 د')}`},
+ {ic:'cart',cat:'grocery',tone:3,n:L('City Supermarket','سوبرماركت المدينة'),t:L('Supermarket','سوبرماركت'),d:L('650 m','650 م'),open:1,st:L('Open · until 23:00','مفتوح · حتى 23:00'),x:380,y:122,line:`${Icon({name:'truck',size:'sm'})}${L('Delivers to your area','بيوصل لمنطقتك')}`},
+ {ic:'scissors',cat:'beauty',tone:4,n:L('Luna Salon','صالون لونا'),t:L('Hair salon','صالون شعر'),d:L('900 m','900 م'),open:0,st:L('Closed · opens 10:00','مغلق · يفتح 10:00'),x:118,y:266,line:`${Icon({name:'cal',size:'sm'})}${L('Book a time for tomorrow','احجز موعد لبكرا')}`},
+ {ic:'wrench',cat:'services',tone:1,n:L('Fix Point','فيكس بوينت'),t:L('Phone repair','تصليح هواتف'),d:L('1.1 km','1.1 كم'),open:1,st:L('Open · until 19:00','مفتوح · حتى 19:00'),x:384,y:264,line:`${Icon({name:'tag',size:'sm'})}${L('Screen repair from 40 USD','تصليح الشاشة من 40 دولار')}`},
+ {ic:'camera',cat:'creative',tone:2,n:L('Studio 9','استوديو 9'),t:L('Photography studio','استوديو تصوير'),d:L('1.4 km','1.4 كم'),open:1,st:L('Open · until 18:00','مفتوح · حتى 18:00'),x:262,y:74,line:`${Icon({name:'image',size:'sm'})}${L('New work posted today','نزّل شغل جديد اليوم')}`}];
+function hmPins(){const B=HMB();return `<span class="mme hm-you" style="left:262px;top:214px"><span></span></span>
+ ${B.map((b,k)=>`<span class="mpin cat-${b.cat} hp" data-b="${k}" style="left:${b.x}px;top:${b.y}px;--k:${k}"><span class="mpin-dot">${Icon({name:b.ic,size:'sm'})}</span><span class="mpin-l">${b.n}</span></span>`).join('')}
+ ${B.map((b,k)=>`<div class="mcard hm-mcard" data-card="${k}">${Avatar({name:b.n,tone:b.tone,size:44})}<div class="grow" style="min-width:0"><div class="b">${b.n}</div><div class="muted sm">${b.t} · <bdi>${b.d}</bdi></div>
+  <div class="hm-mc-r">${Badge({variant:b.open?'open':'shut',label:b.st})}</div><div class="hm-mc-l">${b.line}</div></div>
+  <div class="hm-mc-a"><span class="btn primary sm">${L('View page','عرض الصفحة')}</span><span class="btn sm">${Icon({name:'wa',size:'sm'})}WhatsApp</span></div></div>`).join('')}`}
 function hmSlides(){return[
  L('You post every day, and nobody reacts?','بتنشر كل يوم، وما حدا عم يتفاعل؟'),
  L('Do you have to go viral for your neighbour to see your offer?','لازم تصير viral ليعرف جارك بعرضك؟'),
@@ -2133,7 +2144,7 @@ function hmSlides(){return[
  L('Paying for ads without knowing who nearby saw them?','عم تدفع عالإعلانات وما بتعرف مين من منطقتك شافها؟'),
  L('Your post gets lost before anyone sees it?','بوستك بيضيع قبل ما حدا يشوفه؟')]}
 function welcomeView(){
- const lg=logged(),qs=hmSlides(),n=qs.length+2,Ly=hmLay();HM.lay=Ly.ph;if(!HM.pin||HM.pinLay!==Ly.k){HM.pin=[Ly.OX+262,Ly.OY+214];HM.pinLay=Ly.k}
+ const lg=logged(),qs=hmSlides(),n=qs.length+2,Ly=hmLay();HM.lay=Ly.ph;
  const reg=S.role==='business'?Button({variant:'primary',cls:'lg',href:'#biz',label:L('Open your dashboard','افتح لوحة التحكم')}):Button({variant:'primary',cls:'lg',href:'#onboard',icon:Icon({name:'store',size:'sm'}),label:L('Register your business','سجّل نشاطك التجاري')});
  const second=lg?(S.role==='business'?'':Button({cls:'lg',href:`#${S.role==='admin'?'admin':'feed'}`,label:S.role==='admin'?L('Back to moderation','العودة إلى الإشراف'):L('Back to your feed','العودة إلى صفحتك الرئيسية')})):Button({cls:'lg',href:'#feed',action:'asGuest',label:L('Browse as a customer','تصفّح كزبون')});
  const slide=(i,inner)=>`<div class="hm-slide${i===HM.i?' on':''}" style="--dir:${i<HM.i?-1:i>HM.i?1:0}" role="group" aria-roledescription="${L('slide','شريحة')}" aria-label="${i+1} ${L('of','من')} ${n}" ${i===HM.i?'':'aria-hidden="true" inert'}>${inner}</div>`;
@@ -2205,14 +2216,13 @@ function hmInit(){const q=document.querySelector('.hm-car');clearTimeout(HM.time
  const fit=()=>{const w=st.clientWidth,h=st.clientHeight;if(!w||!h)return;const sc=Math.min(w/Ly.W,h/Ly.H),ex=w-Ly.W*sc;st.style.setProperty('--s',sc);st.style.setProperty('--tx',(Ly.ph?ex/2:(Ly.k==='dr'?0:ex))+'px');st.style.setProperty('--ty',(h-Ly.H*sc)/2+'px')};fit();if(window.ResizeObserver){new ResizeObserver(fit).observe(st)}
  const count=()=>{stIn.querySelectorAll('[data-cnt]').forEach(el=>{const to=+el.dataset.cnt,bx=el.closest('.st-count,.st-budget');const vis=bx&&((bx.classList.contains('st-count')&&hmScene(HM.i)==='2')||(bx.classList.contains('st-budget')&&hmScene(HM.i)==='3'));if(!vis){el.textContent='0';return}
   if(still){el.textContent=fmtN(to);return}const t0=performance.now(),d=1400;const step=now=>{const k=Math.min(1,(now-t0)/d),e=1-Math.pow(1-k,3);el.textContent=fmtN(Math.round(to*e));if(k<1&&document.contains(el))requestAnimationFrame(step)};requestAnimationFrame(step)})};
- const reach=()=>{const [px,py]=HM.pin;let c=0;stIn.querySelectorAll('.mp-houses rect').forEach(r=>{const x=+r.getAttribute('x')+7,y=+r.getAttribute('y')+6,dd=Math.hypot(x-px,y-py),near=dd<96;r.classList.toggle('near',near);r.style.setProperty('--d',(dd/96*.5).toFixed(2)+'s');if(near)c++});
-  stIn.querySelectorAll('.mp-reach,.mp-wave').forEach(e=>{e.setAttribute('cx',px);e.setAttribute('cy',py)});stIn.querySelector('.mp-pin').setAttribute('transform',`translate(${px} ${py})`);
-  const nb=stIn.querySelector('[data-near]');if(nb)nb.textContent=c;
-  const lab=stIn.querySelector('.st-reachl'),lw=lab.offsetWidth||220,minX=Ly.OX+14,maxX=Ly.OX+500-lw;lab.style.left=Math.max(minX,Math.min(maxX,px-Ly.OX<290?px+104:px-104-lw))+'px';lab.style.top=Math.max(Ly.OY+130,Math.min(Ly.OY+420,py-14))+'px'};
- const show=(i,user)=>{HM.i=Math.max(0,Math.min(n-1,i));if(user)HM.auto=false;stIn.dataset.scene=hmScene(HM.i);stIn.classList.remove('moved');
+ const reach=()=>{const [px,py]=[Ly.OX+262,Ly.OY+214];stIn.querySelectorAll('.mp-houses rect').forEach(r=>{const x=+r.getAttribute('x')+7,y=+r.getAttribute('y')+6,dd=Math.hypot(x-px,y-py);r.classList.toggle('near',dd<96);r.style.setProperty('--d',(dd/96*.5).toFixed(2)+'s')})};
+ const pick=k=>{HM.pick=k;stIn.querySelectorAll('.hp').forEach(p=>p.classList.toggle('on',p.dataset.b===String(k)));stIn.querySelectorAll('.hm-mcard').forEach(c=>c.classList.toggle('on',c.dataset.card===String(k)))};
+ let pickT=null;const autoPick=()=>{clearTimeout(pickT);if(HM.i===n-1){if(HM.pick!=null)pick(HM.pick);else pickT=setTimeout(()=>{if(HM.i===n-1&&HM.pick==null)pick(0)},1700)}};
+ const show=(i,user)=>{HM.i=Math.max(0,Math.min(n-1,i));if(user)HM.auto=false;stIn.dataset.scene=hmScene(HM.i);
   q.querySelectorAll('.hm-slide').forEach((s,k)=>{const on=k===HM.i;s.style.setProperty('--dir',k<HM.i?-1:k>HM.i?1:0);s.classList.toggle('on',on);if(on){s.removeAttribute('aria-hidden');s.inert=false}else{s.setAttribute('aria-hidden','true');s.inert=true}});
   q.querySelectorAll('.car-dot').forEach((s,k)=>{s.classList.toggle('done',k<HM.i);s.classList.toggle('on',k===HM.i);k===HM.i?s.setAttribute('aria-current','true'):s.removeAttribute('aria-current')});
-  if(HM.i===n-1)HM.auto=false;q.classList.toggle('ans',HM.i===n-1);q.querySelector('.car-cta').inert=HM.i!==n-1;sync();count();arm()};
+  if(HM.i===n-1)HM.auto=false;q.classList.toggle('ans',HM.i===n-1);q.querySelector('.car-cta').inert=HM.i!==n-1;sync();count();autoPick();arm()};
  const sync=()=>{q.classList.toggle('auto',HM.auto);txt.setAttribute('aria-live',HM.auto?'off':'polite')};
  const arm=()=>{clearTimeout(HM.timer);const i2=q.querySelector('.car-dot.on i');if(i2){i2.style.animation='none';void i2.offsetWidth;i2.style.animation=''}
   if(HM.auto&&!q.classList.contains('hold')&&!document.hidden)HM.timer=setTimeout(()=>{if(document.contains(q)&&HM.auto)show(HM.i+1)},HM.int)};
@@ -2228,15 +2238,14 @@ function hmInit(){const q=document.querySelector('.hm-car');clearTimeout(HM.time
   if(d0.drag){const fwd=rtl?dx>0:dx<0,edge=(fwd&&HM.i===n-1)||(!fwd&&HM.i===0);txt.style.setProperty('--drag',(edge?dx/3:dx)+'px')}});
  const end=e=>{if(!d0||e.pointerId!==d0.id)return;const dx=e.clientX-d0.x,was=d0.drag;d0=null;q.classList.remove('dragging');txt.style.setProperty('--drag','0px');
   if(was){if(Math.abs(dx)>60){const fwd=rtl?dx>0:dx<0;show(HM.i+(fwd?1:-1),true)}else arm();return}
-  if(e.type==='pointerup'&&HM.i===n-1&&!e.target.closest('.car-txt .hm-slide.on')){const r=stIn.getBoundingClientRect(),s=r.width/Ly.W,x=(e.clientX-r.left)/s,y=(e.clientY-r.top)/s;
-   if(Ly.ph?y>Ly.OY-20:(x>Ly.OX-40&&x<Ly.OX+560)){HM.pin=[Math.round(Math.max(Ly.OX+30,Math.min(Ly.OX+490,x))),Math.round(Math.max(Ly.OY+40,Math.min(Ly.H-30,y)))];stIn.classList.remove('moved');void stIn.offsetWidth;stIn.classList.add('moved');reach()}}
-  else arm()};
+  const pin=e.type==='pointerup'&&HM.i===n-1&&e.target.closest('.hp');if(pin){pick(+pin.dataset.b);return}
+  arm()};
  q.addEventListener('pointerup',end);q.addEventListener('pointercancel',end);
  q.addEventListener('pointerleave',()=>{st.style.setProperty('--px',0);st.style.setProperty('--py',0)});
  const hold=v=>{q.classList.toggle('hold',v);if(v)clearTimeout(HM.timer);else arm()};
  q.addEventListener('mouseenter',()=>hold(true));q.addEventListener('mouseleave',()=>hold(false));
  q.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))hold(true)});q.addEventListener('focusout',()=>setTimeout(()=>{if(!q.querySelector(':focus-visible')&&!q.matches(':hover'))hold(false)},0));
- reach();sync();count();arm()}
+ reach();sync();count();autoPick();arm()}
 
 function loginView(){const lg=S.ui.lg||(S.ui.lg={role:'user'}),r=lg.role;
  const demo={user:'karim@example.com',business:'owner@alsaha-cafe.com',admin:'admin@martly.app'}[r];

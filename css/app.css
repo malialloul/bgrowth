@@ -1722,7 +1722,7 @@ button.hot:hover{border-color:color-mix(in srgb,var(--accent-offer) 45%,transpar
 .hm-slide .hm-cta{margin-top:24px}
 .hm-slide .hm-cta{gap:8px}.hm-slide .hm-cta .btn{padding-inline:14px}
 .car-cta{display:none}
-.car-dots{position:absolute;z-index:4;left:50%;bottom:14px;translate:-50% 0;display:flex;gap:2px;padding:0 10px;border-radius:999px;background:color-mix(in srgb,var(--bg-surface) 86%,transparent);box-shadow:0 1px 3px rgb(12 5 13/.12)}
+.car-dots{position:absolute;z-index:4;inset-inline-start:40px;bottom:16px;display:flex;gap:2px;padding:0 10px;border-radius:999px;background:color-mix(in srgb,var(--bg-surface) 86%,transparent);box-shadow:0 1px 3px rgb(12 5 13/.12)}
 .car-dot{all:unset;cursor:pointer;padding:11px 4px;display:grid;place-items:center}
 .car-dot i{display:block;width:8px;height:8px;border-radius:4px;background:var(--border);background-image:linear-gradient(var(--accent-primary),var(--accent-primary));background-repeat:no-repeat;background-size:0 100%;transition:width .4s cubic-bezier(.2,.8,.2,1),background-color .3s}
 [dir=rtl] .car-dot i{background-position:right}
@@ -1752,11 +1752,9 @@ button.hot:hover{border-color:color-mix(in srgb,var(--accent-offer) 45%,transpar
 [data-scene="intro"] .mp-pin{opacity:0}
 .st-lab{position:absolute;font-size:13px;font-weight:600;background:var(--bg-surface);border:1px solid var(--border);padding:5px 10px;border-radius:999px;opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s;pointer-events:none;white-space:nowrap;color:var(--text-primary)}
 .st-nbl{left:306px;top:236px}
-.st-reachl{transition:opacity .4s,transform .4s,left .5s,top .5s}
-.st-reachl b{color:var(--accent-primary)}
 .st-tip{left:12px;top:12px;display:inline-flex;align-items:center;gap:6px;color:var(--text-secondary);font-weight:500}
 /* floating cards, hidden until their scene */
-.st-post,.st-count,.st-budget,.st-feed,.st-cards>div{position:absolute;opacity:0;transform:translateY(24px) scale(.96);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.st-post,.st-count,.st-budget,.st-feed{position:absolute;opacity:0;transform:translateY(24px) scale(.96);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1);pointer-events:none}
 .st-post{left:110px;top:56px;width:300px;padding:14px;translate:calc(var(--px)*-16px) calc(var(--py)*-12px)}
 .sp-h{display:flex;gap:10px;align-items:center}.sp-h>div{display:flex;flex-direction:column}.sp-h span{font-size:12px;color:var(--text-secondary)}
 .st-post p{margin:10px 0;font-size:14px}
@@ -1783,12 +1781,6 @@ button.hot:hover{border-color:color-mix(in srgb,var(--accent-offer) 45%,transpar
 .sf-it i+i{width:40px}
 .sf-mine{height:64px;display:flex;align-items:center;gap:8px;padding:0 12px;border:2px solid var(--accent-primary);flex:none;font-size:13px;font-weight:600}
 .sf-mine em{margin-inline-start:auto;font-style:normal;font-size:11px;color:var(--accent-primary)}
-.st-cards .sc1{left:214px;top:20px;transform-origin:0 0}
-.st-cards .sc1 .mk-off{width:340px}
-.st-cards .sc2{left:14px;top:304px}
-.st-cards .sc3{left:276px;top:330px}
-.st-cards .sc3 .mk-wa{width:230px}
-.st-cards>div{translate:calc(var(--px)*-18px) calc(var(--py)*-14px)}
 /* intro: businesses of every kind and size */
 .st-biz .sb{position:absolute;display:inline-flex;align-items:center;gap:8px;padding:8px 12px 8px 8px;background:var(--bg-surface);border:1px solid var(--border);border-radius:999px;box-shadow:0 1px 2px rgb(12 5 13/.06),0 10px 24px -12px rgb(12 5 13/.3);font-size:13px;white-space:nowrap;opacity:0;transform:translateY(14px) scale(.9);transition:opacity .45s,transform .55s cubic-bezier(.3,1.4,.5,1);translate:calc(var(--px)*-14px) calc(var(--py)*-10px)}
 [dir=rtl] .st-biz .sb{padding:8px 8px 8px 12px;direction:rtl}
@@ -1836,16 +1828,28 @@ button.hot:hover{border-color:color-mix(in srgb,var(--accent-offer) 45%,transpar
 [data-scene="5"] .mp-reach{opacity:1;transform:none;animation:hmpulse 2.4s ease-in-out 1s infinite}
 @keyframes hmpulse{50%{transform:scale(1.04)}}
 [data-scene="5"] .mp-houses rect.near{fill:var(--accent-primary)}
-[data-scene="5"] .st-cards>div{opacity:1;transform:none}
-[data-scene="5"] .st-cards .sc1{transform:scale(.82);transition-delay:.5s}
-[data-scene="5"] .st-cards .sc2{transition-delay:.9s}
-[data-scene="5"] .st-cards .sc3{transition-delay:1.3s}
-[data-scene="5"] .st-reachl{opacity:1;transform:none;transition-delay:.3s,.3s,0s,0s}
-[data-scene="5"] .st-tip{opacity:1;transform:none;transition-delay:1.8s}
-.moved .st-tip{opacity:0!important;transition-delay:0s!important}
-.moved .st-cards .sc2,.moved .st-cards .sc3{opacity:.2!important;transition-delay:0s!important}
-.moved .mp-reach{animation:hmpop .6s cubic-bezier(.3,1.5,.5,1)!important}
-@keyframes hmpop{from{transform:scale(.4)}to{transform:scale(1)}}
+[data-scene="5"] .st-tip{opacity:1;transform:none;transition-delay:1.2s}
+/* answer pins and popup card, as on the search map */
+.hm-you{opacity:0;transition:opacity .4s;width:26px;height:26px}
+.hm-you span{width:14px;height:14px}
+.hp{opacity:0;translate:0 14px;transition:opacity .4s,translate .5s cubic-bezier(.3,1.4,.5,1);pointer-events:none;cursor:pointer}
+.hp .mpin-dot{width:44px;height:44px}
+.hp .mpin-l{display:block!important;font-size:14px;padding:2px 8px;max-width:180px}
+.hp.on .mpin-dot{width:52px;height:52px}
+[dir=rtl] .st-in .mpin-l,[dir=rtl] .st-in .mcard{direction:rtl}
+.hm-mcard{left:16px;right:auto;bottom:auto;top:300px;width:488px;display:none;align-items:center;padding:12px 14px;gap:12px;flex-wrap:nowrap;font-size:14px}
+.hm-mcard .b{font-size:16px}
+.hm-mc-r{margin-top:6px}
+.hm-mc-l{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:13px;color:var(--text-primary)}
+.hm-mc-l .ic{color:var(--accent-primary);flex:none}
+.hm-mc-off{color:var(--accent-primary)}
+.hm-mc-a{display:flex;flex-direction:column;gap:6px;flex:none}
+.hm-mc-a .btn{pointer-events:none;white-space:nowrap}
+[data-scene="5"] .hm-you{opacity:1}
+[data-scene="5"] .mp-pin{opacity:0}
+[data-scene="5"] .hp{opacity:1;translate:0 0;pointer-events:auto;transition-delay:calc(var(--k) * .12s + .3s)}
+[data-scene="5"] .hm-mcard.on{display:flex;animation:hmcard .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes hmcard{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 /* composed screens inside the scenes */
 .mk{background:var(--bg-surface);border:1px solid var(--border);border-radius:14px;box-shadow:0 1px 2px rgb(12 5 13/.06),0 12px 28px -12px rgb(12 5 13/.22);font-size:13px;color:var(--text-primary);text-align:start}
 .mk b{font-weight:600}
@@ -1907,7 +1911,7 @@ button.hot:hover{border-color:color-mix(in srgb,var(--accent-offer) 45%,transpar
 .hm-foot nav a{color:var(--text-primary);padding:6px 0}
 .hm-foot>.muted{margin-inline-start:auto}
 @media (prefers-reduced-motion:reduce){
- .hm-slide,.st-map,.mp-world,.mp-reach,.mp-pin,.st-post,.st-count,.st-budget,.st-feed,.st-cards>div,.st-lab,.mp-houses rect{transition:none!important}
+ .hm-slide,.st-map,.mp-world,.mp-reach,.mp-pin,.st-post,.st-count,.st-budget,.st-feed,.hp,.hm-you,.st-lab,.mp-houses rect{transition:none!important}
  .st-in *{animation:none!important}.hm-car.auto .car-dot.on i{animation:none}
  [data-scene="3"] .sb-bar i{width:100%}
 }
@@ -1920,6 +1924,8 @@ button.hot:hover{border-color:color-mix(in srgb,var(--accent-offer) 45%,transpar
  .car-cta{display:flex;position:absolute;z-index:4;inset-inline:14px;bottom:56px;gap:8px;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .4s,transform .5s,visibility 0s .5s}
  .ans .car-cta{opacity:1;visibility:visible;transform:none;transition:opacity .5s .6s,transform .6s cubic-bezier(.2,.8,.2,1) .6s,visibility 0s}
  .car-cta{flex-direction:column;bottom:52px}
+ .car-dots{inset-inline-start:50%;translate:-50% 0;bottom:14px}
+ [dir=rtl] .car-dots{translate:50% 0}
  .car-cta .btn{width:100%;box-shadow:0 4px 14px -6px rgb(12 5 13/.35)}
  .car-txt::before,[dir=rtl] .car-txt::before{bottom:-24px;background:linear-gradient(to bottom,color-mix(in srgb,var(--bg-canvas) 70%,transparent) 0%,color-mix(in srgb,var(--bg-canvas) 50%,transparent) 70%,transparent 100%)}
  .hm-slide{align-self:start}

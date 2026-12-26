@@ -1693,3 +1693,5 @@ a.ptime{display:inline-block;min-width:24px;text-align:center;padding:4px 3px;ma
 .reqgo:hover{text-decoration-thickness:2px}
 .field>span:first-child:has(.reqlab)::after{content:none}
 .field:has([data-req])>.olab{display:block}
+button.hot{font:inherit;color:inherit;text-align:start;cursor:pointer;-webkit-appearance:none;appearance:none}
+button.hot:hover{border-color:color-mix(in srgb,var(--accent-offer) 45%,transparent)}

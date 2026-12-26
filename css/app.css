@@ -2015,3 +2015,10 @@ button.hot:hover{border-color:color-mix(in srgb,var(--accent-offer) 45%,transpar
 .frfind #fres:not(:empty){margin-top:10px}
 .svkinds{margin:14px 0 0}
 @media (prefers-reduced-motion:reduce){.frreq>summary>.ic{transition:none}}
+.frreq-more{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:center;gap:6px;padding:12px 14px;border-top:1px solid var(--border);font-size:14px;font-weight:600;color:var(--accent-primary)}
+.frreq-more:hover{background:var(--bg-canvas)}
+.frreq-more:focus-visible{outline:2px solid var(--accent-primary);outline-offset:-2px}
+.frreq-more[aria-expanded="true"] .ic{transform:rotate(180deg)}
+.frreq-b .netrow{flex-wrap:nowrap;align-items:center}
+.frreq-b .nacts{flex:none!important;width:auto!important;gap:6px;margin:0!important;padding:0!important}
+@media (max-width:520px){.frreq-b .nacts .btn{font-size:0;width:38px;min-width:38px;height:38px;padding:0!important;justify-content:center;gap:0;border-radius:50%}}

@@ -2095,12 +2095,12 @@ function hmMock(){const bn=tx(MKD.biz),its=MKD.items,av=(sz)=>Avatar({name:'Corn
 /* the hero canvas: a wide map on desktop, a tall one on phones; the scene sits at OX,OY */
 const hmLay=()=>window.innerWidth<=860?{W:520,H:910,OX:0,OY:200,ph:1,k:'p'}:S.lang==='ar'?{W:1100,H:500,OX:20,OY:22,ph:0,k:'dr'}:{W:1100,H:500,OX:560,OY:22,ph:0,k:'d'};
 function hmMap(Ly){const{W,H,OX,OY}=Ly,cx=OX+262,cy=OY+214;let h=7;const rnd=()=>{h=(h*9301+49297)%233280;return h/233280};const houses=[],far=[];
- for(let y=0;y*45<H;y++)for(let x=0;x*42<W;x++){if(rnd()<.18)continue;const hx=22+x*42+rnd()*10,hy=24+y*45+rnd()*10;if(hx>W-10||hy>H-10||Math.hypot(hx-cx,hy-cy)<22)continue;houses.push([Math.round(hx),Math.round(hy)])}
- for(let i=0;i<80;i++){const a=rnd()*Math.PI*2,r=170+rnd()*300;far.push([Math.round(cx+Math.cos(a)*r*1.2),Math.round(cy+Math.sin(a)*r*.85)])}
- const vx=[],hy=[];for(let x=70;x<W+60;x+=90)vx.push(x);for(let y=110;y<H+60;y+=90)hy.push(y);
+ for(let y=-5;y*45<H+220;y++)for(let x=-10;x*42<W+420;x++){if(rnd()<.18)continue;const hx=22+x*42+rnd()*10,hy=24+y*45+rnd()*10;if(Math.hypot(hx-cx,hy-cy)<22)continue;houses.push([Math.round(hx),Math.round(hy)])}
+ for(let i=0;i<110;i++){const a=rnd()*Math.PI*2,r=150+rnd()*420;far.push([Math.round(cx+Math.cos(a)*r*1.2),Math.round(cy+Math.sin(a)*r*.85)])}
+ const vx=[],hy=[];for(let x=70-450;x<W+460;x+=90)vx.push(x);for(let y=110-270;y<H+270;y+=90)hy.push(y);
  return `<svg class="st-map" viewBox="0 0 ${W} ${H}" style="--ox:${cx}px;--oy:${cy}px" aria-hidden="true">
  <g class="mp-world">
-  <g class="mp-streets">${vx.map(x=>`<path d="M${x} -40V${H+40}"/>`).join('')}${hy.map(y=>`<path d="M-60 ${y}H${W+60}"/>`).join('')}<path class="mp-av" d="M-60 ${Math.round(H*.1)}C${W*.25} ${H*.3} ${W*.55} ${H*.12} ${W+60} ${H*.38}"/></g>
+  <g class="mp-streets">${vx.map(x=>`<path d="M${x} -300V${H+300}"/>`).join('')}${hy.map(y=>`<path d="M-500 ${y}H${W+500}"/>`).join('')}<path class="mp-av" d="M-500 ${Math.round(H*.02)}C${W*.25} ${H*.3} ${W*.55} ${H*.12} ${W+500} ${H*.42}"/></g>
   <g class="mp-houses">${houses.map(([x,y],i)=>`<rect data-h="${i}" x="${x-7}" y="${y-6}" width="14" height="12" rx="3"/>`).join('')}</g>
   <g class="mp-far">${far.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="4" style="--d:${(i%10)*.12}s"/>`).join('')}</g>
   <circle class="mp-wave" cx="${cx}" cy="${cy}" r="40"/><circle class="mp-wave w2" cx="${cx}" cy="${cy}" r="40"/>
@@ -2135,7 +2135,7 @@ function welcomeView(){
  const reg=S.role==='business'?Button({variant:'primary',cls:'lg',href:'#biz',label:L('Open your dashboard','افتح لوحة التحكم')}):Button({variant:'primary',cls:'lg',href:'#onboard',icon:Icon({name:'store',size:'sm'}),label:L('Register your business','سجّل نشاطك التجاري')});
  const second=lg?(S.role==='business'?'':Button({cls:'lg',href:`#${S.role==='admin'?'admin':'feed'}`,label:S.role==='admin'?L('Back to moderation','العودة إلى الإشراف'):L('Back to your feed','العودة إلى صفحتك الرئيسية')})):Button({cls:'lg',href:'#feed',action:'asGuest',label:L('Browse as a customer','تصفّح كزبون')});
  const slide=(i,inner)=>`<div class="hm-slide${i===HM.i?' on':''}" style="--dir:${i<HM.i?-1:i>HM.i?1:0}" role="group" aria-roledescription="${L('slide','شريحة')}" aria-label="${i+1} ${L('of','من')} ${n}" ${i===HM.i?'':'aria-hidden="true" inert'}>${inner}</div>`;
- const ty=(ic,h,p)=>`<div class="ty2"><span class="ty2-ic">${Icon({name:ic})}</span><h3>${h}</h3><p>${p}</p></div>`;
+ const ty=(ic,h,p,pts,ex)=>`<div class="ty2"><span class="ty2-ic">${Icon({name:ic})}</span><h3>${h}</h3><p>${p}</p><ul>${pts.map(x=>`<li>${Icon({name:'check',size:'sm'})}${x}</li>`).join('')}</ul><span class="ty2-ex">${ex}</span></div>`;
  return `<div class="page hm">
  <section class="hm-car${HM.i===n-1?' ans':''}" aria-roledescription="${L('carousel','عرض شرائح')}" aria-labelledby="hm-h1" data-n="${n}" style="aspect-ratio:${Ly.W}/${Ly.H}">
   <h1 id="hm-h1" class="vh">${L('Martly: everything your business runs on, in one place','مارتلي: كل ما يحتاجه نشاطك التجاري في مكان واحد')}</h1>
@@ -2152,10 +2152,10 @@ function welcomeView(){
   <h2 class="hm-h2">${L('Made for every kind of business','لكل أنواع الأعمال')}</h2>
   <p class="hm-sub">${L('Whatever you sell or do, it has a place on your page.','شو ما كان شغلك، إلو مكان بصفحتك.')}</p>
   <div class="ty2-grid">
-   ${ty('box',L('Products','منتجات'),L('Prices, stock and barcodes','أسعار ومخزون وباركود'))}
-   ${ty('utensils',L('Food and drinks','أكل ومشروبات'),L('A clear menu, direct orders','منيو مرتّب وطلب مباشر'))}
-   ${ty('scissors',L('Services','خدمات'),L('Duration, price and booking','مدة وسعر وحجز موعد'))}
-   ${ty('camera',L('Portfolio','أعمال ومشاريع'),L('Show the work you’ve done','اعرض الشغل اللي عملته'))}
+   ${ty('box',L('Products','منتجات'),L('Prices, stock and barcodes','أسعار ومخزون وباركود'),[L('Brands and options','ماركات وخيارات'),L('Invoices at the counter','فواتير عالكاونتر'),L('Import from Excel','استيراد من إكسل')],L('Groceries, clothing, electronics','سوبرماركت، ألبسة، إلكترونيات'))}
+   ${ty('utensils',L('Food and drinks','أكل ومشروبات'),L('A clear menu, direct orders','منيو مرتّب وطلب مباشر'),[L('Categories and add-ons','فئات وإضافات'),L('Today’s special as a post','طبق اليوم كمنشور'),L('Orders on WhatsApp','طلبات عالواتساب')],L('Restaurants, cafés, bakeries','مطاعم، مقاهي، أفران'))}
+   ${ty('scissors',L('Services','خدمات'),L('Duration, price and booking','مدة وسعر وحجز موعد'),[L('Starting prices','أسعار بتبلّش من'),L('Customers book a time','الزبون بيحجز موعد'),L('Your own working hours','أوقات شغلك الخاصة')],L('Salons, repair shops, cleaning','صالونات، تصليح، تنظيف'))}
+   ${ty('camera',L('Portfolio','أعمال ومشاريع'),L('Show the work you’ve done','اعرض الشغل اللي عملته'),[L('Photos and videos of past jobs','صور وفيديو لشغل سابق'),L('Grouped by type of work','مرتّبة حسب نوع الشغل'),L('Clients ask you in one tap','الزبون بيسألك بكبسة')],L('Photographers, designers, carpenters','مصورين، مصممين، نجّارين'))}
   </div>
   <p class="ty2-gold">${Icon({name:'grid',size:'sm'})}${L('Have more than one type? Put them all in one account and one catalogue.','عندك أكتر من نوع؟ بتقدر تجمعهم كلهم بحساب وكتالوج واحد.')}</p>
  </section>
@@ -2170,7 +2170,18 @@ function welcomeView(){
    ].map(([q,a])=>`<details class="hm-q"><summary>${q}${Icon({name:'down',size:'sm'})}</summary><p>${a}</p></details>`).join('')}
  </section>
 
- <section class="hm-end"><h2 class="hm-h2">${L('Ready to put your business on Martly?','جاهز تحط شغلك على مارتلي؟')}</h2>${reg}</section>
+ <section class="hm-end">
+  <div class="hm-end-t">
+   <h2 class="hm-h2">${L('Ready to put your business on Martly?','جاهز تحط شغلك على مارتلي؟')}</h2>
+   <p>${L('This is your chance to let the people closest to you know your business, and to make your everyday work easier.','هيدي فرصتك تخلّي الناس الأقرب إلك يعرفوا شغلك أكتر، وتسهّل شغلك اليومي.')}</p>
+   <ul>
+    <li>${Icon({name:'store',size:'sm'})}${L('One page for everything you offer','صفحة وحدة لكل شي بتقدّمه')}</li>
+    <li>${Icon({name:'pin',size:'sm'})}${L('Offers that reach people nearby','عروض بتوصل للناس القريبين')}</li>
+    <li>${Icon({name:'wa',size:'sm'})}${L('Orders straight to your WhatsApp','طلبات دغري عالواتساب تبعك')}</li>
+   </ul>
+  </div>
+  <div class="hm-end-c">${reg}<span>${L('An admin reviews every new business before it goes live.','بيراجع مشرف كل نشاط جديد قبل ما يظهر.')}</span></div>
+ </section>
 
  <section class="hm-near">
   <span class="hm-near-ic">${Icon({name:'pin'})}</span>
@@ -2188,7 +2199,7 @@ function welcomeView(){
 let hmRZ=null;window.addEventListener('resize',()=>{clearTimeout(hmRZ);hmRZ=setTimeout(()=>{if(route()==='welcome'&&HM.lay!==hmLay().ph)render()},150)});
 function hmInit(){const q=document.querySelector('.hm-car');clearTimeout(HM.timer);if(!q)return;const n=+q.dataset.n,stIn=q.querySelector('.st-in'),st=q.querySelector('.st'),txt=q.querySelector('.car-txt'),Ly=hmLay();
  const still=!!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;if(still)HM.auto=false;
- const fit=()=>{const w=st.clientWidth;if(w)st.style.setProperty('--s',w/Ly.W)};fit();if(window.ResizeObserver){new ResizeObserver(fit).observe(st)}
+ const fit=()=>{const w=st.clientWidth,h=st.clientHeight;if(!w||!h)return;const sc=Math.min(w/Ly.W,h/Ly.H),ex=w-Ly.W*sc;st.style.setProperty('--s',sc);st.style.setProperty('--tx',(Ly.ph?ex/2:(Ly.k==='dr'?0:ex))+'px');st.style.setProperty('--ty',(h-Ly.H*sc)/2+'px')};fit();if(window.ResizeObserver){new ResizeObserver(fit).observe(st)}
  const count=()=>{stIn.querySelectorAll('[data-cnt]').forEach(el=>{const to=+el.dataset.cnt,bx=el.closest('.st-count,.st-budget');const vis=bx&&((bx.classList.contains('st-count')&&HM.i===2)||(bx.classList.contains('st-budget')&&HM.i===3));if(!vis){el.textContent='0';return}
   if(still){el.textContent=fmtN(to);return}const t0=performance.now(),d=1400;const step=now=>{const k=Math.min(1,(now-t0)/d),e=1-Math.pow(1-k,3);el.textContent=fmtN(Math.round(to*e));if(k<1&&document.contains(el))requestAnimationFrame(step)};requestAnimationFrame(step)})};
  const reach=()=>{const [px,py]=HM.pin;let c=0;stIn.querySelectorAll('.mp-houses rect').forEach(r=>{const x=+r.getAttribute('x')+7,y=+r.getAttribute('y')+6,dd=Math.hypot(x-px,y-py),near=dd<96;r.classList.toggle('near',near);r.style.setProperty('--d',(dd/96*.5).toFixed(2)+'s');if(near)c++});

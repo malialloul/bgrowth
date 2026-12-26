@@ -1935,3 +1935,13 @@ button.hot:hover{border-color:color-mix(in srgb,var(--accent-offer) 45%,transpar
  .hm-foot>.muted{margin-inline-start:0;width:100%}
 }
 @media (max-width:860px){.hm-end{grid-template-columns:minmax(0,1fr);padding:22px 18px}.hm-end-t ul{flex-direction:column}.hm-end-c{max-width:none}.hm-end .btn{width:100%}}
+
+/* settings: blocked & muted */
+.bl-hint{line-height:1.6}
+.bl-ic{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;border:1px solid var(--border);background:var(--bg-surface);vertical-align:middle;margin-inline:2px;color:var(--text-primary)}
+.bl-search{display:flex;align-items:center;gap:8px;height:42px;padding:0 12px;border:1px solid var(--border);border-radius:12px;background:var(--bg-surface);color:var(--text-secondary)}
+.bl-search:focus-within{border-color:var(--accent-primary);box-shadow:0 0 0 3px var(--focus-halo,color-mix(in srgb,var(--accent-primary) 25%,transparent))}
+.bl-search input{flex:1;min-width:0;border:0;background:none;outline:none;font:inherit;color:var(--text-primary);height:100%}
+.bl-none{padding:12px 0}
+.bl-row[hidden],.bl-none[hidden]{display:none!important}
+.bl-search input:focus,.bl-search input:focus-visible{outline:none!important;box-shadow:none!important}

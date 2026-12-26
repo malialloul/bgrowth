@@ -2081,69 +2081,123 @@ function lxShop(c){const{W,H}=c,st={k:'open'};
  return `<div class="lx-shop" style="--w:${W}"><svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><g filter="url(#lxrough)">${shapes}</g>
  <text x="${W/2}" y="${H-141}" text-anchor="middle" class="lx-signt">${L(c.sign[0],c.sign[1])}</text>
  <text x="${dx+dw/2}" y="${H-46}" text-anchor="middle" class="lx-opent" style="fill:var(--status-open)">${L('OPEN','مفتوح')}</text></svg></div>`}
+/* ---- landing page: composed screens built from the demo data ---- */
+const HM={i:0,auto:true,timer:null,int:5000};
+function hmMock(){const b=biz('b1'),its=b.items.filter(i=>i.av!==false).slice(0,4),st=status(b);
+ const row=it=>`<div class="mk-row"><span class="mk-th" style="background:var(--tone-${(its.indexOf(it)%4)+1})">${Icon({name:'coffee',size:'sm'})}</span><span class="grow">${E(it.n)}</span><b>${esc(price(it.p))}</b></div>`;
+ const inv=[[2,its[0]],[1,its[1]],[3,its[2]]].filter(x=>x[1]),tot=inv.reduce((a,[q,it])=>a+q*it.p,0);
+ return{
+ store:`<div class="mk mk-store"><div class="mk-cover" style="background:var(--tone-${b.tone||1})"></div><div class="mk-sh">${bav(b,44)}<div><b>${E(b.name)}${ver(b)}</b><span class="mk-st ${st.k==='open'?'on':''}">${st.label}</span></div></div>
+  <div class="mk-tabs"><span class="on">${L('Menu','القائمة')}</span><span>${L('Posts','المنشورات')}</span><span>${L('Offers','العروض')}</span></div>${its.slice(0,3).map(row).join('')}</div>`,
+ cat:`<div class="mk mk-cat"><div class="mk-hd"><b>${L('Catalogue','الكتالوج')}</b><span class="mk-btn">${Icon({name:'upload',size:'sm'})}${L('Import Excel','استيراد إكسل')}</span></div>
+  <div class="mk-chips">${b.lists.cats.map((c,i)=>`<span class="${i?'':'on'}">${esc(S.lang==='ar'?c.ar:c.en)}</span>`).join('')}</div>${its.map(row).join('')}
+  <div class="mk-scan">${Icon({name:'scan',size:'sm'})}${L('Scan a barcode to add an item','امسح باركود لإضافة صنف')}</div></div>`,
+ inv:`<div class="mk mk-inv"><div class="mk-hd"><b>${Icon({name:'receipt',size:'sm'})}${L('Invoice','فاتورة')} <bdi>#1042</bdi></b><span class="mk-paid">${L('Paid','مدفوعة')}</span></div>
+  ${inv.map(([q,it])=>`<div class="mk-il"><span><bdi dir="ltr">${q}×</bdi> ${E(it.n)}</span><span>${esc(price(q*it.p))}</span></div>`).join('')}
+  <div class="mk-tot"><span>${L('Total','المجموع')}</span><b>${esc(price(tot))}</b></div></div>`,
+ ask:`<div class="mk mk-ask"><span class="mk-av">${L('ZH','ز ح')}</span><div><b>${L('Zeinab H.','زينب ح.')}</b><p>${L('Do you deliver to Saida?','هل توصلون إلى صيدا؟')}</p><span class="mk-meta">${L('New question','سؤال جديد')}</span></div></div>`,
+ wa:`<div class="mk mk-wa"><span class="mk-wah">${Icon({name:'wa',size:'sm'})}WhatsApp</span><p>${L(`Hi ${b.name.en}, I’d like to order 1× ${its[1]?.n.en} and 2× ${its[0]?.n.en}. Pick-up at 9:30.`,`مرحبًا ${b.name.ar}، أريد طلب 1× ${its[1]?.n.ar} و2× ${its[0]?.n.ar}. الاستلام الساعة 9:30.`)}</p></div>`,
+ offer:(()=>{const o=activeOffers().filter(o=>o.b==='b1')[0]||S.offers.find(o=>o.b==='b1');if(!o)return '';const h=offerHead(o);return `<div class="mk mk-off"><span class="mk-big">${amt(h.big)}</span><div><b>${E(o.title)}</b><span>${esc(h.line)}</span><span class="mk-end">${Icon({name:'clock',size:'sm'})}${esc(endLabel(o.end-Date.now()))}</span></div></div>`})(),
+ chart:(()=>{const v=seeded('b1',7,60),mx=Math.max(...v),days=S.lang==='ar'?['ن','ث','ر','خ','ج','س','ح']:['M','T','W','T','F','S','S'];return `<div class="mk mk-chart"><div class="mk-hd"><b>${L('Views this week','المشاهدات هذا الأسبوع')}</b><span class="mk-num">${fmtN(v.reduce((a,c)=>a+c,0))}</span></div>
+  <div class="mk-bars">${v.map((x,i)=>`<span><i style="height:${Math.round(x/mx*100)}%"></i><em>${days[i]}</em></span>`).join('')}</div>
+  <div class="mk-kp"><span>${Icon({name:'wa',size:'sm'})}<b>38</b> ${L('WhatsApp taps','نقرة واتساب')}</span><span>${Icon({name:'users',size:'sm'})}<b>+24</b> ${L('followers','متابع')}</span></div></div>`})()}}
+function hmSlides(){return[
+ L('You post every day, and nobody reacts?','بتنشر كل يوم، وما حدا عم يتفاعل؟'),
+ L('Do you have to go viral for your neighbour to see your offer?','لازم تصير viral ليعرف جارك بعرضك؟'),
+ L('How many of your followers live near your shop?','قدّيش من متابعينك ساكنين قريب من محلك؟'),
+ L('Paying for ads without knowing who nearby saw them?','عم تدفع عالإعلانات وما بتعرف مين من منطقتك شافها؟'),
+ L('Your post gets lost before anyone sees it?','بوستك بيضيع قبل ما حدا يشوفه؟')]}
 function welcomeView(){
  const lg=logged(),home=S.role==='business'?'biz':S.role==='admin'?'admin':'feed',homeLbl=S.role==='business'?L('Back to your dashboard','العودة إلى لوحة التحكم'):S.role==='admin'?L('Back to moderation','العودة إلى الإشراف'):L('Back to your feed','العودة إلى صفحتك الرئيسية');
- const t=Date.now(),town=region(S.me.region)||REGIONS[0];
+ const t=Date.now(),town=region(S.me.region)||REGIONS[0],m=hmMock(),qs=hmSlides(),n=qs.length+1;
+ const reg=(v='primary')=>S.role==='business'?Button({variant:v,cls:'lg',href:'#biz',label:L('Open your dashboard','افتح لوحة التحكم')}):Button({variant:v,cls:'lg',href:'#onboard',icon:Icon({name:'store',size:'sm'}),label:L('Register your business','سجّل نشاطك التجاري')});
  const day=new Date().toLocaleDateString(S.lang==='ar'?'ar-LB-u-nu-latn':'en-GB',{weekday:'long',day:'numeric',month:'long'});
- const offs=activeOffers().filter(o=>o.start<=t).sort((a,c)=>a.end-c.end).slice(0,5);
- const row=o=>{const b=biz(o.b),h=offerHead(o),d=fmtKm(distTo(b));return `<li><button type="button" class="hm-off" data-a="offView" data-id="${o.id}" data-kind="o">
+ const offs=activeOffers().filter(o=>o.start<=t).sort((a,c)=>a.end-c.end).slice(0,4);
+ const orow=o=>{const b=biz(o.b),h=offerHead(o),d=fmtKm(distTo(b));return `<li><button type="button" class="hm-off" data-a="offView" data-id="${o.id}" data-kind="o">
   <span class="hm-left${urgent(o.end-t)?' soon':''}">${openEnd(o)?L('Ongoing','مستمر'):`<b>${esc(left(o.end-t))}</b><span>${L('left','متبقٍ')}</span>`}</span>
   <span class="hm-ot"><b>${E(o.title)}</b><span>${E(b.name)}${d?`${L(', ','، ')}<bdi>${esc(d)}</bdi>`:''}</span></span>
   <span class="hm-val">${amt(h.big)}</span></button></li>`};
- const shops=S.businesses.filter(visibleBiz).sort((a,c)=>(distTo(a)??1e9)-(distTo(c)??1e9)).slice(0,6);
- const shop=b=>{const st=status(b),d=fmtKm(distTo(b));return `<li><a class="hm-shop" href="#store-${b.id}">${bav(b,40)}
-  <span class="hm-sn"><b>${E(b.name)}${ver(b)}</b><span>${E(cat(b.cat))}</span></span>
-  <span class="hm-sw">${E(region(b.region))}${d?`<span class="muted">${L(', ','، ')}<bdi>${esc(d)}</bdi></span>`:''}</span>
-  <span class="hm-st ${st.k==='open'?'on':''}">${st.label}</span></a></li>`};
+ const feat=(h,p,pts,vis,flip)=>`<div class="hm-feat${flip?' rev':''}"><div class="hm-ft"><h3>${h}</h3><p>${p}</p><ul>${pts.map(x=>`<li>${Icon({name:'check',size:'sm'})}<span>${x}</span></li>`).join('')}</ul></div><div class="hm-fv" aria-hidden="true">${vis}</div></div>`;
  const qa=(q,a)=>`<details class="hm-q"><summary>${q}${Icon({name:'down',size:'sm'})}</summary><p>${a}</p></details>`;
- const get=(h,p)=>`<li><b>${h}</b><span>${p}</span></li>`;
+ const slide=(i,inner)=>`<div class="hm-slide${i===HM.i?' on':''}" role="group" aria-roledescription="${L('slide','شريحة')}" aria-label="${i+1} ${L('of','من')} ${n}" ${i===HM.i?'':'aria-hidden="true" inert'}>${inner}</div>`;
  return `<div class="page hm">
  <section class="hm-hero">
   <div class="hm-intro">
-   <h1>${L('See what the shops around you have today.','اعرف ما لدى المحلات من حولك اليوم.')}</h1>
-   <p class="hm-lead">${L('Offers, menus and new stock from shops nearby, in one feed. When you want something, you order on WhatsApp, the way you already do.','العروض والقوائم والبضاعة الجديدة من المحلات القريبة، في صفحة واحدة. وعندما تريد شيئًا، تطلبه عبر واتساب كما تفعل دائمًا.')}</p>
-   <div class="hm-cta">${lg?Button({variant:'primary',cls:'lg',href:`#${home}`,label:homeLbl}):Button({variant:'primary',cls:'lg',href:'#feed',action:'asGuest',label:L('Browse shops','تصفّح المحلات')})}${S.role==='business'?'':Button({cls:'lg',href:'#onboard',icon:Icon({name:'store',size:'sm'}),label:L('Add your shop','أضف محلك')})}</div>
-   ${lg?'':`<p class="hm-alt">${L('New here?','جديد هنا؟')} <a class="mention" href="#signup" data-a="suReset">${L('Create an account','أنشئ حسابًا')}</a>. ${L('Already have one?','لديك حساب؟')} <a class="mention" href="#login">${L('Log in','سجّل الدخول')}</a>.</p>`}
+   <h1>${L('Everything your business runs on, in one place.','كل ما يحتاجه نشاطك التجاري، في مكان واحد.')}</h1>
+   <p class="hm-lead">${L('Your page, your catalogue, offers, invoices and customer questions live in Martly. People nearby find you in their feed, and orders come to your WhatsApp.','صفحتك وكتالوجك وعروضك وفواتيرك وأسئلة زبائنك، كلها في مارتلي. يجدك الناس القريبون في صفحتهم، وتصلك الطلبات عبر واتساب.')}</p>
+   <div class="hm-cta">${lg&&S.role!=='business'?Button({variant:'primary',cls:'lg',href:`#${home}`,label:homeLbl}):reg()}${lg?'':Button({cls:'lg',href:'#feed',action:'asGuest',label:L('Browse as a customer','تصفّح كزبون')})}</div>
+   ${lg?'':`<p class="hm-alt">${L('Already on Martly?','لديك حساب؟')} <a class="mention" href="#login">${L('Log in','سجّل الدخول')}</a>.</p>`}
   </div>
-  <section class="hm-board" aria-labelledby="hm-today">
-   <header><h2 id="hm-today">${L(`Today in ${town.en}`,`اليوم في ${town.ar}`)}</h2><span>${esc(day)}</span></header>
-   ${offs.length?`<ul>${offs.map(row).join('')}</ul>`:`<p class="hm-none">${L('No offers are running right now. Shops post new ones most days.','لا توجد عروض حاليًا. تنشر المحلات عروضًا جديدة معظم الأيام.')}</p>`}
-   <a class="hm-more" href="#offers">${L('All offers','كل العروض')}</a>
-  </section>
+  <div class="hm-col" aria-hidden="true">${m.store}${m.ask}${m.inv}${m.wa}</div>
+ </section>
+
+ <section class="hm-qz" aria-roledescription="${L('carousel','عرض شرائح')}" aria-label="${L('Why Martly','لماذا مارتلي')}" data-n="${n}">
+  <div class="hm-bar">${Array.from({length:n},(_,i)=>`<button type="button" class="hm-seg${i<HM.i?' done':i===HM.i?' on':''}" data-hm="${i}" aria-label="${L('Go to slide','اذهب إلى الشريحة')} ${i+1}" ${i===HM.i?'aria-current="true"':''}><i></i></button>`).join('')}</div>
+  <div class="hm-slides" aria-live="${HM.auto?'off':'polite'}">
+   ${qs.map((q,i)=>slide(i,`<p class="hm-qt">${q}</p>`)).join('')}
+   ${slide(n-1,`<p class="hm-qt ans">${L('On Martly, your posts reach the people around you.','عمارتلي، بوستك بيوصل للناس اللي حواليك.')}</p><p class="hm-qs">${L('No need to go viral. People nearby see your offers and menu in their feed, ask from ready questions, and order on WhatsApp.','ما بدّك تصير viral. الناس القريبين بيشوفوا عروضك ومنيوك، بيسألوا من أسئلة جاهزة، وبيطلبوا منك عالواتساب.')}</p><div class="hm-qcta">${reg()}</div>`)}
+  </div>
+  <div class="hm-ctl">
+   <button type="button" class="hm-cb" data-hmc="prev" aria-label="${L('Previous','السابق')}">${Icon({name:'left',size:'sm',flip:true})}</button>
+   <button type="button" class="hm-cb" data-hmc="play" aria-label="${HM.auto?L('Pause','إيقاف مؤقت'):L('Play','تشغيل')}">${Icon({name:HM.auto?'pause':'play',size:'sm'})}</button>
+   <button type="button" class="hm-cb" data-hmc="next" aria-label="${L('Next','التالي')}">${Icon({name:'right',size:'sm',flip:true})}</button>
+   <button type="button" class="hm-skip" data-hmc="skip">${HM.i===n-1?L('Start again','من الأول'):L('Skip to the answer','روح عالجواب')}</button>
+  </div>
  </section>
 
  <section class="hm-sec">
-  <div class="hm-sh"><h2>${L('Shops on Martly','محلات على مارتلي')}</h2><a href="#search">${L('Find a shop','ابحث عن محل')}</a></div>
-  <ul class="hm-shops">${shops.map(shop).join('')}</ul>
+  <h2 class="hm-h2">${L('Instead of a notebook, a story and a spreadsheet','بدل الدفتر والستوري وملف الإكسل')}</h2>
+  <p class="hm-sub">${L('Martly keeps the everyday work of a shop, a restaurant, a salon or a workshop in one place.','يجمع مارتلي شغل المحل أو المطعم أو الصالون أو الورشة اليومي في مكان واحد.')}</p>
+  ${feat(L('Your page and your catalogue','صفحتك وكتالوجك'),L('Menu, products, services or past work, with photos and prices. Customers see the same list you manage.','القائمة أو المنتجات أو الخدمات أو الأعمال السابقة، مع الصور والأسعار. يرى الزبون القائمة نفسها التي تديرها.'),[L('Sort by category and brand','رتّب حسب الفئة والماركة'),L('Scan barcodes to add items','امسح الباركود لإضافة الأصناف'),L('Bring your list from Excel in one go','استورد قائمتك من إكسل دفعة واحدة')],`<div class="hm-stack">${m.cat}</div>`)}
+  ${feat(L('Offers people nearby actually see','عروض يراها الناس القريبون فعلًا'),L('Post a discount, a bundle or a group offer with an end time. It sits at the top of the feed for people around you until it ends.','انشر خصمًا أو باقة أو عرضًا جماعيًا مع وقت انتهاء. يبقى في أعلى الصفحة عند الناس من حولك حتى ينتهي.'),[L('Reach is by distance, not likes','الوصول حسب المسافة، لا حسب الإعجابات'),L('A countdown shows how long is left','عدّ تنازلي يُظهر الوقت المتبقي'),L('Customers ask from questions you set','يسأل الزبائن من أسئلة تحددها أنت')],`<div class="hm-stack two">${m.offer}${m.ask}</div>`,true)}
+  ${feat(L('Sell at the counter and on WhatsApp','البيع على الكاونتر وعبر واتساب'),L('Make an invoice by scanning or searching for items. Customers who order online send you a WhatsApp message that’s already written.','أنشئ فاتورة بمسح الأصناف أو البحث عنها. ومن يطلب أونلاين يرسل لك رسالة واتساب مكتوبة مسبقًا.'),[L('Invoices with a running total','فواتير بمجموع يُحسب تلقائيًا'),L('Orders arrive in the chat you already use','الطلبات تصل إلى المحادثة التي تستخدمها أصلًا'),L('Print a QR code for your counter','اطبع رمز QR للكاونتر')],`<div class="hm-stack two">${m.inv}${m.wa}</div>`)}
+  ${feat(L('See what’s working','اعرف ما الذي ينجح'),L('Views, WhatsApp taps and new followers for your page and for each post, so you know what to post next.','المشاهدات ونقرات واتساب والمتابعون الجدد لصفحتك ولكل منشور، لتعرف ماذا تنشر بعدها.'),[L('Customer questions in one inbox','أسئلة الزبائن في صندوق واحد'),L('Numbers for each post','أرقام لكل منشور'),L('Reviews you can reply to','تقييمات يمكنك الرد عليها')],`<div class="hm-stack">${m.chart}</div>`,true)}
  </section>
 
- <section class="hm-sec hm-own">
-  <div>
-   <h2>${L('Have a shop?','عندك محل؟')}</h2>
-   <p>${L('Put your menu, products or services on Martly once. After that, post when you have something new or a deal to run. People nearby see it in their feed and message you on WhatsApp.','ضع قائمتك أو منتجاتك أو خدماتك على مارتلي مرة واحدة. بعدها انشر كلما وصل شيء جديد أو عندك عرض. يراه الناس القريبون في صفحتهم ويراسلونك عبر واتساب.')}</p>
-   ${S.role==='business'?'':Button({variant:'primary',href:'#onboard',icon:Icon({name:'store',size:'sm'}),label:L('Register your business','سجّل نشاطك التجاري')})}
-  </div>
-  <ul class="hm-get">
-   ${get(L('One page for everything','صفحة واحدة لكل شيء'),L('Menu or products, opening hours, location, delivery areas, and a QR code to print for the counter.','القائمة أو المنتجات، أوقات الدوام، الموقع، مناطق التوصيل، ورمز QR تطبعه للكاونتر.'))}
-   ${get(L('Offers that end on time','عروض تنتهي في وقتها'),L('Set a discount or a bundle with an end time. It shows at the top of the feed until it ends.','حدّد خصمًا أو باقة مع وقت انتهاء. يظهر في أعلى الصفحة حتى ينتهي.'))}
-   ${get(L('Orders on WhatsApp','الطلبات عبر واتساب'),L('Customers pick a question you set, or send an order that is already written out. Questions land in one inbox.','يختار الزبون سؤالًا حددته، أو يرسل طلبًا مكتوبًا مسبقًا. وتصل الأسئلة إلى صندوق واحد.'))}
-  </ul>
+ <section class="hm-sec hm-cust">
+  <div class="hm-ct"><h2 class="hm-h2">${L('What your customers see','ما يراه زبائنك')}</h2><p class="hm-sub">${L('People nearby open Martly to see what’s on today, then message the shop. This is the live list for your area.','يفتح الناس القريبون مارتلي ليعرفوا ما المتوفر اليوم، ثم يراسلون المحل. هذه القائمة الحية لمنطقتك.')}</p>
+   ${lg?'':Button({href:'#feed',action:'asGuest',label:L('Browse as a customer','تصفّح كزبون')})}</div>
+  <section class="hm-board" aria-labelledby="hm-today"><header><h3 id="hm-today">${L(`Today in ${town.en}`,`اليوم في ${town.ar}`)}</h3><span>${esc(day)}</span></header>
+   ${offs.length?`<ul>${offs.map(orow).join('')}</ul>`:`<p class="hm-none">${L('No offers are running right now. Shops post new ones most days.','لا توجد عروض حاليًا. تنشر المحلات عروضًا جديدة معظم الأيام.')}</p>`}
+   <a class="hm-more" href="#offers">${L('All offers','كل العروض')}</a></section>
  </section>
 
  <section class="hm-sec hm-faq">
-  <h2>${L('Questions people ask','أسئلة يطرحها الناس')}</h2>
-  ${qa(L('Do I need to download an app?','هل أحتاج إلى تنزيل تطبيق؟'),L('No. Martly opens in your browser, and you can add it to your home screen if you use it often.','لا. يفتح مارتلي في المتصفح، ويمكنك إضافته إلى شاشتك الرئيسية إذا كنت تستخدمه كثيرًا.'))}
-  ${qa(L('Can I look around without an account?','هل يمكنني التصفح بدون حساب؟'),L('Yes. Shops, menus and offers are open to everyone. You need an account to save, follow, ask a shop something or order.','نعم. المحلات والقوائم والعروض متاحة للجميع. تحتاج إلى حساب للحفظ والمتابعة وسؤال المحل والطلب.'))}
-  ${qa(L('How does ordering work?','كيف يتم الطلب؟'),L('Pick what you want and Martly opens WhatsApp with the order written out. You send it to the shop yourself, and you pay the shop the way you normally would.','اختر ما تريد فيفتح مارتلي واتساب والطلب مكتوب. ترسله أنت إلى المحل، وتدفع للمحل كما تفعل عادةً.'))}
-  ${qa(L('Which areas are covered?','ما المناطق المتاحة؟'),L('Martly started with shops in Saksakiyeh and the towns around it. A business in any city can register.','بدأ مارتلي مع محلات السكسكية والبلدات المحيطة بها. ويمكن لأي نشاط في أي مدينة أن يسجّل.'))}
-  ${qa(L('Are shops checked?','هل تتم مراجعة المحلات؟'),L('Yes. An admin reviews every new business before it shows up, and anyone can report a page.','نعم. يراجع مشرف كل نشاط جديد قبل ظهوره، ويمكن لأي شخص الإبلاغ عن صفحة.'))}
+  <h2 class="hm-h2">${L('Questions business owners ask','أسئلة يطرحها أصحاب الأعمال')}</h2>
+  ${qa(L('Do I need a website?','هل أحتاج إلى موقع إلكتروني؟'),L('No. Your Martly page has your hours, location, delivery areas and catalogue, and a QR code you can print for the counter.','لا. صفحتك على مارتلي فيها أوقات الدوام والموقع ومناطق التوصيل والكتالوج، ورمز QR تطبعه للكاونتر.'))}
+  ${qa(L('Is it only for shops?','هل هو للمحلات فقط؟'),L('No. Restaurants and cafés list food items, shops list products, salons and repair workshops list services, and photographers and designers show past work.','لا. المطاعم والمقاهي تعرض أصناف الطعام، والمحلات تعرض المنتجات، والصالونات وورش التصليح تعرض الخدمات، والمصورون والمصممون يعرضون أعمالهم السابقة.'))}
+  ${qa(L('Can I bring my product list from Excel?','هل يمكنني نقل قائمة منتجاتي من إكسل؟'),L('Yes. Download the template from your catalogue, fill it in, and import it.','نعم. نزّل القالب من الكتالوج، واملأه، ثم استورده.'))}
+  ${qa(L('Do my customers need to download an app?','هل يحتاج زبائني إلى تنزيل تطبيق؟'),L('No. Martly opens in the browser, and people can add it to their home screen.','لا. يفتح مارتلي في المتصفح، ويمكن إضافته إلى الشاشة الرئيسية.'))}
+  ${qa(L('Is my business checked before it goes live?','هل تتم مراجعة نشاطي قبل ظهوره؟'),L('Yes. An admin reviews every new business, and verified businesses get a badge.','نعم. يراجع مشرف كل نشاط جديد، وتحصل الأنشطة الموثّقة على شارة.'))}
  </section>
+
+ <section class="hm-sec hm-end"><h2 class="hm-h2">${L('Put your business on Martly.','ضع نشاطك على مارتلي.')}</h2><div class="hm-cta">${reg()}</div></section>
 
  <footer class="hm-foot"><div class="hm-fb">${LOGO(28)}<b>${L('Martly','مارتلي')}</b></div>
   <nav aria-label="${L('Footer','التذييل')}"><a href="#contact">${L('Contact us','تواصل معنا')}</a><a href="#terms">${L('Terms of service','شروط الخدمة')}</a></nav>
   <div class="muted sm">© ${new Date().getFullYear()} ${L('Martly','مارتلي')}. <button class="linkbtn" data-a="modal" data-m="role">${L('Prototype: view as','نموذج أولي: العرض كـ')} ${roleName()}</button></div></footer>
  </div>`;
 }
+/* question slider: user-controlled; auto-advance stops at the answer, on any interaction, or with reduced motion */
+function hmInit(){const q=document.querySelector('.hm-qz');clearTimeout(HM.timer);if(!q)return;const n=+q.dataset.n;
+ if(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)HM.auto=false;
+ const show=(i,user)=>{HM.i=Math.max(0,Math.min(n-1,i));if(user)HM.auto=false;
+  q.querySelectorAll('.hm-slide').forEach((s,k)=>{const on=k===HM.i;s.classList.toggle('on',on);if(on){s.removeAttribute('aria-hidden');s.inert=false}else{s.setAttribute('aria-hidden','true');s.inert=true}});
+  q.querySelectorAll('.hm-seg').forEach((s,k)=>{s.classList.toggle('done',k<HM.i);s.classList.toggle('on',k===HM.i);k===HM.i?s.setAttribute('aria-current','true'):s.removeAttribute('aria-current');const i2=s.querySelector('i');i2.style.animation='none';void i2.offsetWidth;i2.style.animation=''});
+  if(HM.i===n-1)HM.auto=false;sync();arm()};
+ const sync=()=>{q.classList.toggle('auto',HM.auto);q.querySelector('.hm-slides').setAttribute('aria-live',HM.auto?'off':'polite');const p=q.querySelector('[data-hmc=play]');p.innerHTML=Icon({name:HM.auto?'pause':'play',size:'sm'});p.setAttribute('aria-label',HM.auto?L('Pause','إيقاف مؤقت'):L('Play','تشغيل'));
+  q.querySelector('.hm-skip').textContent=HM.i===n-1?L('Start again','من الأول'):L('Skip to the answer','روح عالجواب');q.querySelector('[data-hmc=prev]').disabled=HM.i===0;q.querySelector('[data-hmc=next]').disabled=HM.i===n-1};
+ const arm=()=>{clearTimeout(HM.timer);if(HM.auto&&!q.matches(':hover')&&!q.querySelector(':focus-visible')&&!document.hidden)HM.timer=setTimeout(()=>{if(document.contains(q)&&HM.auto)show(HM.i+1)},HM.int)};
+ q.style.setProperty('--hm-int',HM.int+'ms');
+ q.addEventListener('click',e=>{const s=e.target.closest('[data-hm]'),c=e.target.closest('[data-hmc]');if(s)show(+s.dataset.hm,true);else if(c){const k=c.dataset.hmc;
+  if(k==='prev')show(HM.i-1,true);else if(k==='next')show(HM.i+1,true);else if(k==='skip'){show(HM.i===n-1?0:n-1,true);q.querySelector('.hm-slide.on .btn,.hm-skip')?.focus?.()}
+  else if(k==='play'){if(HM.auto){HM.auto=false}else{HM.auto=true;if(HM.i===n-1)HM.i=0;show(HM.i);return}sync();arm()}}});
+ let x0=null;q.addEventListener('pointerdown',e=>{x0=e.clientX;if(e.target.closest('button,a'))return;HM.auto=false;sync();clearTimeout(HM.timer)});
+ q.addEventListener('pointerup',e=>{if(x0==null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>40){const fwd=document.documentElement.dir==='rtl'?dx>0:dx<0;show(HM.i+(fwd?1:-1),true)}});
+ q.addEventListener('mouseenter',()=>{clearTimeout(HM.timer);q.classList.add('hold')});q.addEventListener('mouseleave',()=>{q.classList.remove('hold');arm()});
+ q.addEventListener('focusin',e=>{if(!e.target.matches(':focus-visible'))return;clearTimeout(HM.timer);q.classList.add('hold')});q.addEventListener('focusout',()=>setTimeout(()=>{if(!q.querySelector(':focus-visible')&&!q.matches(':hover')){q.classList.remove('hold');arm()}},0));
+ q.addEventListener('keydown',e=>{const rtl=document.documentElement.dir==='rtl';if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const fwd=(e.key==='ArrowRight')!==rtl;show(HM.i+(fwd?1:-1),true)}});
+ sync();arm()}
 
 function loginView(){const lg=S.ui.lg||(S.ui.lg={role:'user'}),r=lg.role;
  const demo={user:'karim@example.com',business:'owner@alsaha-cafe.com',admin:'admin@martly.app'}[r];
@@ -2642,7 +2696,7 @@ function skelView(r){const K=Skeleton,ln=(w,h=12)=>K({width:w,height:h}),
  else if(/^admin/.test(r))body=`${K({shape:'rect',height:120})}<div class="kpis sec">${[1,2,3,4].map(()=>K({shape:'rect',height:84})).join('')}</div><div class="sec">${list(3)}</div>`;
  else body=`${head()}${list(6)}`;
  return `<div class="page sk" aria-busy="true"><span class="vh" role="status">${L('Loading…','جارٍ التحميل…')}</span>${body}</div>`}
-function render(){if(S.drops)dropSeedCodes();{const fs=fSection(route());if(fs&&fs!==S._fsec){if(S._fsec!==undefined)fReset(fs);S._fsec=fs}}if(invStream&&!route().startsWith('biz-invoice'))invCamStop();applyDoc();const r=route(),keep=r===lastRoute?grab('#view'):{},prevY=scrollY,hx=(r===lastRoute||(lastRoute&&pageKey(r)===pageKey(lastRoute)))?hGrab('#app'):null;const goingBack=r!==lastRoute&&navStack.length>1&&pageKey(navStack[navStack.length-2])===pageKey(r),sk=skelOK()&&!goingBack&&SKEL_ROUTES.test(r)&&skelKey(r)!==skelDone;if(sk){skelDone=skelKey(r);setTimeout(()=>{if(route()===r)render()},SKEL_MS)}else if(goingBack)skelDone=skelKey(r);else if(!SKEL_ROUTES.test(r))skelDone=null;document.getElementById('app').innerHTML=shell(sk?skelView(r):view(r),r);put(keep);hPut('#app',hx);reqMark(document.getElementById('app'));if(S.ui.reqOn&&S.ui.reqOn!=='modal')reqAfterRender();else if(S.ui.errTop&&S.ui.errTop.key!=='modal')errAfterRender();queueMicrotask(markBack);queueMicrotask(refocusTab);queueMicrotask(markLocked);queueMicrotask(tbInit);if(MS&&!document.contains(MS.el))msHide();if(S.ui.msq&&document.querySelector('[data-i="msq"]'))queueMicrotask(()=>msFilter(fold(S.ui.msq.trim())));{const tb=document.querySelector('.top');if(tb)document.documentElement.style.setProperty('--toph',tb.offsetHeight+'px')}{const bb=document.querySelector('.tabbar');document.documentElement.style.setProperty('--tabh',(bb&&getComputedStyle(bb).display!=='none'?bb.offsetHeight:0)+'px')}document.querySelectorAll('[data-pw="new"]').forEach(pwMeter);initHS();renderModal();
+function render(){if(S.drops)dropSeedCodes();{const fs=fSection(route());if(fs&&fs!==S._fsec){if(S._fsec!==undefined)fReset(fs);S._fsec=fs}}if(invStream&&!route().startsWith('biz-invoice'))invCamStop();applyDoc();const r=route(),keep=r===lastRoute?grab('#view'):{},prevY=scrollY,hx=(r===lastRoute||(lastRoute&&pageKey(r)===pageKey(lastRoute)))?hGrab('#app'):null;const goingBack=r!==lastRoute&&navStack.length>1&&pageKey(navStack[navStack.length-2])===pageKey(r),sk=skelOK()&&!goingBack&&SKEL_ROUTES.test(r)&&skelKey(r)!==skelDone;if(sk){skelDone=skelKey(r);setTimeout(()=>{if(route()===r)render()},SKEL_MS)}else if(goingBack)skelDone=skelKey(r);else if(!SKEL_ROUTES.test(r))skelDone=null;document.getElementById('app').innerHTML=shell(sk?skelView(r):view(r),r);put(keep);hPut('#app',hx);reqMark(document.getElementById('app'));if(S.ui.reqOn&&S.ui.reqOn!=='modal')reqAfterRender();else if(S.ui.errTop&&S.ui.errTop.key!=='modal')errAfterRender();queueMicrotask(markBack);queueMicrotask(refocusTab);queueMicrotask(markLocked);queueMicrotask(tbInit);if(MS&&!document.contains(MS.el))msHide();if(S.ui.msq&&document.querySelector('[data-i="msq"]'))queueMicrotask(()=>msFilter(fold(S.ui.msq.trim())));{const tb=document.querySelector('.top');if(tb)document.documentElement.style.setProperty('--toph',tb.offsetHeight+'px')}{const bb=document.querySelector('.tabbar');document.documentElement.style.setProperty('--tabh',(bb&&getComputedStyle(bb).display!=='none'?bb.offsetHeight:0)+'px')}document.querySelectorAll('[data-pw="new"]').forEach(pwMeter);initHS();hmInit();renderModal();
  if(r!==lastRoute){const same=lastRoute&&pageKey(r)===pageKey(lastRoute),back=navStack.length>1&&pageKey(navStack[navStack.length-2])===pageKey(r);
   if(back)navStack.pop();else if(same)navStack[navStack.length-1]=r;else navStack.push(r);if(navStack.length>50)navStack.shift();
   const y=scrollMem[r];lastRoute=r;

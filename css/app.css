@@ -1945,3 +1945,16 @@ button.hot:hover{border-color:color-mix(in srgb,var(--accent-offer) 45%,transpar
 .bl-none{padding:12px 0}
 .bl-row[hidden],.bl-none[hidden]{display:none!important}
 .bl-search input:focus,.bl-search input:focus-visible{outline:none!important;box-shadow:none!important}
+
+/* delivery address */
+.addrb{display:flex;flex-direction:column;gap:2px;margin-top:4px;line-height:1.45}
+.addrb .ic{vertical-align:-2px}
+.addr-miss{color:var(--status-closed)!important;margin-top:2px}
+.cart-addr{display:flex;align-items:flex-start;gap:10px;margin-top:12px;padding:12px;border-radius:12px;background:var(--bg-canvas);border:1px solid var(--border)}
+.cart-addr>.ic{color:var(--accent-primary);margin-top:2px;flex:none}
+.cart-addr .lnk{flex:none;align-self:center}
+.addr-area{display:flex;align-items:center;gap:10px;padding:12px;margin-bottom:14px;border-radius:12px;background:var(--bg-canvas);border:1px solid var(--border)}
+.addr-area>.ic{color:var(--accent-primary);flex:none}
+.addr-area .grow{display:flex;flex-direction:column;min-width:0}
+.addr-g{display:grid;grid-template-columns:2fr 1fr 1fr;gap:0 12px}
+@media (max-width:420px){.addr-g{grid-template-columns:1fr 1fr}.addr-g>:first-child{grid-column:1/-1}}

@@ -2191,3 +2191,5 @@ button.hot:hover{border-color:color-mix(in srgb,var(--accent-offer) 45%,transpar
 .co-sec .phin>span{flex:none;padding:0 4px;font-weight:600;color:var(--text-secondary)}
 .co-sec .phin input{flex:1;min-width:0}
 @media (max-width:520px){#an-orders .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#an-orders .kpi .v{font-size:20px}#an-orders .kpi{padding:12px}}
+.ochips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ochips .stockchip{margin-inline-start:auto}

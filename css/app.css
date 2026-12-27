@@ -2221,3 +2221,7 @@ button.hot:hover{border-color:color-mix(in srgb,var(--accent-offer) 45%,transpar
 .formmsg ul{margin:6px 0 0;padding-inline-start:18px;display:flex;flex-direction:column;gap:4px}
 .formmsg .lnk{color:var(--destructive);text-decoration:underline;text-align:start;padding:0;font:inherit}
 [aria-invalid="true"]{border-color:var(--destructive)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--destructive) 18%,transparent)}
+.ad-area{display:flex;align-items:center;gap:8px;text-align:start;cursor:pointer;width:100%;font:inherit;font-size:16px}
+.ad-area:hover{border-color:var(--accent-primary)}
+.ad-area:focus-visible{outline:2px solid var(--focus-ring,var(--accent-primary));outline-offset:2px}
+.ad-area .lnk{color:var(--accent-primary);font-weight:600}

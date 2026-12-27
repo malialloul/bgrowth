@@ -2202,3 +2202,22 @@ button.hot:hover{border-color:color-mix(in srgb,var(--accent-offer) 45%,transpar
 .bk-why.soft .i{color:var(--text-secondary)}
 .co-nodel{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--destructive);margin-top:2px}
 .co-nodel.soft{color:var(--text-secondary)}
+/* saved addresses */
+.addr-set{display:flex;flex-direction:column;gap:10px}
+.addr-list{display:flex;flex-direction:column;gap:8px}
+.addr-row{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid var(--border);border-radius:12px}
+.addr-row.on{border-color:var(--accent-primary);background:var(--accent-soft)}
+.addr-ic{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--bg-canvas);color:var(--text-primary)}
+.co-addrs{display:flex;flex-direction:column;gap:8px}
+.co-addr{align-items:flex-start;gap:10px}
+.co-addr input[type=radio]{margin-top:4px;flex:none;width:18px;height:18px}
+.co-addr .olab{flex:1;min-width:0}
+.co-addr .olab>span:first-child{display:flex;align-items:center;gap:6px;font-weight:600}
+.co-addr .lnk{flex:none;padding:4px}
+.co-addnew{align-self:flex-start;display:inline-flex;align-items:center;gap:6px}
+/* required marks and the error box */
+.reqm{display:inline;color:var(--destructive);font-weight:700}
+.req-note{margin:0 0 4px}
+.formmsg ul{margin:6px 0 0;padding-inline-start:18px;display:flex;flex-direction:column;gap:4px}
+.formmsg .lnk{color:var(--destructive);text-decoration:underline;text-align:start;padding:0;font:inherit}
+[aria-invalid="true"]{border-color:var(--destructive)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--destructive) 18%,transparent)}

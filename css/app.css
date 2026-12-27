@@ -2225,3 +2225,4 @@ button.hot:hover{border-color:color-mix(in srgb,var(--accent-offer) 45%,transpar
 .ad-area:hover{border-color:var(--accent-primary)}
 .ad-area:focus-visible{outline:2px solid var(--focus-ring,var(--accent-primary));outline-offset:2px}
 .ad-area .lnk{color:var(--accent-primary);font-weight:600}
+.ad-area.ad-none .grow{color:var(--input-placeholder,var(--text-secondary))}

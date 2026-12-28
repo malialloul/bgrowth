@@ -2326,3 +2326,8 @@ button.hot:hover{border-color:color-mix(in srgb,var(--accent-offer) 45%,transpar
 .cpo-d{display:block;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .cpo .oprice b{font-size:14px}
 .obadge{white-space:nowrap;max-width:calc(100% - 16px);overflow:hidden}
+/* an offer in a post that has ended, been cancelled or finished */
+.poff.done{opacity:.72}
+.poff.done .omark{background:var(--bg-canvas);color:var(--text-secondary)}
+.poff.done .poff-h{color:var(--text-secondary)}
+.dsum{margin-top:6px;font-weight:600}

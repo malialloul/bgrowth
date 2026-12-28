@@ -2333,3 +2333,16 @@ button.hot:hover{border-color:color-mix(in srgb,var(--accent-offer) 45%,transpar
 .dsum{margin-top:6px;font-weight:600}
 .dstate.soon{background:var(--bg-canvas);color:var(--text-primary);border:1px solid var(--border)}
 .dterr{display:flex;gap:6px;align-items:center;margin:-4px 0 0;color:var(--destructive)}
+/* offer card: the whole card opens the details; the owner gets Edit and Delete below */
+.ocard-hit{display:flex;flex-direction:column;flex:1;width:100%;min-width:0;text-align:start;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer}
+.ocard-hit:focus-visible{outline:2px solid var(--accent-primary);outline-offset:-2px;border-radius:var(--radius-card)}
+.ocard-more{display:inline-flex;align-items:center;gap:2px;margin-top:4px;font-size:13px;font-weight:600;color:var(--accent-primary)}
+.ocard-hit:hover .ocard-more{text-decoration:underline}
+.ocard-acts{display:flex;border-top:1px solid var(--border)}
+.ocard-acts .ocard-b{flex:1;justify-content:center;border-radius:0;min-height:42px}
+.ocard-acts .ocard-b+.ocard-b{border-inline-start:1px solid var(--border)}
+.ocard.dim{opacity:1}
+.ocard.dim .ocard-hit{opacity:.7}
+.ocard-hit .obody{flex:1}
+.ocard-hit .ocard-more{margin-top:auto;padding-top:6px}
+.sofst{margin-top:8px}

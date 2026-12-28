@@ -2250,7 +2250,8 @@ button.hot:hover{border-color:color-mix(in srgb,var(--accent-offer) 45%,transpar
 .mbadge{align-self:flex-start;margin:4px 0 2px}
 .od-off{display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:var(--offer-soft,var(--accent-soft));font-size:14px;margin-bottom:12px}
 .cl-nudge{display:flex;align-items:center;gap:6px;color:var(--accent-primary);font-weight:600;margin-top:4px}
-.oc-free{display:inline-flex;align-items:center;gap:4px;color:var(--success,var(--accent-primary));margin-inline-start:6px}
+.oc-free{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--success,var(--accent-primary));margin-top:2px}
+.oc-free svg{vertical-align:-2px;margin-inline-end:4px}
 .ofr{flex-wrap:wrap;gap:8px}
 .ofr .ofin{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .ofr .ofin label{display:inline-flex;align-items:center;gap:6px;font-size:14px}
@@ -2291,3 +2292,20 @@ button.hot:hover{border-color:color-mix(in srgb,var(--accent-offer) 45%,transpar
 .fcomp-b:hover{background:var(--bg-canvas)}
 .fcomp-b:focus-within{outline:2px solid var(--accent-primary);outline-offset:2px}
 .fcomp-b svg{color:var(--accent-primary)}
+
+/* item picker: confirmed rows show a short summary with Edit and Remove */
+.ofr .ofdone{display:flex;align-items:center;gap:2px;margin-inline-start:auto}
+.ofsum{font-weight:600;font-size:14px;white-space:nowrap;margin-inline-end:4px}
+.ofin-b{display:inline-flex;align-items:center;gap:4px}
+/* edit offer: only the end can change */
+.oe-head{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.oe-title{font-size:18px}
+.oe-big{font-size:22px;font-weight:700}
+.oe-facts{display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--border);padding-top:12px}
+.oe-fact{display:flex;flex-direction:column;gap:2px}
+.oe-line{display:block}
+.oe-danger{border-top:1px solid var(--border);padding-top:16px}
+.oe-danger h2{margin:0 0 4px}
+/* More sheet groups */
+.modal .mgrp:first-child,.sheet .mgrp:first-child{margin-top:0}
+.morelist button.opt{width:100%;font:inherit;text-align:start;cursor:pointer}

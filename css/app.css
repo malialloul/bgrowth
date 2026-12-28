@@ -2332,3 +2332,4 @@ button.hot:hover{border-color:color-mix(in srgb,var(--accent-offer) 45%,transpar
 .poff.done .poff-h{color:var(--text-secondary)}
 .dsum{margin-top:6px;font-weight:600}
 .dstate.soon{background:var(--bg-canvas);color:var(--text-primary);border:1px solid var(--border)}
+.dterr{display:flex;gap:6px;align-items:center;margin:-4px 0 0;color:var(--destructive)}

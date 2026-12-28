@@ -2258,9 +2258,6 @@ button.hot:hover{border-color:color-mix(in srgb,var(--accent-offer) 45%,transpar
 .ofclash{color:var(--destructive);display:flex;align-items:center;gap:4px;margin-top:2px}
 .ofnow{color:var(--text-secondary);margin-top:2px}
 /* post templates */
-.cptpl{display:flex;flex-direction:column;gap:6px}
-.cptpl-r{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
-.cptpl-r .chip{flex:none}
 /* WhatsApp log on order cards */
 .oc-wa{margin-top:8px;border-top:1px solid var(--border);padding-top:8px;font-size:14px}
 .oc-wa summary{display:flex;align-items:center;gap:6px;cursor:pointer;color:var(--text-secondary);font-weight:600;list-style:none}
@@ -2271,3 +2268,26 @@ button.hot:hover{border-color:color-mix(in srgb,var(--accent-offer) 45%,transpar
 .oc-wa li .muted{color:inherit;opacity:.7}
 .wa-set{align-items:flex-start;gap:10px}
 .wa-set .nic{flex:none;color:#25d366}
+
+/* offer badges on menu and catalog items */
+.mbadges{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 2px}
+.mbadge{align-self:flex-start;margin:4px 0 2px}
+/* offer item picker: the name keeps its room; the inputs drop to their own line when they don't fit */
+.ofr>.grow{flex:1 1 170px}
+.ofr>.ofin{margin-inline-start:auto}
+.ofr .ofin label{white-space:nowrap}
+.ofr.off>.grow>span:first-child{color:var(--text-secondary)}
+.ofbusy{color:var(--text-secondary);display:flex;align-items:flex-start;gap:4px;margin-top:2px}
+.ofclash{align-items:flex-start}
+.ofbusy svg,.ofclash svg,.ofbusy-h svg{flex:none;margin-top:2px}
+.ofbusy-h{display:flex;gap:6px;align-items:flex-start;margin:8px 0 0}
+/* new post box at the top of the feed */
+.fcomp{padding:12px 14px;margin:4px 0 14px;display:flex;flex-direction:column;gap:10px}
+.fcomp-top{display:flex;align-items:center;gap:10px}
+.fcomp-in{flex:1;min-width:0;min-height:44px;border-radius:999px;border:1px solid var(--border);background:var(--bg-canvas);color:var(--text-secondary);text-align:start;padding:0 16px;font:inherit;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fcomp-in:hover{background:color-mix(in srgb,var(--accent-primary) 6%,var(--bg-canvas))}
+.fcomp-acts{display:flex;gap:6px;border-top:1px solid var(--border);padding-top:8px}
+.fcomp-b{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;border-radius:10px;border:0;background:none;color:var(--text-primary);font:inherit;font-size:14px;font-weight:600;cursor:pointer;position:relative}
+.fcomp-b:hover{background:var(--bg-canvas)}
+.fcomp-b:focus-within{outline:2px solid var(--accent-primary);outline-offset:2px}
+.fcomp-b svg{color:var(--accent-primary)}

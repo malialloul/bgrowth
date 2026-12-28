@@ -2418,3 +2418,4 @@ button.pcta-own:focus-visible{outline:2px solid var(--accent-primary);outline-of
 .feedbar{position:sticky;top:var(--toph,57px);z-index:15;background:var(--bg-canvas);margin:4px -4px 0;padding:6px 4px 8px;box-shadow:0 8px 8px -8px rgb(0 0 0/.12)}
 .feedbar .ptf{margin-top:0}
 .fsub-h{margin:12px 0 8px;font-weight:600;font-size:14px}
+.feedbar .ofbar{position:static;padding-block:0;background:none}

@@ -711,10 +711,15 @@ function waLinesFor(p){const t=ptOf(p),s=psOf(p),b=biz(p.b),q=`“${tx(p.text).s
  if(t==='engage'&&s==='poll')return [L('I saw your poll on Martly:','رأيت تصويتكم على مارتلي:'),q,L('I have an idea to share.','لدي فكرة أحب أن أشاركها.')];
  return [L('I saw your post on Martly:','رأيت منشوركم على مارتلي:'),q,L('I have a question.','لدي سؤال.')]}
 /* type chips over a list of posts (feed and a business’s Posts tab) */
+function ptApply(k,list){const st=(S.ui.ptf||{})[k];if(!st||!st.t)return list;const s=Array.isArray(st.s)?st.s:st.s?[st.s]:[];return list.filter(p=>ptOf(p)===st.t&&(!s.length||s.includes(psOf(p))))}
+function ptSheetSec(k,list,sec){const st=(S.ui.ptf||{})[k]||{t:'',s:[]},sel=Array.isArray(st.s)?st.s:[],cnt=t=>list.filter(p=>ptOf(p)===t).length,types=PT_ORDER.filter(t=>cnt(t)||st.t===t);
+ const subs=st.t&&st.t!=='other'?Object.keys(PT[st.t].subs).filter(x=>list.some(p=>ptOf(p)===st.t&&psOf(p)===x)):[];
+ return sec(L('Post type','نوع المنشور'),`<div class="wrap-row">${Chip({active:!st.t,'aria-pressed':!st.t,action:'fPt',data:{k,v:''},label:`${L('All','الكل')} <span class="muted">${list.length}</span>`})}${types.map(t=>Chip({active:st.t===t,'aria-pressed':st.t===t,action:'fPt',data:{k,v:t},icon:Icon({name:PT[t].ic,size:'sm'}),label:`${PT[t].l()} <span class="muted">${cnt(t)}</span>`})).join('')}</div>
+ ${subs.length>1?`<p class="fsub-h">${L(`Kinds of ${PT[st.t].l()}`,`أنواع ${PT[st.t].l()}`)} <span class="muted sm">${L('· pick one or more','· اختر واحدًا أو أكثر')}</span></p><div class="wrap-row">${subs.map(x=>Chip({active:sel.includes(x),'aria-pressed':sel.includes(x),action:'fPs',data:{k,v:x},icon:sel.includes(x)?'check':'',label:`${PT[st.t].subs[x]()} <span class="muted">${list.filter(p=>ptOf(p)===st.t&&psOf(p)===x).length}</span>`})).join('')}</div>`:''}`)}
 function ptFilter(k,list){const all=S.ui.ptf||(S.ui.ptf={}),st=all[k]||(all[k]={t:'',s:[]}),cnt=t=>list.filter(p=>ptOf(p)===t).length;
  if(!Array.isArray(st.s))st.s=st.s?[st.s]:[];
  const types=PT_ORDER.filter(t=>cnt(t)||st.t===t);let out=st.t?list.filter(p=>ptOf(p)===st.t):list;
- const subsOf=t=>t==='offer'||t==='other'?[]:Object.keys(PT[t].subs).filter(x=>list.some(p=>ptOf(p)===t&&psOf(p)===x));
+ const subsOf=t=>t==='other'?[]:Object.keys(PT[t].subs).filter(x=>list.some(p=>ptOf(p)===t&&psOf(p)===x));
  const subs=st.t?subsOf(st.t):[];st.s=st.s.filter(x=>subs.includes(x));if(st.s.length)out=out.filter(p=>st.s.includes(psOf(p)));
  const empty=Card({children:EmptyState({icon:'filter',title:L('No posts of this type','لا منشورات من هذا النوع'),action:Button({action:'ptfSet',data:{k,v:''},label:L('Show all posts','اعرض كل المنشورات')})})});
  if(types.length<2&&!st.t)return {html:'',list:out,on:false,empty};
@@ -925,10 +930,10 @@ function fResults(k){const f=FS(k),t=Date.now();
  if(k==='boffers')return bizOfferRows(f).length;
  if(k==='offers')return activeOffers().filter(o=>offerMatch(o,f,false)).length+S.drops.filter(d=>dropVisible(d)&&['live','full','soon'].includes(dropState(d))&&offerMatch(d,f,true)).length;
  if(k==='search')return searchList().length;
- return livePosts().filter(p=>bizMatch(biz(p.b),f)).length}
+ const lp=livePosts().filter(p=>bizMatch(biz(p.b),f));return (k==='feed'?ptApply('feed',lp):lp).length}
 const resultsWord=(k,n)=>k==='offers'||k==='store'||k==='boffers'?plural(n,'offer','offers','عرض','عروض'):k==='search'?plural(n,'business','businesses','نشاط','أنشطة'):plural(n,'post','posts','منشور','منشورات');
-function filterBar(k,st,extra){const f=FS(k),n=fCount(f),sorts=k==='offers'?[['rec',L('Best match','الأنسب')],['top',L('Top rated','الأعلى تقييمًا')],['ending',L('Ending soon','ينتهي قريبًا')],['new',L('Newest','الأحدث')],['near',L('Nearest','الأقرب')]]:[['rec',L('Best match','الأنسب')],['top',L('Top rated','الأعلى تقييمًا')],['new',L('Newest','الأحدث')],['views',L('Most viewed','الأكثر مشاهدة')],['near',L('Nearest','الأقرب')]];
- const isO=k==='offers',inSheet=(f.dist?1:0)+(f.status&&(isO||f.status!=='open')?1:0)+f.countries.length+f.cities.length+f.cats.length+(f.rate&&(isO||f.rate!==RATE_HI)?1:0)+(f.sell?1:0)+(f.otype&&!f.tabbed?1:0)+(f.bst?1:0)+(f.opct?1:0)+(rngOn(f.oprice)?1:0)+(f.othr?1:0)+(f.oitems?1:0)+(f.obx?1:0)+(f.oneed?1:0)+(f.ostart&&f.ostart!=='custom'||f.ostart==='custom'&&f.ostartAt?1:0)+(f.oend==='custom'&&f.oendAt?1:0)+(f.oend&&f.oend!=='today'&&f.oend!=='custom'?1:0);
+function filterBar(k,st,extra){const f=FS(k),ptOn=k==='feed'&&(S.ui.ptf||{}).feed?.t?1:0,n=fCount(f)+ptOn,sorts=k==='offers'?[['rec',L('Best match','الأنسب')],['top',L('Top rated','الأعلى تقييمًا')],['ending',L('Ending soon','ينتهي قريبًا')],['new',L('Newest','الأحدث')],['near',L('Nearest','الأقرب')]]:[['rec',L('Best match','الأنسب')],['top',L('Top rated','الأعلى تقييمًا')],['new',L('Newest','الأحدث')],['views',L('Most viewed','الأكثر مشاهدة')],['near',L('Nearest','الأقرب')]];
+ const isO=k==='offers',inSheet=(f.dist?1:0)+(f.status&&(isO||f.status!=='open')?1:0)+f.countries.length+f.cities.length+f.cats.length+(f.rate&&(isO||f.rate!==RATE_HI)?1:0)+(f.sell?1:0)+(f.otype&&!f.tabbed?1:0)+(f.bst?1:0)+(f.opct?1:0)+(rngOn(f.oprice)?1:0)+(f.othr?1:0)+(f.oitems?1:0)+(f.obx?1:0)+(f.oneed?1:0)+(f.ostart&&f.ostart!=='custom'||f.ostart==='custom'&&f.ostartAt?1:0)+(f.oend==='custom'&&f.oendAt?1:0)+(f.oend&&f.oend!=='today'&&f.oend!=='custom'?1:0)+ptOn;
 /* removable pills were replaced by Clear all in the bar and in the Filters sheet */
  const pill=(label,t,v)=>`<button class="fpill" data-a="fRm" data-k="${k}" data-t="${t}" data-v="${esc(String(v??''))}" aria-label="${L('Remove filter: ','إزالة عامل التصفية: ')}${esc(label.replace(/<[^>]+>/g,''))}"><span>${label}</span>${Icon({name:'x',size:'sm'})}</button>`;
  const pills=[f.status&&f.status!=='open'?pill(stName(f.status),'status'):'',f.dist?pill(distLabel(f.dist),'dist'):'',f.rate&&f.rate!==RATE_HI?pill(rateLabel(f.rate),'rate'):'',f.sell?pill(tx(SELL[f.sell]),'sell'):'',
@@ -981,6 +986,7 @@ function filtersSheet(m){const k=m.kind,f=FS(k),n=fResults(k);
  const sec=(t,body)=>`<div class="fsec"><h3 class="fsec-h">${t}</h3>${body}</div>`;
  if(k==='offers'||k==='store'||k==='boffers')return offerFiltersSheet(k,f,n,sec);
  return Sheet({title:L('Filters','التصفية'),children:`
+ ${k==='feed'?ptSheetSec('feed',livePosts().filter(p=>bizMatch(biz(p.b),f)),sec):''}
  ${sec(L('Status','الحالة'),Segmented({'aria-label':L('Status','الحالة'),options:[{value:'',label:L('Any','الكل')},{value:'open',label:L('Open now','مفتوح الآن')},{value:'closed',label:L('Closed now','مغلق الآن')}],value:f.status,action:'fSet',itemData:{k:k,f:'status'}}))}
  ${sec(L('Distance','المسافة'),`<div class="wrap-row">${DISTS.map(d=>Chip({active:+f.dist===d,'aria-pressed':+f.dist===d,action:'fSet',data:{k:k,f:'dist',v:d},label:d?L(`${d} km`,`${d} كم`):L('Any','أي مسافة')})).join('')}</div>`)}
  ${sec(L('Delivery','التوصيل'),`<div class="row">${Icon({name:'truck'})}<span class="grow">${L('Delivers to','يوصّل إلى')} <bdi>${esc(areaName())}</bdi></span>${Switch({on:f.delivery,action:'fDel',data:{k:k},label:L('Delivers to my area','يوصّل إلى منطقتي')})}</div>`)}
@@ -3477,7 +3483,7 @@ const A={
 
  fRm(d){const f=FS(d.k);({status:()=>f.status='',dist:()=>f.dist=0,delivery:()=>f.delivery=false,rate:()=>f.rate=0,sell:()=>f.sell='',country:()=>f.countries=f.countries.filter(c=>c!==d.v),city:()=>f.cities.splice(+d.v,1),cat:()=>f.cats=f.cats.filter(c=>c!==d.v)})[d.t]?.();render();document.querySelector('.fpill,.fbtn')?.focus()},
  fCat(d){const a=FS(d.k).cats;const i=a.indexOf(d.v);i<0?a.push(d.v):a.splice(i,1);render()},
- fClear(d){if(d?.k==='boffers')S.bofl={...FBLANK(),store:true};else if(d?.k==='store')S.sofl={...FBLANK(),store:true,sid:S.sofl?.sid,otype:S.sofl?.otype,tabbed:true};else if(d?.k==='offers')S.ofl={...FDEF.offers(),cats:[]};else if(d?.k==='search')S.sf={...FDEF.search(),cats:[]};else S.filters={cats:[],status:'',dist:0,sort:'rec',countries:[],cities:[],delivery:false,rate:0,sell:''};render()},
+ fClear(d){if(d?.k==='boffers')S.bofl={...FBLANK(),store:true};else if(d?.k==='store')S.sofl={...FBLANK(),store:true,sid:S.sofl?.sid,otype:S.sofl?.otype,tabbed:true};else if(d?.k==='offers')S.ofl={...FDEF.offers(),cats:[]};else if(d?.k==='search')S.sf={...FDEF.search(),cats:[]};else{S.filters={cats:[],status:'',dist:0,sort:'rec',countries:[],cities:[],delivery:false,rate:0,sell:''};if(S.ui.ptf)S.ui.ptf.feed={t:'',s:[]};S.ui.ptm=null}render()},
  like(d){if(!need(L('Sign up to like posts and tell businesses what you enjoy.','أنشئ حسابًا للإعجاب بالمنشورات.')))return;const p=post(d.id),i=S.liked.indexOf(d.id);if(i<0){S.liked.push(d.id);p.likes++}else{S.liked.splice(i,1);p.likes--}render()},
  save(d){if(!need(L('Sign up to save posts and find them later in your profile.','أنشئ حسابًا لحفظ المنشورات.')))return;const i=S.saved.indexOf(d.id);if(i<0){undoable(['saved','savedOffs','collections'],L('Saved','تم الحفظ'),()=>S.saved.push(d.id));render()}else{undoable(['saved','savedOffs','collections'],L('Removed from saved and its collections','أُزيل من المحفوظات ومجموعاتها'),()=>unsaveKey('p:'+d.id));render()}},
  share(d){const p=post(d.id);p.shares++;metric(p.b,'share');openModal({t:'share',id:d.id,focus:false})},
@@ -3961,6 +3967,9 @@ const A={
   x.t=d.v;x.s=[];S.ui.ptm=menu?{k:d.k,t:d.v,fresh:true}:null;render()},
  ptfSub(d){const a=S.ui.ptf||(S.ui.ptf={}),x=a[d.k]||(a[d.k]={t:'',s:[]});if(!Array.isArray(x.s))x.s=[];if(!d.v)x.s=[];else{const i=x.s.indexOf(d.v);if(i<0)x.s.push(d.v);else x.s.splice(i,1);const all=document.querySelectorAll('.ptm .ptm-i[data-v]:not([data-v=""])').length;if(all&&x.s.length>=all)x.s=[]}S.ui.ptm={k:d.k,t:x.t,focusV:d.v};render()},
  ptmClose(){ptmShut(true)},
+ fPt(d){const a=S.ui.ptf||(S.ui.ptf={});a[d.k]={t:d.v,s:[]};S.ui.ptm=null;render()},
+ fPs(d){const a=S.ui.ptf||(S.ui.ptf={}),x=a[d.k]||(a[d.k]={t:'',s:[]});if(!Array.isArray(x.s))x.s=[];const i=x.s.indexOf(d.v);if(i<0)x.s.push(d.v);else x.s.splice(i,1);
+  const all=Object.keys(PT[x.t].subs).filter(z=>livePosts().some(p=>ptOf(p)===x.t&&psOf(p)===z)).length;if(all&&x.s.length>=all)x.s=[];render()},
  evPeople(d){openModal({t:'evpeople',id:d.id,focus:false})},
  evTab(d){S.ui.modal.tab=d.v;renderModal()},
  evInt(d){if(S.role==='guest')return openModal({t:'gate',why:L('Sign up to keep track of events you like.','أنشئ حسابًا لتتابع الفعاليات التي تهمّك.')});if(S.role!=='user')return;const p=post(d.id),ev=p.ev||(p.ev={}),a=ev.int||(ev.int=[]),i=a.indexOf(S.me.user);if(i<0){a.push(S.me.user);toast(L('Marked as interested. The business can see your name and contact.','أُضيفت إلى اهتماماتك. يرى النشاط اسمك ووسيلة التواصل.'))}else a.splice(i,1);render()},

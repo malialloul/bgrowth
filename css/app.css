@@ -2346,3 +2346,4 @@ button.hot:hover{border-color:color-mix(in srgb,var(--accent-offer) 45%,transpar
 .ocard-hit .obody{flex:1}
 .ocard-hit .ocard-more{margin-top:auto;padding-top:6px}
 .sofst{margin-top:8px}
+.bm-share{width:100%;justify-content:center;margin:2px 0 4px}

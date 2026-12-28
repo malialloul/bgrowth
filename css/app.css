@@ -2411,3 +2411,9 @@ button.pcta-own:focus-visible{outline:2px solid var(--accent-primary);outline-of
 .evp-t{display:flex;flex-direction:column;gap:1px;min-width:0}
 .evp-t>*{overflow-wrap:anywhere}
 .evp-call{flex:none}
+/* feed: posts section with its own filters, which stick under the top bar */
+.feedposts{margin-top:22px}
+.feedposts-h h2{margin:0;font-size:18px}
+.feedposts-h h2 .muted{font-weight:500;font-size:15px}
+.feedbar{position:sticky;top:var(--toph,57px);z-index:15;background:var(--bg-canvas);margin:4px -4px 0;padding:6px 4px 8px;box-shadow:0 8px 8px -8px rgb(0 0 0/.12)}
+.feedbar .ptf{margin-top:0}

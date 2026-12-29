@@ -2461,3 +2461,25 @@ button.pcta-own:focus-visible{outline:2px solid var(--accent-primary);outline-of
 .sheet>footer>.pcta{flex:1 1 auto;margin:0}
 .resi-a{display:flex;flex-wrap:wrap;gap:6px}
 .ptdates.live{color:var(--status-open);font-weight:600}
+/* events */
+.evtypes{gap:8px}
+.evbar{display:flex;flex-direction:column;gap:10px;margin-bottom:12px;min-width:0}
+.evtchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.evtchips::-webkit-scrollbar{display:none}
+.evtchips>*{flex:none}
+.evc-h{padding:0;flex-wrap:wrap;gap:6px 10px}
+.evc-f{display:flex;flex-direction:column;gap:5px;font-size:14px;color:var(--text-secondary);min-width:0}
+.evc-f>span,.evc-b{display:flex;align-items:flex-start;gap:6px;min-width:0;overflow-wrap:anywhere}
+.evc-f>span>svg{flex:none;margin-top:3px;width:14px;height:14px}
+.evc-b{align-items:center;color:var(--text-primary);font-weight:600;text-decoration:none;margin-top:2px}
+.evc-b .av,.evc-b>:first-child{flex:none}
+.evc.dim{opacity:.7}
+.cpf{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.cpf::-webkit-scrollbar{display:none}
+.cpf>*{flex:none}
+.evopts .opt[disabled]{opacity:.55}
+@media (max-width:560px){.evopts{grid-template-columns:minmax(0,1fr)}}
+.evtypes.chips{flex-wrap:wrap;overflow:visible}
+.resi .pcta-own,.sheet>footer>.pcta-own{width:100%;box-sizing:border-box}
+.pcta-own .pcta-t{min-width:0;flex:1 1 auto}
+.pcta-own .pcta-go{flex:none}

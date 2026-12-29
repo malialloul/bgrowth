@@ -98,12 +98,12 @@ function MartlyGallery() {
       <Section title="Filters">
         <Item name="FilterBar → Chip + Menu" wide><FilterBar activeCount={(f.type ? 1 : 0) + (f.status ? 1 : 0)} onOpenFilters={() => setSheet(true)} sort={{ options: SORTS, value: sort, onChange: setSort }} quick={[{ key: 'o', label: 'Open now', icon: 'clock', active: f.status === 'open', onToggle: () => setF({ ...f, status: f.status === 'open' ? '' : 'open' }) }]} onClearAll={() => setF(EMPTY_FILTERS)} />
           <FiltersSheet opened={sheet} onClose={() => setSheet(false)} value={f} onChange={setF} resultCount={12} /></Item>
-        <Item name="SortMenu · KindsMenu"><Group><SortMenu options={SORTS} value={sort} onChange={setSort} /><KindsMenu label="Event" icon="cal" active total={3} value={kinds} onChange={setKinds} kinds={[{ value: 'event', label: 'Event' }, { value: 'opening', label: 'Opening' }, { value: 'workshop', label: 'Workshop' }]} /></Group></Item>
+        <Item name="SortMenu · KindsMenu"><Group><SortMenu options={SORTS} value={sort} onChange={setSort} /><KindsMenu label="Event" icon="cal" active total={3} value={kinds} onChange={setKinds} kinds={[{ value: 'live_music', label: 'Live music' }, { value: 'watch_party', label: 'Match screening' }, { value: 'workshop', label: 'Workshop' }]} /></Group></Item>
       </Section>
       <Section title="Offers & posts">
         <Item name="OfferCard → Card + Badge + Progress"><OfferCard kind="bundle" title={{ en: 'Breakfast bundle', ar: 'باقة الفطور' }} business={CAFE.name} price={6} was={6.5} start={NOW - HR} end={NOW + 5 * HR} onOpen={() => {}} /></Item>
         <Item name="OfferCard · group"><OfferCard kind="group" title={{ en: 'Family tray', ar: 'صينية عائلية' }} business={CAFE.name} joined={4} goal={8} price={18} was={24} start={NOW - HR} end={NOW + 26 * HR} onOpen={() => {}} /></Item>
-        <Item name="PostTypeBadge → Badge"><Group gap={6}><PostTypeBadge type="event" kind="workshop" /><PostTypeBadge type="update" kind="hiring" /><PostTypeBadge type="offer" kind="bxgy" /><PostTypeBadge type="other" otherLabel="Tip" /></Group></Item>
+        <Item name="PostTypeBadge → Badge"><Group gap={6}><PostTypeBadge type="event" kind="workshop" /><PostTypeBadge type="opening" /><PostTypeBadge type="offer" kind="bxgy" /><PostTypeBadge type="other" otherLabel="Tip" /></Group></Item>
         <Item name="ProductCta → Card + Button"><ProductCta name={{ en: 'Denim jacket', ar: 'جاكيت جينز' }} price={45} offerTag="−10%" onAdd={() => toast({ message: 'Added', onUndo: () => {} })} /></Item>
         <Item name="OfferCta → Button"><OfferCta live needsPick onView={() => {}} onAdd={() => {}} /></Item>
         <Item name="EventCta → Card + Button"><EventCta reservations capacity={30} reserved={g} interested={9} meReserved={me} onReserve={() => { setMe(!me); setG(g + (me ? -1 : 1)); }} onInterested={() => {}} /></Item>

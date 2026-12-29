@@ -27,6 +27,6 @@ type Story = StoryObj<typeof meta>;
 export const BarAndSheet: Story = {};
 function Menus() {
   const [s, setS] = useState('rec'), [k, setK] = useState<string[]>([]);
-  return <Group><SortMenu options={SORTS} value={s} onChange={setS} /><KindsMenu label="Event" icon="cal" active total={3} value={k} onChange={setK} kinds={[{ value: 'event', label: 'Event', count: 1 }, { value: 'opening', label: 'Opening', count: 1 }, { value: 'workshop', label: 'Workshop', count: 1 }]} /></Group>;
+  return <Group><SortMenu options={SORTS} value={s} onChange={setS} /><KindsMenu label="Event" icon="cal" active total={3} value={k} onChange={setK} kinds={[{ value: 'live_music', label: 'Live music', count: 1 }, { value: 'watch_party', label: 'Match screening', count: 1 }, { value: 'workshop', label: 'Workshop', count: 1 }]} /></Group>;
 }
 export const SortAndKinds: Story = { render: () => <Menus /> };

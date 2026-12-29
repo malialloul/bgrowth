@@ -31,7 +31,7 @@ function Multi() {
   return (
     <Group>
       <Menu selectable="multi" value={v} onChange={setV} target={<Chip icon="cal" withCaret active={!!v.length}>{v.length ? `Event: ${v.length}` : 'Event'}</Chip>}
-        items={[{ value: 'event', label: 'Event', right: 1 }, { value: 'opening', label: 'Opening', right: 1 }, { value: 'workshop', label: 'Workshop', right: 1 }]} />
+        items={[{ value: 'live_music', label: 'Live music', right: 1 }, { value: 'watch_party', label: 'Match screening', right: 1 }, { value: 'workshop', label: 'Workshop', right: 1 }]} />
       <Text size="sm" c="dimmed">{v.join(', ') || 'nothing picked'}</Text>
     </Group>
   );

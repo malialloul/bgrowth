@@ -40,7 +40,7 @@ function EventDemo(a: React.ComponentProps<typeof PostCard>) {
     onReserve={() => { setMe(!me); setG(g + (me ? -1 : 1)); toast({ message: me ? 'Reservation cancelled' : 'Spot reserved. The business can see your name and contact.', onUndo: () => { setMe(me); setG(g); } }); }} />} />;
 }
 export const Event: Story = {
-  args: { type: 'event', kind: 'event', title: undefined, photos: 2, start: at(2, 20), end: at(2, 23, 30), place: { en: 'Al-Saha Café terrace', ar: 'تراس مقهى الساحة' }, text: { en: 'Oud night on the terrace. Reserve your table.', ar: 'سهرة عود على التراس. احجز طاولتك.' } },
+  args: { type: 'event', kind: 'live_music', title: undefined, photos: 2, start: at(2, 20), end: at(2, 23, 30), place: { en: 'Al-Saha Café terrace', ar: 'تراس مقهى الساحة' }, text: { en: 'Oud night on the terrace. Reserve your table.', ar: 'سهرة عود على التراس. احجز طاولتك.' } },
   render: a => <EventDemo {...a} />,
 };
 function OwnerDemo(a: React.ComponentProps<typeof PostCard>) {
@@ -55,6 +55,6 @@ function PollDemo(a: React.ComponentProps<typeof PostCard>) {
     votes={v} myVote={m} endsAt={NOW + 3 * DAY} onVote={i => { setM(i); setV(x => x.map((n, j) => (j === i ? n + 1 : n))); }} />} />;
 }
 export const PollPost: Story = { name: 'Poll', args: { type: 'engage', kind: 'poll', title: undefined, text: { en: 'Help us pick next week’s special!', ar: 'ساعدونا نختار طبق الأسبوع!' } }, render: a => <PollDemo {...a} /> };
-export const Hiring: Story = { args: { business: BAKERY, type: 'update', kind: 'hiring', title: undefined, end: NOW + 10 * DAY, text: { en: 'We’re hiring a delivery driver for the morning shift.', ar: 'نبحث عن سائق توصيل للدوام الصباحي.' } } };
+export const Opening: Story = { args: { business: BAKERY, type: 'opening', kind: undefined, title: undefined, end: undefined, text: { en: 'We’re hiring a delivery driver for the morning shift.', ar: 'نبحث عن سائق توصيل للدوام الصباحي.' } } };
 export const OtherType: Story = { name: 'Other (custom type)', args: { type: 'other', otherLabel: 'Tip', title: undefined, text: { en: 'Take the case off while fast charging.', ar: 'شيل الغطاء وقت الشحن السريع.' } } };
 export const Feed: Story = { render: a => <Stack><EventDemo {...a} {...Event.args} title={undefined} /><PostCard {...a} /><PollDemo {...a} {...PollPost.args} title={undefined} /></Stack> };

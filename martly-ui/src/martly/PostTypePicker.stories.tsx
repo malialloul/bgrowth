@@ -10,7 +10,7 @@ const meta = {
   args: { value: { type: null, kind: '', otherLabel: '' }, onChange: () => {}, locked: '', error: '' },
   parameters: { docs: { description: { component: 'Built from **ChoiceCardGroup + Chip + TextInput + Alert**.' } } },
   render: function R(args) {
-    const [v, setV] = useState<PostTypeValue>(args.locked ? { type: 'event', kind: 'event', otherLabel: '' } : args.value);
+    const [v, setV] = useState<PostTypeValue>(args.locked ? { type: 'event', kind: 'live_music', otherLabel: '' } : args.value);
     return <div style={{ maxWidth: 640 }}><Card><Stack><PostTypePicker {...args} locked={args.locked || undefined} error={args.error || undefined} value={v} onChange={setV} /><Text size="xs" c="dimmed">{JSON.stringify(v)}</Text></Stack></Card></div>;
   },
 } satisfies Meta<typeof PostTypePicker>;

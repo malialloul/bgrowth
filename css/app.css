@@ -2527,3 +2527,6 @@ button.pcta-own:focus-visible{outline:2px solid var(--accent-primary);outline-of
 .dp-sel{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;min-width:0}
 .dp-sel .chip,.dp-sel button{max-width:100%}
 .dp-on{flex:none;display:inline-flex;color:var(--accent-primary)}
+.dp-h{display:flex;align-items:center;gap:6px;min-width:0}
+.dp-hb{flex:none;margin-inline-start:-8px}
+.dp-ht{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

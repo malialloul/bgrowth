@@ -50,6 +50,7 @@ src/martly/   Martly's own components, built ONLY from src/ui by passing props
 | Popover · Tooltip | Popover · Tooltip | position (12 placements), trigger (click, hover), withArrow, width |
 | Menu | Menu | items, selectable (none, single, multi), value, position, width |
 | TextInput · Textarea | TextInput · PasswordInput · Textarea | label, hint, error, required, type, leftIcon, maxLength + counter, clearable, loading, variant, size, radius |
+| RichEditor · RichText | Input.Wrapper + ActionIcon | value (HTML), onChange(html, text), tools (bold, italic, underline, bulletList, orderedList, link), toolbarPosition, toolLabels, label, hint, error, required, disabled, maxLength + counter, minHeight, maxHeight, variant, radius; RichText shows it safely, lines to clamp |
 | Select | Select · MultiSelect · NativeSelect | options (groups too), multiple, searchable, clearable, native, maxValues, dropdownPosition |
 | DatePicker | DateInput · DateTimePicker · TimeInput · DatePickerInput | mode (date, datetime, time, range, datetimeRange), minDate, maxDate, futureOnly, format; a range can't end before it starts |
 | Avatar · AvatarGroup | Avatar | name, src, size, radius, tone, status; max for groups |

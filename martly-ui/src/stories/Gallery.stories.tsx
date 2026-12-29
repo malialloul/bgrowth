@@ -3,7 +3,7 @@ import { Group, SimpleGrid, Stack, Text, Title } from '@mantine/core';
 import { useState, type ReactNode } from 'react';
 import {
   Alert, Avatar, AvatarGroup, Badge, Button, Card, Checkbox, Chip, ChoiceCardGroup, ConfirmDialog, DatePicker, EmptyState, IconButton, Menu,
-  NumberStepper, Popover, Popup, Progress, RadioGroup, SegmentedControl, Select, Skeleton, Switch, Tabs, TextInput, Textarea, Tooltip, toast, UI_COLORS,
+  NumberStepper, Popover, Popup, Progress, RadioGroup, RichEditor, SegmentedControl, Select, Skeleton, Switch, Tabs, TextInput, Textarea, Tooltip, toast, UI_COLORS,
 } from '@/ui';
 import {
   ColorChoice, EMPTY_FILTERS, EventCta, FilterBar, FiltersSheet, KindsMenu, OfferCard, OfferCta, PeopleList, Poll, PostCard, PostTypeBadge, PostTypePicker,
@@ -45,6 +45,7 @@ function UIGallery() {
         <Item name="TextInput"><TextInput label="Offer name" required maxLength={20} value={txt} onChange={setTxt} hint="Shown on the card." /></Item>
         <Item name="TextInput · error"><TextInput label="Mobile" type="tel" leftIcon="phone" error="Add your mobile number." /></Item>
         <Item name="Textarea"><Textarea label="What’s new?" maxLength={300} value={area} onChange={setArea} /></Item>
+        <Item name="RichEditor"><RichEditor label="Description" defaultValue="<p>Join the team.</p><ul><li>Make coffee</li><li>Weekends included</li></ul>" /></Item>
         <Item name="Select"><Select label="City" searchable clearable options={CITIES} value={city} onChange={setCity} leftIcon="pin" /></Item>
         <Item name="Select · multiple"><Select label="Cities" multiple options={CITIES} value={cities} onChange={setCities} /></Item>
         <Item name="DatePicker · datetime"><DatePicker mode="datetime" label="Poll ends" futureOnly value={date} onChange={setDate} /></Item>

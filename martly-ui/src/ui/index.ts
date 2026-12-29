@@ -12,6 +12,7 @@ export * from './Tooltip/Tooltip';
 export * from './Menu/Menu';
 export * from './TextInput/TextInput';
 export * from './Textarea/Textarea';
+export * from './RichEditor/RichEditor';
 export * from './Select/Select';
 export * from './DatePicker/DatePicker';
 export * from './Avatar/Avatar';

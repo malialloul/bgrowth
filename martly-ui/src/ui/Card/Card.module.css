@@ -1,0 +1,5 @@
+.card { background: var(--card-bg); border-color: var(--card-border); height: 100%; transition: border-color .15s, box-shadow .15s; }
+.card[data-clickable]:hover { border-color: var(--accent-primary); }
+.card[data-selected] { border-color: var(--accent-primary); box-shadow: inset 0 0 0 1px var(--accent-primary); }
+.hit { display: block; width: 100%; text-align: start; color: inherit; text-decoration: none; border-radius: var(--radius-card); }
+.hit:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }

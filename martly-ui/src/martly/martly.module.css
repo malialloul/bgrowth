@@ -1,0 +1,13 @@
+.cta { margin: 4px 16px 12px; }
+.ctaRow { padding: 0 16px 12px; }
+.poll { display: flex; flex-direction: column; gap: 8px; margin: 4px 16px 12px; }
+.pollRow { position: relative; display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px; border-radius: 10px; background: var(--bg-canvas); overflow: hidden; }
+.pollBar { position: absolute; inset-block: 0; inset-inline-start: 0; background: color-mix(in srgb, var(--accent-primary) 16%, transparent); }
+.pollRow[data-mine] .pollBar { background: color-mix(in srgb, var(--accent-primary) 28%, transparent); }
+.pollLabel { position: relative; display: inline-flex; align-items: center; gap: 6px; flex: 1; min-width: 0; }
+.pollRow b { position: relative; }
+.media { display: grid; gap: 2px; grid-template-columns: 1fr; }
+.media[data-count='2'] { grid-template-columns: 1fr 1fr; }
+.photo { aspect-ratio: 1; background: var(--tone-3); display: flex; align-items: center; justify-content: center; color: var(--accent-primary); }
+.person { display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--border); padding: 4px 0; }
+.person:last-child { border-bottom: 0; }

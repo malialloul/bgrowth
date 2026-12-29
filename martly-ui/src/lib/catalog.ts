@@ -1,4 +1,4 @@
-import type { IconName } from '@/components/Icon/Icon';
+import type { IconName } from '@/ui/Icon/Icon';
 
 type T = { en: string; ar: string };
 const s = (en: string, ar: string): T => ({ en, ar });

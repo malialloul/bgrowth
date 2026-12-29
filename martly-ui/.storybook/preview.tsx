@@ -30,13 +30,6 @@ const preview: Preview = {
     layout: 'fullscreen',
     controls: { matchers: { color: /(background|color)$/i, date: /Date$/i }, expanded: true },
     a11y: { test: 'todo' },
-    options: {
-      storySort: (a: { title: string }, b: { title: string }) => {
-        const order = ['Introduction', 'All components', 'Foundations', 'Actions', 'Inputs', 'Choice', 'Navigation', 'Feedback', 'Overlays', 'Display', 'Martly'];
-        const r = (t: string) => { const i = order.indexOf(t.split('/')[0]); return i < 0 ? 99 : i; };
-        return r(a.title) - r(b.title) || a.title.localeCompare(b.title, undefined, { numeric: true });
-      },
-    },
   },
   tags: ['autodocs'],
 };

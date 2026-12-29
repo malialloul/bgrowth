@@ -1,2 +1,0 @@
-.root { transition: background-color .15s, color .15s; }
-.count { background: var(--count-bg); color: var(--count-text); font-weight: 700; font-size: 11px; padding-inline: 5px; }

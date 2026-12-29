@@ -8,7 +8,10 @@ The Martly components, rebuilt in **React + TypeScript** on **Mantine**, with **
 
 - **Toolbar:** switch **Theme** (light / dark) and **Language** (English LTR / العربية RTL) at the top. Every story follows them.
 - **Controls:** each story has a Controls panel; change the props and the component updates.
-- **Dynamic stories:** the buttons work — reserve and cancel an event, vote in a poll, open the filters sheet, delete with a confirm popup, save with Undo.
+- **Two layers:**
+  - **UI** — the general components (Button, Chip, Card, Popup, Menu, Select, TextInput, DatePicker, Tabs, Avatar, Skeleton…). Every look is a prop: variant, colour, size, radius, position, error, icons.
+  - **Martly** — Martly's own pieces (filters, offer card, post card, event, poll, who's coming, post type picker). They're built **only** from the UI components, passing props to get the Martly design.
+- **Galleries:** "All UI components" and "All Martly components" show everything on one page, all working.
 
 ## How the styling works
 

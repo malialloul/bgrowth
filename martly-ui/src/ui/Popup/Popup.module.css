@@ -1,0 +1,7 @@
+.content { background: var(--sheet-bg); }
+.header { background: var(--sheet-bg); border-bottom: 1px solid var(--sheet-border); }
+.title { font-weight: 700; font-size: 18px; }
+.body { padding: 0; }
+.scroll { padding: 16px; }
+.footer { position: sticky; bottom: 0; padding: 12px 16px; background: var(--sheet-bg); border-top: 1px solid var(--sheet-border); }
+.footer[data-align='stretch'] > * { flex: 1; }

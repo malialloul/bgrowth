@@ -1,0 +1,6 @@
+.list { scrollbar-width: none; }
+.list[data-orientation='horizontal'], .list:not([data-orientation]) { flex-wrap: nowrap; overflow-x: auto; }
+.list::-webkit-scrollbar { display: none; }
+.sticky { position: sticky; top: var(--toph, 0px); z-index: var(--z-sticky); background: var(--tabs-sticky-bg); }
+.tab { font-weight: 600; min-height: 44px; white-space: nowrap; }
+.count { font-size: 12px; opacity: .7; font-variant-numeric: tabular-nums; }

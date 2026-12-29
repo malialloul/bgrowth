@@ -1,7 +1,7 @@
 import type { StorybookConfig } from '@storybook/react-vite';
 
 const config: StorybookConfig = {
-  stories: ['../src/**/*.mdx', '../src/**/*.stories.@(ts|tsx)'],
+  stories: ['../src/stories/Introduction.mdx', '../src/stories/Gallery.stories.tsx', '../src/ui/**/*.stories.tsx', '../src/martly/**/*.stories.tsx', '../src/stories/Tokens.stories.tsx'],
   addons: ['@storybook/addon-docs', '@storybook/addon-a11y'],
   framework: { name: '@storybook/react-vite', options: {} },
   staticDirs: ['../public'],

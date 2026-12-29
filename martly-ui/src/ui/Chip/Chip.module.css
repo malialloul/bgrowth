@@ -1,0 +1,5 @@
+.chip { font-weight: 600; flex: none; }
+.subtle { background: var(--chip-bg); border-color: var(--chip-border); }
+.count { margin-inline-start: 6px; font-weight: 500; opacity: .75; font-variant-numeric: tabular-nums; }
+.remove { display: inline-flex; border-radius: 50%; padding: 2px; margin-inline-start: -2px; }
+.remove:hover { background: rgb(0 0 0 / .1); }

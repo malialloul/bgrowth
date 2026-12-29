@@ -236,7 +236,10 @@ const fSection=r=>r==='feed'?'feed':r==='search'?'search':/^offers(-|$)/.test(r)
 S.filters.cats=GC();S.sf.cats=GC();
 
 /* ---------- helpers ---------- */
-const L=(en,ar)=>S.lang==='ar'?ar:en;
+/* every pair seen, so a message shown in one language can be shown again in the other */
+const LPAIR=new Map();
+const L=(en,ar)=>{if(typeof en==='string'&&typeof ar==='string'&&en!==ar){if(LPAIR.size>4000)LPAIR.clear();const pr=[en,ar];LPAIR.set(en,pr);LPAIR.set(ar,pr)}return S.lang==='ar'?ar:en};
+const reL=m=>{const pr=typeof m==='string'&&LPAIR.get(m);return pr?(S.lang==='ar'?pr[1]:pr[0]):m};
 /* one word for a count: English 1 vs many; Arabic singular for 1 and 11+, plural for 0 and 2–10 */
 const plural=(n,one,many,arOne,arMany)=>L(+n===1?one:many,(+n===1||+n>=11)?arOne:arMany);
 const tx=o=>o==null?'':typeof o==='string'?o:(S.lang==='ar'?(o.ar||o.en):o.en)||'';
@@ -1812,7 +1815,7 @@ const invHead=(b,active)=>`<div><h1>${L('Invoices','الفواتير')}</h1><p c
 function invoiceEditView(){const g=bizGuard();if(g)return g;const b=mine(),d=invDraft(),on=bcOn(b);queueMicrotask(invAttach);
  const demo=[['5053990127443',L('In your list','في قائمتك')],['3017620422003',L('Found online, one match','موجود أونلاين، تطابق واحد')],['6281036113313',L('Found online, two matches','موجود أونلاين، تطابقان')],['6290360500010',L('Unknown barcode','باركود غير معروف')],['6290360500018',L('Wrong last digit','رقم أخير خاطئ')]];
  return `<div class="page narrow">${invHead(b,'new')}
- ${on?`<section class="scancard">${d.cam?`<div class="scanbox"><video id="invvid" playsinline muted autoplay></video><span class="scanframe" aria-hidden="true"></span>${IconButton({cls:'scanclose',action:'invCamOff',label:L('Close the camera','إغلاق الكاميرا'),icon:Icon({name:'x',size:'sm'})})}<div id="scanov" class="scanov">${invOverlayHTML()}</div></div>`:`${Button({variant:'primary',block:true,action:'invCamOn',icon:Icon({name:'scan',size:'sm'}),label:L('Scan barcodes','امسح الباركود')})}${d.camErr?`<p class="err" style="margin:0">${esc(d.camErr)}</p>`:''}<div id="scanov">${invOverlayHTML()}</div>`}
+ ${on?`<section class="scancard">${d.cam?`<div class="scanbox"><video id="invvid" playsinline muted autoplay></video><span class="scanframe" aria-hidden="true"></span>${IconButton({cls:'scanclose',action:'invCamOff',label:L('Close the camera','إغلاق الكاميرا'),icon:Icon({name:'x',size:'sm'})})}<div id="scanov" class="scanov">${invOverlayHTML()}</div></div>`:`${Button({variant:'primary',block:true,action:'invCamOn',icon:Icon({name:'scan',size:'sm'}),label:L('Scan barcodes','امسح الباركود')})}${d.camErr?`<p class="err" style="margin:0">${esc(reL(d.camErr))}</p>`:''}<div id="scanov">${invOverlayHTML()}</div>`}
   <div class="row" style="gap:8px">${Input({id:'invcode',cls:'grow',dir:'ltr',inputmode:'numeric',autocomplete:'off',placeholder:L('Type a barcode or use a barcode reader','اكتب الباركود أو استخدم قارئ باركود'),'aria-label':L('Barcode','الباركود'),attrs:'data-enter="invCode"'})}${Button({action:'invCode',label:L('Add','أضف')})}</div>
   <details class="xok"><summary>${L('Prototype: try a scan','نموذج: جرّب مسحًا')}${Icon({name:'down',size:'sm'})}</summary><div class="wrap-row" style="padding:4px 0 10px">${demo.map(([c,l])=>Chip({action:'invDemo',data:{v:c},label:`${l} <span class="muted" dir="ltr">${c}</span>`})).join('')}</div></details></section>`:''}
  <section class="sec"><div class="col" style="gap:6px"><span class="olab">${L('Add from your products','أضف من منتجاتك')}</span>${Input({id:'invq',type:'search',value:esc(d.q||''),placeholder:L('Search by name','ابحث بالاسم'),data:{i:'invQ'},'aria-label':L('Search your products','ابحث في منتجاتك')})}</div>
@@ -4586,7 +4589,7 @@ function reqGate(el,silent){const root=reqRoot(el);if(!root)return true;reqMark(
  S.ui.reqOn=root.closest('#modal')?'modal':route();
  S.ui.errTop=null;formMsg(root,{miss,silent});
  return false}
-function errAfterRender(){const t=S.ui.errTop;if(!t)return;const inModal=t.key==='modal';if(inModal&&!S.ui.modal||!inModal&&route()!==t.key){S.ui.errTop=null;return}const e=document.getElementById(t.id);if(!e){S.ui.errTop=null;return}e.hidden=true;formMsg(e,{msg:t.m,silent:true})}
+function errAfterRender(){const t=S.ui.errTop;if(!t)return;const inModal=t.key==='modal';if(inModal&&!S.ui.modal||!inModal&&route()!==t.key){S.ui.errTop=null;return}const e=document.getElementById(t.id);if(!e){S.ui.errTop=null;return}t.m=reL(t.m);e.textContent=t.m;e.hidden=true;formMsg(e,{msg:t.m,silent:true})}
 function reqAfterRender(){if(!S.ui.reqOn)return;const inModal=S.ui.reqOn==='modal';if(inModal&&!S.ui.modal||!inModal&&route()!==S.ui.reqOn){S.ui.reqOn=null;return}const el=inModal?document.querySelector('#modal .sheet'):document.getElementById('view');if(el)reqGate(el,true)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-reqgo]');if(!b)return;const box=b.closest('.reqsum'),f=box?._miss?.[+b.dataset.reqgo];if(!f)return;scrollToEl(f.closest('.field')||f,16);(f.matches('input,select,textarea,button')?f:f.querySelector('input,select,textarea,button,[tabindex]'))?.focus({preventScroll:true})});
 ['input','change'].forEach(ev=>document.addEventListener(ev,e=>{const f=e.target.closest?.('[data-req][aria-invalid]');if(!f||reqEmpty(f))return;f.removeAttribute('aria-invalid');const box=document.querySelector('.reqsum:not(.errmsg)');if(!box||!box._miss)return;const i=box._miss.indexOf(f);if(i>-1){box.querySelector(`[data-reqgo="${i}"]`)?.closest('li')?.remove();if(!box.querySelector('li')){box.remove();S.ui.reqOn=null}}}));

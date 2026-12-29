@@ -1,0 +1,6 @@
+.note { border: 0; color: var(--text-primary); padding: 10px 12px; }
+.note :global(.mantine-Alert-message) { color: var(--text-primary); font-size: 14px; }
+.empty { --empty-state-indicator-bg: var(--empty-icon-bg); --empty-state-indicator-color: var(--empty-icon); text-align: center; }
+.toast { background: var(--toast-bg); color: var(--toast-text); border: 0; box-shadow: var(--shadow-raised); }
+.toast :global(.mantine-Notification-description) { color: var(--toast-text); }
+.toastBtn { color: var(--toast-text); text-decoration: underline; font-weight: 700; }

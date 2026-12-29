@@ -1,0 +1,6 @@
+.list { --tabs-list-border-color: var(--tabs-border); flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.list::-webkit-scrollbar { display: none; }
+.sticky { position: sticky; top: var(--toph, 0px); z-index: var(--z-sticky); background: var(--tabs-sticky-bg); }
+.tab { color: var(--tab-text); font-weight: 600; font-size: 15px; min-height: 48px; white-space: nowrap; --tab-border-color: var(--tab-active); }
+.tab[data-active] { color: var(--text-primary); }
+.count { font-size: 12px; font-weight: 600; color: var(--text-secondary); font-variant-numeric: tabular-nums; }

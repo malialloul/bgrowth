@@ -1,0 +1,29 @@
+.post { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: var(--radius-card); box-shadow: var(--shadow-card); overflow: hidden; }
+.head { padding: 14px 16px 8px; }
+.typeRow { padding: 0 16px 8px; }
+.meta { display: inline-flex; gap: 4px; align-items: center; }
+.title { margin: 0 16px 4px; font-size: 17px; line-height: 1.35; overflow-wrap: anywhere; }
+.text { padding: 0 16px 12px; white-space: pre-line; overflow-wrap: anywhere; }
+.media { display: grid; gap: 2px; grid-template-columns: 1fr; margin-bottom: 12px; }
+.media[data-count='2'] { grid-template-columns: 1fr 1fr; }
+.photo { aspect-ratio: 1; background: var(--tone-3); display: flex; align-items: center; justify-content: center; color: var(--accent-primary); }
+.foot { padding: 8px 12px 12px; border-top: 1px solid var(--border); }
+.cta { display: flex; align-items: center; gap: 10px 12px; flex-wrap: wrap; margin: 4px 16px 12px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; background: transparent; width: calc(100% - 32px); text-align: start; color: inherit; font: inherit; }
+button.cta:hover { border-color: var(--accent-primary); }
+.ctaText { display: flex; flex-direction: column; gap: 2px; flex: 1 1 160px; min-width: 0; }
+.seeWho { display: inline-flex; align-items: center; gap: 4px; margin-inline-start: auto; color: var(--accent-primary); font-weight: 600; font-size: 14px; white-space: nowrap; }
+.on { --button-color: var(--accent-primary); --button-bd: 1px solid var(--accent-primary); }
+.poll { display: flex; flex-direction: column; gap: 8px; margin: 4px 16px 12px; }
+.pollOpt { min-height: 44px; border: 1px solid var(--border); border-radius: 10px; padding: 0 14px; font-weight: 600; text-align: start; }
+.pollOpt:hover { border-color: var(--accent-primary); }
+.pollRow { position: relative; display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px; border-radius: 10px; background: var(--bg-canvas); overflow: hidden; }
+.pollBar { position: absolute; inset-block: 0; inset-inline-start: 0; background: color-mix(in srgb, var(--accent-primary) 16%, transparent); }
+.pollRow[data-mine] .pollBar { background: color-mix(in srgb, var(--accent-primary) 28%, transparent); }
+.pollLabel { position: relative; display: inline-flex; align-items: center; gap: 6px; flex: 1; min-width: 0; }
+.pollRow b { position: relative; }
+.people { list-style: none; margin: 0; padding: 0; }
+.person { display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--border); }
+.person:last-child { border-bottom: 0; }
+.personHit { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; padding: 10px 4px; border-radius: 8px; }
+.personHit:hover { background: var(--bg-canvas); }
+.personText { display: flex; flex-direction: column; min-width: 0; }

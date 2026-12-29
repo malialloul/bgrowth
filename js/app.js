@@ -201,7 +201,7 @@ function seed(){
 function PQ(k){return {en:PREQ[k].en,ar:PREQ[k].ar}}
 
 /* ---------- state ---------- */
-const S={v:28,lang:'en',cur:'USD',theme:'system',role:'guest',bizId:'b1',emptyDemo:false,
+const S={v:29,lang:'en',cur:'USD',theme:'system',role:'guest',bizId:'b1',emptyDemo:false,
  filters:{cats:[],status:'',dist:0,sort:'rec',countries:[],cities:[],delivery:false,rate:0,sell:''},sf:{cats:[],status:'',dist:0,sort:'rec',countries:[],cities:[],delivery:false,rate:0,sell:''},cart:{lines:[]},
  ui:{modal:null,q:'',su:{step:1,phone:'',name:'',user:''},ob:null,cp:null,of:null,cm:{},inbox:'new',range:7,admin:'businesses',newFriend:''},
  media:{},...seed()};

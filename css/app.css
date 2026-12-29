@@ -2513,3 +2513,14 @@ button.pcta-own:focus-visible{outline:2px solid var(--accent-primary);outline-of
 .japp-d dd{margin:0;overflow-wrap:anywhere}
 .jobc .resi-a .btn{flex:none}
 .rte-b{direction:ltr;unicode-bidi:isolate}
+/* drill-down dropdown: country → city, category → subcategory */
+.ddrop{display:flex;align-items:center;gap:6px;min-width:0}
+.ddrop-b{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 12px;border:1px solid var(--border-strong,var(--border));border-radius:12px;background:var(--bg-surface);color:var(--text-primary);font:inherit;text-align:start;cursor:pointer}
+.ddrop-b:hover{border-color:var(--accent-primary)}
+.ddrop-b:focus-visible{outline:2px solid var(--accent-primary);outline-offset:2px}
+.ddrop.on .ddrop-b{border-color:var(--accent-primary);background:color-mix(in srgb,var(--accent-primary) 6%,var(--bg-surface))}
+.ddrop-b>svg{flex:none;color:var(--text-secondary)}
+.ddrop-t{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+.ddrop-l{font-size:12px;color:var(--text-secondary)}
+.ddrop-v{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ddrop-x{flex:none}

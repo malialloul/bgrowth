@@ -2483,3 +2483,5 @@ button.pcta-own:focus-visible{outline:2px solid var(--accent-primary);outline-of
 .resi .pcta-own,.sheet>footer>.pcta-own{width:100%;box-sizing:border-box}
 .pcta-own .pcta-t{min-width:0;flex:1 1 auto}
 .pcta-own .pcta-go{flex:none}
+.recdays.chips{flex-wrap:wrap;overflow:visible;gap:6px}
+.recdays .chip,.recdays button{min-width:52px;justify-content:center}

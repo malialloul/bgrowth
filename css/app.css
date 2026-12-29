@@ -2485,3 +2485,31 @@ button.pcta-own:focus-visible{outline:2px solid var(--accent-primary);outline-of
 .pcta-own .pcta-go{flex:none}
 .recdays.chips{flex-wrap:wrap;overflow:visible;gap:6px}
 .recdays .chip,.recdays button{min-width:52px;justify-content:center}
+/* openings */
+.ptbadge.pt-job{background:color-mix(in srgb,var(--status-open) 12%,var(--bg-surface,#fff));border-color:transparent;color:var(--status-open)}
+.rich{font-size:15px;line-height:1.55;overflow-wrap:anywhere;min-width:0}
+.rich p{margin:0 0 8px}.rich p:last-child{margin-bottom:0}
+.rich ul,.rich ol{margin:0 0 8px;padding-inline-start:22px}
+.rich li{margin:2px 0}
+.rich.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;color:var(--text-secondary);font-size:14px}
+.rich.clamp p,.rich.clamp ul,.rich.clamp ol{margin:0}
+.rte{border:1px solid var(--border-strong,var(--border));border-radius:12px;background:var(--bg-surface);overflow:hidden}
+.rte:focus-within{outline:2px solid var(--accent-primary);outline-offset:1px}
+.rte-bar{display:flex;gap:4px;padding:6px;border-bottom:1px solid var(--border);background:var(--bg-canvas);flex-wrap:wrap}
+.rte-b{min-width:40px;height:34px;padding:0 10px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--text-primary);font:inherit;font-size:14px;cursor:pointer}
+.rte-b:hover{background:var(--bg-surface);border-color:var(--border)}
+.rte-b:focus-visible{outline:2px solid var(--accent-primary)}
+.rte-in{min-height:140px;max-height:360px;overflow:auto;padding:12px 14px;font-size:15px;line-height:1.55;outline:none}
+.rte-in:empty::before{content:attr(data-ph);color:var(--text-secondary)}
+.rte-in ul,.rte-in ol{padding-inline-start:22px;margin:4px 0}
+.rte-in p{margin:0 0 6px}
+.jhours label{display:flex;flex-direction:column;gap:4px;color:var(--text-secondary)}
+.jcv{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--border);border-radius:10px;min-width:0;overflow-wrap:anywhere}
+.jcv svg{flex:none}
+.japps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.japp{display:flex;flex-direction:column;gap:8px;padding:12px;border:1px solid var(--border);border-radius:12px}
+.japp-d{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:0;font-size:14px}
+.japp-d dt{color:var(--text-secondary)}
+.japp-d dd{margin:0;overflow-wrap:anywhere}
+.jobc .resi-a .btn{flex:none}
+.rte-b{direction:ltr;unicode-bidi:isolate}

@@ -2433,3 +2433,31 @@ button.pcta-own:focus-visible{outline:2px solid var(--accent-primary);outline-of
 .ayx-add{display:flex;gap:8px;align-items:stretch}
 .ayx-add input{flex:1 1 auto;min-width:0}
 .ayx-add .btn{flex:none}
+/* all you can eat: time and conditions */
+.ayce-dur{display:flex;align-items:flex-start;gap:8px;margin:0;font-size:14px;line-height:1.4}
+.ayce-dur svg{flex:none;margin-top:2px;color:var(--text-secondary)}
+.ayce-cond{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:12px;background:var(--bg-canvas);min-width:0}
+.ayce-cond ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.ayce-cond li{display:flex;align-items:flex-start;gap:8px;font-size:14px;line-height:1.4;min-width:0;overflow-wrap:anywhere}
+.ayce-cond li svg{flex:none;margin-top:2px;color:var(--text-secondary)}
+.aydur{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:320px}
+.ayc .ayx-r>svg{color:var(--text-secondary)}
+.omark.k-ev{background:color-mix(in srgb,var(--accent-primary) 14%,var(--bg-surface,#fff));color:var(--accent-primary)}
+/* event title above the reserve card in a post */
+.pev-t{display:flex;align-items:flex-start;gap:6px;margin:8px 16px 6px;min-width:0;overflow-wrap:anywhere}
+.pev-t svg{flex:none;margin-top:3px;color:var(--accent-primary)}
+/* Reservations tab */
+.resbar{margin-bottom:12px}
+.resf{margin-bottom:12px}
+.resl{display:flex;flex-direction:column;gap:12px}
+.resi{gap:8px;min-width:0}
+.resi-h{padding:0;flex-wrap:wrap;gap:6px 10px}
+.resi-t{font-size:16px;line-height:1.35;overflow-wrap:anywhere}
+.resi-l{display:flex;align-items:flex-start;gap:5px;min-width:0;overflow-wrap:anywhere}
+.resi-l svg{flex:none;margin-top:2px}
+.resi-p{display:flex;align-items:baseline;gap:6px}
+.resi-p .amt{color:var(--accent-offer)}
+.resi .pcta{margin:2px 0 0}
+.sheet>footer>.pcta{flex:1 1 auto;margin:0}
+.resi-a{display:flex;flex-wrap:wrap;gap:6px}
+.ptdates.live{color:var(--status-open);font-weight:600}

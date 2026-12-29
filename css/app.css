@@ -2419,3 +2419,17 @@ button.pcta-own:focus-visible{outline:2px solid var(--accent-primary);outline-of
 .feedbar .ptf{margin-top:0}
 .fsub-h{margin:12px 0 8px;font-weight:600;font-size:14px}
 .feedbar .ofbar{position:static;padding-block:0;background:none}
+/* all you can eat */
+.operp{font-size:13px;color:var(--text-secondary);font-weight:500}
+.osheet-price .operp{font-size:14px}
+.ayce-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.ayce-l li{display:flex;align-items:flex-start;gap:8px;min-width:0;overflow-wrap:anywhere;line-height:1.4}
+.ayce-l li svg{flex:none;margin-top:2px;color:var(--accent-offer)}
+.ayce-l li.ayce-main{font-weight:600}
+.ayx{margin-bottom:8px}
+.ayx-r{display:flex;align-items:center;gap:8px;min-width:0}
+.ayx-r>svg{flex:none;color:var(--accent-offer)}
+.ayx-r .grow{min-width:0;overflow-wrap:anywhere}
+.ayx-add{display:flex;gap:8px;align-items:stretch}
+.ayx-add input{flex:1 1 auto;min-width:0}
+.ayx-add .btn{flex:none}

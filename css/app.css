@@ -237,8 +237,14 @@ th{color:var(--text-secondary);font-weight:600;font-size:13px}
 .otp input{width:48px;height:56px;text-align:center;font-size:22px;font-weight:700;border-radius:12px;border:1px solid var(--border);background:var(--bg-surface);outline:none}
 .otp input:focus{border-color:var(--accent-primary);box-shadow:0 0 0 3px var(--accent-soft)}
 .phone{display:flex;direction:ltr}
-.phone span{display:grid;place-items:center;padding:0 12px;border:1px solid var(--border);border-inline-end:0;border-radius:12px 0 0 12px;background:var(--bg-elevated);font-weight:600}
-.phone .inp{border-radius:0 12px 12px 0}
+.phcc{position:relative;flex:none;display:flex}
+.phcc-v{display:flex;align-items:center;gap:6px;padding:0 10px 0 12px;border:1px solid var(--border);border-right:0;border-radius:12px 0 0 12px;background:var(--bg-elevated);font-weight:600;white-space:nowrap;color:var(--text-primary)}
+.phcc-f{font-size:18px;line-height:1}
+.phcc-v .ic{color:var(--text-secondary)}
+.phcc select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px;border:0}
+.phcc:focus-within .phcc-v{box-shadow:inset 0 0 0 2px var(--accent-primary)}
+.phcc:hover .phcc-v{background:var(--bg-hover,var(--bg-elevated))}
+.phone .inp{border-radius:0 12px 12px 0;flex:1;min-width:0}
 .drop{border:1.5px dashed var(--border);border-radius:var(--radius-card);padding:16px;display:flex;gap:14px;align-items:center;background:var(--bg-canvas);flex-wrap:wrap}
 .drop .pv{width:72px;height:72px;border-radius:12px;background:var(--bg-elevated);display:grid;place-items:center;overflow:hidden;flex:none;color:var(--text-secondary)}
 .drop .pv img,.drop .pv video{width:100%;height:100%;object-fit:cover}

@@ -2536,3 +2536,14 @@ button.pcta-own:focus-visible{outline:2px solid var(--accent-primary);outline-of
 .dp-h{display:flex;align-items:center;gap:6px;min-width:0}
 .dp-hb{flex:none;margin-inline-start:-8px}
 .dp-ht{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* picker sheets (category / country pickers, all categories): same rhythm everywhere */
+.pk .body{display:flex;flex-direction:column;gap:0}
+.pk-hint{margin:0 0 12px}
+.dp-sel.pk-hint{margin:0 0 12px}
+.pk-search{position:relative;flex:none}
+.pk-search>svg{position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);color:var(--text-secondary);pointer-events:none}
+.pk-search .inp{padding-inline-start:40px;width:100%;box-sizing:border-box}
+.pk-list{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.pk-none{padding:12px 4px;margin:0}
+.pk .dp-h{gap:4px}
+.pk .dp-hb{margin-inline-start:-10px}

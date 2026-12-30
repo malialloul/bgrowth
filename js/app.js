@@ -1886,13 +1886,13 @@ function sideBrowse(){const g=GC()[0];let top=S.cats.map(c=>({c,n:catCount(c.id)
   <button class="nav sm ${g?'':'on'}" data-a="setGcat" data-v="" aria-pressed="${!g}">${Icon({name:'grid'})}<span class="lbl">${L('All','الكل')}</span></button>
   ${top.map(row).join('')}
   <button class="nav sm seeall" data-a="gcatAll">${Icon({name:'search'})}<span class="lbl">${L('See all categories','كل الفئات')}</span></button></div>`}
-function gcatList(){const q=fold(S.ui.gq||''),g=GC()[0];const list=S.cats.filter(c=>!q||fold(c.en||'').includes(q)||fold(c.ar||'').includes(q)||fold(tx(c)).includes(q));
- const row=(v,on,ic,name,hint)=>OptionCard({active:on,'aria-pressed':on,action:'setGcat',data:{v},icon:Icon({name:ic,size:'sm'}),children:`<span class="olab"><span>${name}</span>${hint?`<span class="ohint">${hint}</span>`:''}</span>${on?`<span class="dp-on" aria-hidden="true">${Icon({name:'check',size:'sm'})}</span>`:''}`});
+function gcatList(){const q=fold(S.ui.gq||''),m=S.ui.modal,g=m&&m.t==='gcat'&&'sel' in m?m.sel:(GC()[0]||'');const list=S.cats.filter(c=>!q||fold(c.en||'').includes(q)||fold(c.ar||'').includes(q)||fold(tx(c)).includes(q));
+ const row=(v,on,ic,name,hint)=>OptionCard({active:on,'aria-pressed':on,action:'gcatPick',data:{v},icon:Icon({name:ic,size:'sm'}),children:`<span class="olab"><span>${name}</span>${hint?`<span class="ohint">${hint}</span>`:''}</span>${on?`<span class="dp-on" aria-hidden="true">${Icon({name:'check',size:'sm'})}</span>`:''}`});
  return (q?'':row('',!g,'grid',L('All categories','كل الفئات'),L('Show everything','عرض كل شيء')))+(list.length?list.map(c=>{const n=catCount(c.id);return row(c.id,g===c.id,c.ic,E(c),n?`${n} ${plural(n,'business','businesses','نشاط','أنشطة')}`:L('None yet','لا يوجد بعد'))}).join(''):`<p class="muted sm pk-none">${L('No category matches that search.','لا توجد فئة تطابق البحث.')}</p>`)}
 function pkSearch(id,ph,data){return `<div class="pk-search">${Icon({name:'search',size:'sm'})}${Input({id,type:'search',autocomplete:'off',placeholder:ph,'aria-label':ph,data,value:esc(id==='gcatq'?(S.ui.gq||''):'')})}</div>`}
 function gcatSheet(){return Sheet({title:L('All categories','كل الفئات'),cls:'pk',children:`<p class="muted sm pk-hint">${L('The category you pick shows in the feed, search and offers until you change it.','الفئة التي تختارها تظهر في الرئيسية والبحث والعروض حتى تغيّرها.')}</p>
  ${pkSearch('gcatq',L('Search categories','ابحث عن فئة'),{i:'gcatQ'})}
- <div id="gcatlist" class="pk-list">${gcatList()}</div>`,closeLabel:L('Close','إغلاق')})}
+ <div id="gcatlist" class="pk-list">${gcatList()}</div>`,closeLabel:L('Close','إغلاق'),footer:`${Button({action:'gcatClear',label:L('Clear','مسح')})}${Button({variant:'primary',action:'gcatApply',label:L('Apply','تطبيق')})}`})}
 function itemsView(){
  const g=bizGuard();if(g)return g;const b=mine(),f=S.ui.oman||'all',types=OTK.filter(t=>b.items.some(i=>i.type===t)),list=b.items.filter(i=>f==='all'||i.type===f);
  return `<div class="page narrow">${catalogHead(b,'items')}
@@ -3764,7 +3764,10 @@ const A={
  skelTog(){S.skel=S.skel===false;renderModal()},
  browseCat(d){S.filters={...S.filters,cats:[d.v]};if((location.hash||'').slice(1)==='feed')render();else go('feed');scrollTo(0,0)},
  setGcat(d){S.gcat=d.v||null;savePrefs();const g=GC();S.filters={...S.filters,cats:g};S.sf={...S.sf,cats:g};if(S.ofl)S.ofl={...S.ofl,cats:g};if(S.ui.modal?.t==='gcat'){S.ui.modal=null}const r=route();if(fSection(r))render();else go('feed');scrollTo(0,0);toast(d.v?L(`Showing ${tx(S.cats.find(c=>c.id===d.v))} everywhere`,`عرض ${tx(S.cats.find(c=>c.id===d.v))} في كل الصفحات`):L('Showing all categories','عرض كل الفئات'))},
- gcatAll(){S.ui.gq='';openModal({t:'gcat'})},
+ gcatAll(){S.ui.gq='';openModal({t:'gcat',sel:GC()[0]||''})},
+ gcatPick(d){const m=S.ui.modal;if(!m||m.t!=='gcat')return;m.sel=d.v||'';const l=document.getElementById('gcatlist');if(l)l.innerHTML=gcatList()},
+ gcatClear(){A.gcatPick({v:''})},
+ gcatApply(){const m=S.ui.modal;A.setGcat({v:m&&m.t==='gcat'?m.sel:''})},
  skip(){const v=document.getElementById('view');if(v){v.focus({preventScroll:true});v.scrollIntoView({block:'start'})}},
  guestBannerOff(){S.ui.gbOff=true;try{localStorage.setItem('martly-guest-banner','off')}catch(e){}render();document.querySelector('.top .logo')?.focus()},
  lang(){S.lang=S.lang==='ar'?'en':'ar';savePrefs();render()},setLang(d){S.lang=d.v;savePrefs();render()},

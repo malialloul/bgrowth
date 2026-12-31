@@ -23,14 +23,14 @@ const REJECT_REASONS=[{en:'Could not verify phone or address',ar:'تعذّر ا�
 /* demo reviews: [business, reviewer, stars, tags, days ago, business reply] — stars and set tags only, no public text */
 function seedReviews(t){const R=[
  ['b1','karim.h',5,['tasty','fast'],3,'thanks'],['b1','zeinab.h',5,['tasty','polite'],5],['b1','joelle.a',5,['value','tasty'],8],['b1','ali.k',4,['fast'],11],
- ['b1','maya.s',5,['hot','ontime'],14,'again'],['b1','hussein.m',2,['slowr'],16,'sorry'],['b1','rana.d',5,['tasty'],20],['b1','sara.h',4,['polite','fast'],24],
+ ['b1','maya.s',5,['hot','ontime'],14,'again'],['b1','hussein.m',2,['slowr'],16,{text:'Sorry about the wait, Hussein. We were short a barista that morning — we’ve added one on weekends. Your next coffee is on us.'}],['b1','rana.d',5,['tasty'],20],['b1','sara.h',4,['polite','fast'],24],
  ['b1','fadi.n',4,['value'],31],['b1','dina.j',5,['tasty','polite'],38],['b1','tarek.b',5,['hot'],45],['b1','omar.z',5,['tasty','value'],52],
  ['b2','zeinab.h',5,['tasty','hot'],2],['b2','ali.k',5,['value'],6,'thanks'],['b2','dina.j',5,['tasty'],9],['b2','omar.z',2,['small'],12],['b2','fadi.n',4,['fast','value'],19],['b2','rana.d',4,['hot'],27],
  ['b3','joelle.a',5,['match','fast'],4,'thanks'],['b3','maya.s',4,['quality'],7],['b3','sara.h',5,['exch'],10],['b3','rima.k',5,['quality','polite'],15],['b3','dina.j',2,['photos'],18,'fixed'],['b3','rana.d',4,['price'],22],['b3','zeinab.h',5,['match'],33],
  ['b4','hussein.m',5,['creative','quick'],6],['b4','tarek.b',5,['punct'],13],['b4','sara.h',4,['creative'],21],
  ['b5','ali.k',5,['fast','honest'],3],['b5','fadi.n',2,['back'],8,'contact'],['b5','omar.z',1,['poor'],1],['b5','maya.s',5,['honest'],12],['b5','joelle.a',4,['fast'],17],['b5','hussein.m',3,['punct','pricex'],25],['b5','tarek.b',4,['clean'],30],['b5','dina.j',5,['fast','punct'],40],
  ['b6','rima.k',5,['clean','polite'],2,'thanks'],['b6','sara.h',5,['punct'],5],['b6','joelle.a',5,['clean'],9],['b6','maya.s',5,['polite'],12],['b6','zeinab.h',4,['clean'],16],['b6','rana.d',5,['clean','price'],23],['b6','dina.j',4,['price'],29],['b6','lara.m',5,['punct'],36],['b6','hussein.m',5,['polite','clean'],44]];
- const n={};return R.map(([b,u,stars,tags,d,reply])=>{n[b]=(n[b]||0)+1;return{id:`rv-${b}-${n[b]}`,b,from:u,stars,tags,t:t-d*DAY-((n[b]*37)%11)*HR,...(u==='hussein.m'&&b==='b5'?{priv:true}:{}),...(reply?{reply:{k:reply,t:t-d*DAY+5*HR}}:{})}})}
+ const n={};return R.map(([b,u,stars,tags,d,reply])=>{n[b]=(n[b]||0)+1;return{id:`rv-${b}-${n[b]}`,b,from:u,stars,tags,t:t-d*DAY-((n[b]*37)%11)*HR,...(u==='hussein.m'&&b==='b5'?{priv:true}:{}),...(reply?{reply:typeof reply==='string'?{k:reply,t:t-d*DAY+5*HR}:{...reply,t:t-d*DAY+5*HR}}:{})}})}
 function seed(){
  const t=Date.now(), H=a=>({mon:a,tue:a,wed:a,thu:a,fri:a,sat:a,sun:a});
  const s=(en,ar)=>({en,ar});
@@ -221,7 +221,7 @@ function seed(){
 function PQ(k){return {en:PREQ[k].en,ar:PREQ[k].ar}}
 
 /* ---------- state ---------- */
-const S={v:35,lang:'en',cur:'USD',theme:'system',role:'guest',bizId:'b1',emptyDemo:false,
+const S={v:36,lang:'en',cur:'USD',theme:'system',role:'guest',bizId:'b1',emptyDemo:false,
  filters:{cats:[],status:'',dist:0,sort:'rec',countries:[],cities:[],delivery:false,rate:0,sell:''},sf:{cats:[],status:'',dist:0,sort:'rec',countries:[],cities:[],delivery:false,rate:0,sell:''},cart:{lines:[]},
  ui:{modal:null,q:'',su:{step:1,phone:'',name:'',user:''},ob:null,cp:null,of:null,cm:{},inbox:'new',range:7,admin:'businesses',newFriend:''},
  media:{},...seed()};
@@ -1051,6 +1051,7 @@ const STARW=[null,{en:'Bad',ar:'سيئ'},{en:'Poor',ar:'ضعيف'},{en:'OK',ar:'
 const RREPLY={thanks:{en:'Thank you for your review!',ar:'شكرًا على تقييمك!'},again:{en:'Thanks, we hope to see you again soon.',ar:'شكرًا، نتمنى نشوفك قريبًا.'},
  sorry:{en:'Sorry about this. We’ve noted it and are fixing it.',ar:'نعتذر عن ذلك. أخذنا ملاحظتك وعم نصلّحها.'},contact:{en:'Sorry about this. Please message us on WhatsApp so we can make it right.',ar:'نعتذر. راسلنا على واتساب حتى نصلّح الموضوع.'},
  fixed:{en:'Thanks for telling us. This is fixed now.',ar:'شكرًا لأنك أخبرتنا. تمّ تصليح الموضوع.'}};
+const RV_MAX=400;
 const replyText=r=>r.reply?(RREPLY[r.reply.k]?tx(RREPLY[r.reply.k]):r.reply.text||''):'';
 const bizReviews=id=>(S.reviews||[]).filter(r=>r.b===id&&!r.removed);
 const fmtStar=v=>(Math.round(v*10)/10).toFixed(1);
@@ -3484,10 +3485,11 @@ function modalHTML(){
   ${TextAreaField({label:L('Private note','ملاحظة خاصة'),id:'rvpriv',rows:'3',maxlength:'1000',value:esc(m.priv||''),placeholder:L('e.g. The price on the post was different from what they charged','مثال: السعر بالمنشور كان مختلف عن اللي دفعته'),hint:L('Only Martly’s team reads this. The business and other customers don’t see it.','يقرأها فريق مارتلي فقط. لا يراها النشاط ولا الزبائن الآخرون.')})}</details>
   <div class="err" id="rverr"></div>`,
   closeLabel:L('Close','إغلاق'),footer:`${cancel}${Button({variant:'primary',action:'rvSave',icon:Icon({name:'check',size:'sm'}),label:m.id?L('Save changes','حفظ التغييرات'):L('Post review','نشر التقييم')})}`})}
- if(m.t==='rvReply'){const r=S.reviews.find(x=>x.id===m.id);if(!r)return '';const u=userOf(r.from),opts=r.stars>=4?['thanks','again']:r.stars<=2?['sorry','contact','fixed']:['thanks','sorry','contact','fixed'];if(!m.k)m.k=r.reply?.k||opts[0];
+ if(m.t==='rvReply'){const r=S.reviews.find(x=>x.id===m.id);if(!r)return '';const u=userOf(r.from),opts=r.stars>=4?['thanks','again']:r.stars<=2?['sorry','contact','fixed']:['thanks','sorry','contact','fixed'];if(m.txt==null)m.txt=replyText(r);
   return Sheet({title:r.reply?L('Change your reply','تغيير ردّك'):L(`Reply to ${u.n}`,`الرد على ${u.n}`),children:`<div class="aquote"><div class="muted sm">${esc(u.n)} · ${ago(r.t)}</div><div class="rvv" style="padding:0">${starsRow(r.stars)}</div>${(r.tags||[]).length?`<div class="rvtags" style="padding:0">${r.tags.filter(k=>RT[k]).map(k=>`<span class="rtag ${RT[k].s>0?'pos':'neg'}">${tx(RT[k])}</span>`).join('')}</div>`:''}</div>
-  <div class="fsec"><h3 class="fsec-h" id="rrq">${L('Pick a reply','اختر ردًا')}</h3><div class="col" role="radiogroup" aria-labelledby="rrq" style="gap:8px">${Object.keys(RREPLY).filter(k=>opts.includes(k)||k===r.reply?.k).map(k=>OptionCard({active:m.k===k,role:'radio','aria-checked':m.k===k,action:'rvReplyPick',data:{v:k},children:`<span class="olab"><span>${tx(RREPLY[k])}</span></span>${m.k===k?Icon({name:'check'}):''}`})).join('')}</div></div>
-  <p class="muted sm" style="margin:0">${L('Everyone sees your reply under the review. Replies are set phrases, like reviews.','يرى الجميع ردّك تحت التقييم. الردود عبارات جاهزة، مثل التقييمات.')}</p>`,
+  <div class="fsec">${Field({label:L('Your reply','ردّك'),hint:L('Everyone sees it under the review. Keep it polite and short.','يراه الجميع تحت التقييم. اجعله لطيفًا وقصيرًا.'),children:`${TextArea({id:'rvrtxt',rows:4,maxlength:String(RV_MAX),placeholder:L('Thank them, answer their point, or say how you fixed it.','اشكره، أو أجب عن ملاحظته، أو قل كيف أصلحت الأمر.'),value:esc(m.txt),data:{i:'rvrTxt'}})}<div class="row sm muted" style="justify-content:flex-end"><span id="rvrcnt">${m.txt.length}/${RV_MAX}</span></div>`})}
+  <div class="col" style="gap:6px;margin-top:12px"><span class="muted sm">${L('Quick start — tap to use, then edit:','بداية سريعة — اضغط لاستعمالها ثم عدّلها:')}</span><div class="wrap-row" style="gap:6px">${Object.keys(RREPLY).filter(k=>opts.includes(k)).map(k=>Chip({action:'rvReplyPick',data:{v:k},label:esc(tx(RREPLY[k]))})).join('')}</div></div></div>
+  <div class="err" id="rvrerr"></div>`,
   closeLabel:L('Close','إغلاق'),footer:`${cancel}${Button({variant:'primary',action:'rvReplySave',icon:Icon({name:'send',size:'sm'}),label:r.reply?L('Save reply','حفظ الرد'):L('Post reply','نشر الرد')})}`})}
  if(m.t==='evpeople')return evPeopleSheet(m);if(m.t==='evfilters')return evFiltersSheet(m);if(m.t==='dpick')return dpSheet(m);if(m.t==='jobfilters')return jobFiltersSheet(m);if(m.t==='job')return jobSheet(m);if(m.t==='jobApply')return jobApplySheet(m);if(m.t==='jobApps')return jobAppsSheet(m);if(m.t==='person'){const u=S.users.find(x=>x.u===m.id);if(!u)return '';const k='u:'+u.u,me=k===meKey(),fr=iFollow(k);return Sheet({title:`<span class="row" style="gap:12px">${Avatar({name:tx(u.n),tone:u.tone,size:48,image:u.u===S.me.user?S.me.avatar:null})}<span>${esc(u.n)}<span class="muted sm" style="display:block;font-weight:400"><bdi>@${esc(u.u)}</bdi></span></span></span>`,
   children:`${(u.u===S.me.user?S.me.bio:u.bio)?`<p dir="auto" style="margin:0">${rich(u.u===S.me.user?S.me.bio:u.bio,'u:'+u.u)}</p>`:''}${me?`<p class="muted sm" style="margin:0">${L('This is you.','هذا أنت.')}</p>`:S.role==='admin'?'':`<div class="row" style="gap:8px;flex-wrap:wrap">${followBtn(k,'md')}${Button({action:'copyUser',data:{id:u.u},icon:Icon({name:'link',size:'sm'}),label:L('Copy username','نسخ اسم المستخدم')})}</div><p class="muted sm" style="margin:0">${fr?L('You’re friends: you can tag each other.','أنتما صديقان: يمكنكما الإشارة إلى بعضكما.'):reqOut(k)?L('Waiting for them to accept your friend request.','بانتظار قبول طلب صداقتك.'):reqFrom(k)?L('They sent you a friend request.','أرسل إليك طلب صداقة.'):L('People accept follow requests before you become friends.','يقبل الأشخاص طلبات المتابعة قبل أن تصبحا صديقين.')}</p>`}`,closeLabel:L('Close','إغلاق')})}
@@ -3745,8 +3747,8 @@ const A={
  rvClear(){S.ui.rvf='all';S.ui.rvtag='';render()},
  rvFilterGo(d){S.ui.rvf=d.v;S.ui.rvtag=''},
  rvReply(d){if(!S.reviews.find(x=>x.id===d.id))return;openModal({t:'rvReply',id:d.id})},
- rvReplyPick(d){const m=S.ui.modal;m.k=d.v;m.focus=false;renderModal()},
- rvReplySave(){const m=S.ui.modal,r=S.reviews.find(x=>x.id===m.id);if(!r||!RREPLY[m.k])return closeModal();const ed=!!r.reply;r.reply={k:m.k,t:Date.now()};closeModal();render();toast(ed?L('Reply updated','تم تحديث الرد'):L('Reply posted','تم نشر الرد'))},
+ rvReplyPick(d){const m=S.ui.modal,t=tx(RREPLY[d.v]);m.txt=t;const el=document.getElementById('rvrtxt');if(el){el.value=t;el.focus();el.setSelectionRange(t.length,t.length)}const c=document.getElementById('rvrcnt');if(c)c.textContent=`${t.length}/${RV_MAX}`;setErr('rvrerr','')},
+ rvReplySave(){const m=S.ui.modal,r=S.reviews.find(x=>x.id===m.id);if(!r)return closeModal();const t=(document.getElementById('rvrtxt')?.value??m.txt??'').replace(/\s+\n/g,'\n').trim();if(!t)return setErr('rvrerr',L('Write a reply, or tap a quick start.','اكتب ردًا، أو اضغط على بداية سريعة.'));if(t.length>RV_MAX)return setErr('rvrerr',L(`Keep it under ${RV_MAX} characters.`,`اجعله أقل من ${RV_MAX} حرف.`));const ed=!!r.reply,k=Object.keys(RREPLY).find(x=>RREPLY[x].en===t||RREPLY[x].ar===t);r.reply=k?{k,t:Date.now()}:{text:t,t:Date.now()};closeModal();render();toast(ed?L('Reply updated','تم تحديث الرد'):L('Reply posted','تم نشر الرد'))},
  rvReplyDel(d){const r=S.reviews.find(x=>x.id===d.id);if(r)delete r.reply;render();toast(L('Reply deleted','تم حذف الرد'))},
  delRepReview(d){const p=S.reports.find(x=>x.id===d.id),r=S.reviews.find(x=>x.id===p.target);if(r)r.removed=true;p.status='done';if(r&&/^b\d+$/.test(p.by))notify(['business'],'decision','A review you reported was removed','أُزيل تقييم أبلغت عنه',`store-${r.b}-reviews`);render();toast(L('Review removed','أُزيل التقييم'))},
  copyUser(d){const t='@'+d.id;try{navigator.clipboard?.writeText(t)}catch(e){}closeModal();toast(L(`Copied ${t}`,`تم نسخ ${t}`))},
@@ -4541,6 +4543,7 @@ const C={
 };
 const IN={
  blQ(el){S.ui.blq=el.value;const q=fold(el.value.trim());let n=0;document.querySelectorAll('#bllist .bl-row').forEach(r=>{const show=!q||r.dataset.n.includes(q);r.hidden=!show;if(show)n++});const none=document.getElementById('blnone');if(none)none.hidden=n>0},
+ rvrTxt(el){const m=S.ui.modal;if(m)m.txt=el.value;const c=document.getElementById('rvrcnt');if(c)c.textContent=`${el.value.length}/${RV_MAX}`},
  gcatQ(el){S.ui.gq=el.value;const l=document.getElementById('gcatlist');if(l)l.innerHTML=gcatList()},
  invQ(el){invDraft().q=el.value;const box=document.getElementById('invresbox');if(box)box.innerHTML=invResHTML()},
  bcQ(el){const m=S.ui.modal;if(!m)return;m.q=el.value;const box=document.getElementById('bcresbox');if(box)box.innerHTML=bcResHTML(m)},

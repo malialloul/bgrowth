@@ -2547,3 +2547,11 @@ button.pcta-own:focus-visible{outline:2px solid var(--accent-primary);outline-of
 .pk-none{padding:12px 4px;margin:0}
 .pk .dp-h{gap:4px}
 .pk .dp-hb{margin-inline-start:-10px}
+/* menu item questions: editor groups and the customer's picker */
+.qgrp{display:flex;flex-direction:column;gap:10px;padding:12px;border:1px solid var(--border);border-radius:14px;background:var(--bg-subtle,var(--bg-elevated))}
+.qgrp-mode{align-items:center}
+.qgrp .qmax{width:auto;min-width:96px;padding-block:6px}
+.odq{border:0;margin:0 0 14px;padding:0;min-width:0}
+.odq-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;width:100%;padding:0;margin-bottom:8px}
+.odq.miss .optc,.odq.miss .opt{border-color:var(--danger,#c0392b)}
+.odq .err{margin-top:6px}

@@ -2596,3 +2596,6 @@ button.pcta-own:focus-visible{outline:2px solid var(--accent-primary);outline-of
 .steps.lbl.many li{flex-direction:column;align-items:flex-start;gap:4px;min-width:0;font-size:12px}
 .steps.lbl.many li>span:last-child{white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:480px){.steps.lbl.many li{flex-direction:row;align-items:center;gap:6px}}
+.rentf{display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--border);padding-top:14px;margin-top:4px}
+.rent-sum{background:var(--bg-canvas);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.rent-sum .row{gap:10px;align-items:baseline}

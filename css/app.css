@@ -2556,3 +2556,9 @@ button.pcta-own:focus-visible{outline:2px solid var(--accent-primary);outline-of
 .odq.miss .optc,.odq.miss .opt{border-color:var(--danger,#c0392b)}
 .odq .err{margin-top:6px}
 .int-sel{margin:0}
+/* sign up: personal or business */
+.join-list{gap:12px}
+.join-c{padding:16px;text-decoration:none;color:inherit;align-items:center}
+.join-c .olab b{font-size:16px}
+.join-c .ohint{margin-top:2px;line-height:1.45}
+.join-ic{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--accent-subtle,var(--bg-elevated));color:var(--accent-primary);flex:none}

@@ -2592,3 +2592,7 @@ button.pcta-own:focus-visible{outline:2px solid var(--accent-primary);outline-of
 .obprop>summary>.icon:first-child,.obprop>summary>svg:first-child{flex:none;color:var(--accent-primary)}
 .ddrop .ddrop-x{flex:none}
 .olab.reqlab{display:block}
+.su-foot{gap:8px;align-items:center}
+.steps.lbl.many li{flex-direction:column;align-items:flex-start;gap:4px;min-width:0;font-size:12px}
+.steps.lbl.many li>span:last-child{white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:480px){.steps.lbl.many li{flex-direction:row;align-items:center;gap:6px}}

@@ -2555,3 +2555,4 @@ button.pcta-own:focus-visible{outline:2px solid var(--accent-primary);outline-of
 .odq-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;width:100%;padding:0;margin-bottom:8px}
 .odq.miss .optc,.odq.miss .opt{border-color:var(--danger,#c0392b)}
 .odq .err{margin-top:6px}
+.int-sel{margin:0}
